@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신철규와 함께 하는 오늘의 모닝 브리핑</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="신철규와 함께 하는 오늘의 모닝 브리핑">
+<meta property="og:description" content="2026년 12월 14일 (월) · 한경·매경 Top 10 · 국내외 증시 · 오늘의 띠별운세">
+<meta property="og:image" content="https://forlive0823.github.io/morning-brief/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://forlive0823.github.io/morning-brief/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="신철규와 함께 하는 오늘의 모닝 브리핑">
+<meta name="twitter:description" content="2026년 12월 14일 (월) · 한경·매경 Top 10 · 국내외 증시 · 오늘의 띠별운세">
+<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/og-cover.png">
+<style>
+  :root {
+    --bg: #F6F8FC;
+    --hdr: #EBF3FF;
+    --hdr-line: #D1E0F8;
+    --navy: #172D59;
+    --royal: #2563EB;
+    --card: #FFFFFF;
+    --border: #E0E7F1;
+    --text: #171E2A;
+    --sub: #56667E;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    --blue: #2563EB;
+    --blue-bg: #EFF6FF;
+    --teal: #0F766E;
+    --teal-bg: #F0FDFA;
+    --violet: #7C3AED;
+    --violet-bg: #F5F3FF;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+    --rose: #BE123C;
+    --rose-bg: #FFF1F2;
+    --slate: #475569;
+    --slate-bg: #F1F5F9;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  .hdr {
+    background: var(--hdr);
+    border-bottom: 1px solid var(--hdr-line);
+    padding: 22px 18px 18px;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--royal);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    padding: 4px 11px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .hdr h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -.02em;
+  }
+  .hdr .sub {
+    font-size: 13px;
+    color: var(--sub);
+  }
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(246, 248, 252, .94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--sub);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .tab.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .main {
+    max-width: 920px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .sec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .pill-blue { color: var(--royal); background: var(--blue-bg); }
+  .pill-teal { color: var(--teal); background: var(--teal-bg); }
+  .pill-violet { color: var(--violet); background: var(--violet-bg); }
+
+  .news-item {
+    display: flex;
+    gap: 11px;
+    padding: 11px 4px;
+    border-bottom: 1px solid #F1F5F9;
+    align-items: flex-start;
+  }
+  .news-item:last-child { border-bottom: none; padding-bottom: 2px; }
+  .num {
+    flex: 0 0 auto;
+    min-width: 28px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: #EFF4FC;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 7px;
+    margin-top: 2px;
+  }
+  .links {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .art-link {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    border-radius: 8px;
+    word-break: keep-all;
+  }
+  .art-link:active, .art-link:hover {
+    background: #F1F5FD;
+    color: var(--royal);
+  }
+  .arrow {
+    flex: 0 0 auto;
+    color: #94A3B8;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .sec-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 18px 2px 10px;
+  }
+  .sec-title:first-child { margin-top: 2px; }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .m-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+  .m-name { font-size: 12.5px; color: var(--sub); font-weight: 600; margin-bottom: 4px; }
+  .m-val { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+  .chg {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+  }
+  .up { color: var(--red); background: var(--red-bg); }
+  .dn { color: var(--blue); background: var(--blue-bg); }
+
+  .fx-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .fx-row .m-val { margin: 0; font-size: 16.5px; }
+
+  .f-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .f-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .f-name { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .f-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+  .f-good { color: var(--teal); background: var(--teal-bg); }
+  .f-great { color: var(--royal); background: var(--blue-bg); }
+  .f-norm { color: var(--slate); background: var(--slate-bg); }
+  .f-warn { color: var(--amber); background: var(--amber-bg); }
+  .f-caut { color: var(--rose); background: var(--rose-bg); }
+  .f-desc { font-size: 13.5px; color: var(--text); line-height: 1.5; word-break: keep-all; }
+
+  .tip {
+    background: var(--hdr);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-top: 8px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap">
+      <span class="badge">MORNING BRIEF</span>
+      <h1>오늘의 모닝 브리핑</h1>
+      <div class="sub">2026년 12월 14일 (월) · 제목을 누르면 기사 원문으로 바로 연결됩니다</div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <div class="tabs">
+      <button class="tab active" data-tab="news">📰 헤드라인 Top 10</button>
+      <button class="tab" data-tab="market">📈 증시 · 주요지표</button>
+      <button class="tab" data-tab="fortune">🔮 오늘의 띠별운세</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <!-- TAB 1: NEWS -->
+    <section id="tab-news" class="panel active">
+      <div class="sec-card">
+        <span class="pill pill-blue">글로벌 · 증시</span>
+
+        <div class="news-item">
+          <span class="num">01</span>
+          <div class="links">
+            <a class="art-link" href="https://www.mk.co.kr/news/economy/12233139" target="_blank" rel="noopener">
+              <span>(매-세-지, 12월 14일) 매경이 전하는 세상의 지식</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">02</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/mr" target="_blank" rel="noopener">
+              <span>2026년 12월 14일 모닝루틴</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/202612114863i" target="_blank" rel="noopener">
+              <span>오늘의 프리미엄9 콘텐츠 다이제스트(12월 11일)</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">03</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026121255377" target="_blank" rel="noopener">
+              <span>[뉴욕증시 브리핑] 기술주 반발 매수 속 혼조 마감…나스닥 1.1%↑</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026121151896" target="_blank" rel="noopener">
+              <span>[주간전망] 금리 인상에도 끄떡없었는데…다시 시험대 오른 '오천피'</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">05</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026121367431" target="_blank" rel="noopener">
+              <span>"포퓰리즘에 글로벌 재정위기 올 수도…내년 佛대선이 시험대"</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026121367531" target="_blank" rel="noopener">
+              <span>화려한 트럼프 외교쇼…美·中 합의 없을 듯</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">06</span>
+          <div class="links">
+            <a class="art-link" href="https://www.mk.co.kr/news/stock/12233233" target="_blank" rel="noopener">
+              <span>"1만피 전망 증권사 다들 어디갔죠?"…한달새 '닥터 둠'만 남았다</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.mk.co.kr/news/stock/12233234" target="_blank" rel="noopener">
+              <span>친구따라 강남, ETF따라 음봉 간다…'하락장 동조화' 3배로 급증</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="pill pill-teal">국내경제 · 산업</span>
+
+        <div class="news-item">
+          <span class="num">04</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/202612136369i" target="_blank" rel="noopener">
+              <span>[단독] "수조원 투자 놓칠 판"…MS, 한국 대신 일본행 검토</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026121367881" target="_blank" rel="noopener">
+              <span>국회 묶인 '국부펀드'…투자 골든타임 놓친다</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">08</span>
+          <div class="links">
+            <a class="art-link" href="https://www.mk.co.kr/news/economy/12233235" target="_blank" rel="noopener">
+              <span>한국이 '세금지옥' 유럽 이겼다…재산세·상속세 비중 OECD 1위</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <span class="pill pill-violet">IT · 의료 · 생활</span>
+
+        <div class="news-item">
+          <span class="num">07</span>
+          <div class="links">
+            <a class="art-link" href="https://www.mk.co.kr/news/it/12233236" target="_blank" rel="noopener">
+              <span>"내가 놓친 복지 있어?" 질문하니 지원금 신청…모두의 AI 출시임박</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026121368947" target="_blank" rel="noopener">
+              <span>삼전닉스에 매도 폭탄 쏟아졌는데…증권가서 나온 뜻밖의 전망</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">09</span>
+          <div class="links">
+            <a class="art-link" href="https://www.mk.co.kr/news/it/12233237" target="_blank" rel="noopener">
+              <span>"비싼 MRI 또 찍으라고요?"…병원 옮길 때마다 촬영, 없어진다</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026121367491" target="_blank" rel="noopener">
+              <span>감기 걸려도 병원 안 가도 된다…24일부터 달라지는 것</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">10</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026121366781" target="_blank" rel="noopener">
+              <span>빅뱅·둘리, 코르티스·뽀로로…캐릭터 협업 확산</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="tip">기사 제목을 누르면 한경·매경 원문 페이지가 바로 열립니다</div>
+    </section>
+
+    <!-- TAB 2: MARKET -->
+    <section id="tab-market" class="panel">
+      <div class="sec-title">국내 증시 지표 (12/14 09:39 기준)</div>
+      <div class="grid-3">
+        <div class="m-card"><div class="m-name">코스피</div><div class="m-val">5,156.02</div><span class="chg up">+91.70 +1.81%</span></div>
+        <div class="m-card"><div class="m-name">코스닥</div><div class="m-val">731.25</div><span class="chg up">+23.37 +3.30%</span></div>
+        <div class="m-card"><div class="m-name">코스피 200</div><div class="m-val">790.67</div><span class="chg up">+14.45 +1.86%</span></div>
+      </div>
+
+      <div class="sec-title">세계 주요 증시 현황</div>
+      <div class="grid-3">
+        <div class="m-card"><div class="m-name">다우 산업</div><div class="m-val">48,993.88</div><span class="chg dn">△154.71 △0.31%</span></div>
+        <div class="m-card"><div class="m-name">니케이 225</div><div class="m-val">58,704.81</div><span class="chg up">+1,140.20 +1.98%</span></div>
+        <div class="m-card"><div class="m-name">영국 FTSE100</div><div class="m-val">10,790.92</div><span class="chg dn">△86.40 △0.79%</span></div>
+        <div class="m-card"><div class="m-name">나스닥 종합</div><div class="m-val">23,587.96</div><span class="chg up">+253.62 +1.09%</span></div>
+        <div class="m-card"><div class="m-name">상해종합</div><div class="m-val">3,629.10</div><span class="chg dn">△23.61 △0.65%</span></div>
+        <div class="m-card"><div class="m-name">프랑스 CAC40</div><div class="m-val">8,230.29</div><span class="chg dn">△30.52 △0.37%</span></div>
+        <div class="m-card"><div class="m-name">S&amp;P 500</div><div class="m-val">7,066.17</div><span class="chg up">+19.60 +0.28%</span></div>
+        <div class="m-card"><div class="m-name">항셍</div><div class="m-val">22,227.41</div><span class="chg dn">△197.02 △0.88%</span></div>
+        <div class="m-card"><div class="m-name">독일 DAX</div><div class="m-val">25,315.60</div><span class="chg dn">△289.45 △1.13%</span></div>
+      </div>
+
+      <div class="sec-title">주요 시장 지표 (환율 · 원자재 · 금)</div>
+      <div class="grid-2">
+        <div class="fx-row"><div><div class="m-name">미국 USD</div><div class="m-val">1,322.80 원</div></div><span class="chg dn">△4.70</span></div>
+        <div class="fx-row"><div><div class="m-name">일본 JPY(100엔)</div><div class="m-val">819.68 원</div></div><span class="chg dn">△2.99</span></div>
+        <div class="fx-row"><div><div class="m-name">유럽연합 EUR</div><div class="m-val">1,427.04 원</div></div><span class="chg dn">△4.47</span></div>
+        <div class="fx-row"><div><div class="m-name">중국 CNY</div><div class="m-val">197.90 원</div></div><span class="chg dn">△0.64</span></div>
+        <div class="fx-row"><div><div class="m-name">WTI (서부텍사스유)</div><div class="m-val">$77.51 / 배럴</div></div><span class="chg up">+0.31</span></div>
+        <div class="fx-row"><div><div class="m-name">휘발유</div><div class="m-val">1,844.90 원</div></div><span class="chg dn">△1.02</span></div>
+        <div class="fx-row"><div><div class="m-name">국제 금</div><div class="m-val">$3,762.00</div></div><span class="chg up">+18.30</span></div>
+        <div class="fx-row"><div><div class="m-name">국내 금</div><div class="m-val">159,650 원</div></div><span class="chg up">+2,690</span></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FORTUNE -->
+    <section id="tab-fortune" class="panel">
+      <div class="sec-title">오늘의 띠별 운세 (12/14 · 임술일 · 좋은 띠: 토끼 / 조심할 띠: 용)</div>
+      <div class="grid-3">
+        <div class="f-card"><div class="f-top"><span class="f-name">쥐띠</span><span class="f-badge f-norm">보통</span></div><div class="f-desc">크게 흔들릴 일 없는 평평한 날. 벌이기보다 하던 일 마무리 추천</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">소띠</span><span class="f-badge f-warn">주의</span></div><div class="f-desc">말이 꼬이기 쉬운 날. 단톡방·대화에서 한마디 줄이기</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">호랑이띠</span><span class="f-badge f-good">도움</span></div><div class="f-desc">같은 편이 모이는 날. 혼자 애쓰기보다 협업 시 속도↑</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">토끼띠</span><span class="f-badge f-great">베스트</span></div><div class="f-desc">육합으로 붙는 날! 미뤄둔 연락·약속 먼저 잡으면 술술</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">용띠</span><span class="f-badge f-caut">조심</span></div><div class="f-desc">정면으로 부딪히는 날. 말다툼·급한 결정은 하루 미루기</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">뱀띠</span><span class="f-badge f-warn">주의</span></div><div class="f-desc">괜히 미운 사람이 생기는 날. 서두르지 않고 속도 조절</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">말띠</span><span class="f-badge f-good">도움</span></div><div class="f-desc">주변 도움을 받기 좋은 날. 무리하지 말고 반만 진행</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">양띠</span><span class="f-badge f-warn">주의</span></div><div class="f-desc">말이 꼬이기 쉬우나 주도권은 나에게. 차분히 먼저 움직이기</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">원숭이띠</span><span class="f-badge f-norm">보통</span></div><div class="f-desc">평평하게 흐르는 날. 베푸는 만큼 내 몫도 꼼꼼히 챙기기</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">닭띠</span><span class="f-badge f-caut">조심</span></div><div class="f-desc">뒤에서 새는 기운 주의. 금전 거래·보증 요청은 거절</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">개띠</span><span class="f-badge f-great">내 날</span></div><div class="f-desc">내 기운이 서는 날. 추진력 좋으나 고집은 조금 낮추기</div></div>
+        <div class="f-card"><div class="f-top"><span class="f-name">돼지띠</span><span class="f-badge f-norm">보통</span></div><div class="f-desc">조용히 준비하기 좋은 날. 양보할 곳에선 한 발 물러서기</div></div>
+      </div>
+      <div class="tip">가볍게 참고하는 하루의 흐름 · 오늘도 기분 좋은 하루 보내세요</div>
+    </section>
+  </main>
+
+<script>
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
