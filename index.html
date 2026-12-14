@@ -406,7 +406,7 @@
     <div class="wrap">
       <span class="badge">MORNING BRIEF</span>
       <h1>오늘의 모닝 브리핑</h1>
-      <div class="sub">2026년 12월 14일 (월) · 제목을 누르면 기사 원문으로 바로 연결됩니다</div>
+      <div class="sub" id="hdr-sub">2026년 12월 14일 (월) · 제목을 누르면 기사 원문으로 바로 연결됩니다</div>
     </div>
   </header>
 
@@ -548,7 +548,6 @@
 
     <!-- TAB 2: MARKET -->
     <section id="tab-market" class="panel">
-      <div class="tip" style="margin-top:0;margin-bottom:14px;text-align:left;font-weight:500;">💡 <strong>실시간 현황</strong>을 보고 싶으면 해당 지표를 눌러 주세요 · 출처: <strong>네이버 증권</strong></div>
       <div class="sec-title">국내 증시 지표 (12/14 09:39 기준)</div>
       <div class="grid-3">
         <a class="m-card" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스피</div><span class="m-arr">↗</span></div><div class="m-val">5,156.02</div><span class="chg up">+91.70 +1.81%</span></a>
@@ -604,12 +603,19 @@
   </main>
 
 <script>
+  const SUB_TEXTS = {
+    news: '2026년 12월 14일 (월) · 제목을 누르면 기사 원문으로 바로 연결됩니다',
+    market: '2026년 12월 14일 (월) · 실시간 현황은 지표를 눌러 확인하세요 (출처: 네이버 증권)',
+    fortune: '2026년 12월 14일 (월) · 띠를 누르면 연도별 운세가 펼쳐집니다 (출처: 한국경제)'
+  };
+  const hdrSub = document.getElementById('hdr-sub');
   document.querySelectorAll('.tab').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      if (hdrSub && SUB_TEXTS[btn.dataset.tab]) hdrSub.textContent = SUB_TEXTS[btn.dataset.tab];
     });
   });
   const fGrid = document.querySelector('#tab-fortune .grid-3');
