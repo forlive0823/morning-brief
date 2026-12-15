@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko" data-wide>
 <head>
+<script>
+(function(){
+  var d = new URLSearchParams(location.search).get('d');
+  if (d && /^\d{6}$/.test(d) && d !== '261216') {
+    location.replace('./archive/' + d + '.html' + location.search);
+  }
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>신철규와 함께 하는 오늘의 모닝 브리핑</title>
@@ -438,8 +446,8 @@
         <div class="news-item">
           <span class="num">01</span>
           <div class="links">
-            <a class="art-link" href="https://www.hankyung.com/article/2026121518221" target="_blank" rel="noopener">
-              <span>'남편 생기면 못 하잖아요'…30대 여성, 혼자 나가 살더니</span><span class="arrow">↗</span>
+            <a class="art-link" href="https://www.mk.co.kr/news/society/12234829" target="_blank" rel="noopener">
+              <span>매경이 전하는 세상의 지식 (매-세-지, 12월 16일)</span><span class="arrow">↗</span>
             </a>
           </div>
         </div>
@@ -459,8 +467,8 @@
         <div class="news-item">
           <span class="num">03</span>
           <div class="links">
-            <a class="art-link" href="https://www.hankyung.com/article/202612162298i" target="_blank" rel="noopener">
-              <span class="art-body"><span class="art-tag">[월가 업&amp;다운]</span><span>JP모간, 내년 S&P500 목표치 8200→7700…월가 낙관론 후퇴</span></span><span class="arrow">↗</span>
+            <a class="art-link" href="https://www.hankyung.com/article/2026121623946" target="_blank" rel="noopener">
+              <span class="art-body"><span class="art-tag">[뉴욕증시 브리핑]</span><span>다우지수, 올해 상승분 다 내놨다…엔비디아 연중 최저</span></span><span class="arrow">↗</span>
             </a>
           </div>
         </div>
@@ -533,8 +541,8 @@
         <div class="news-item">
           <span class="num">10</span>
           <div class="links">
-            <a class="art-link" href="https://www.hankyung.com/article/2026121522247" target="_blank" rel="noopener">
-              <span>한국인들도 '이젠 안 가요' 맘 변했다…파리에 무슨 일이</span><span class="arrow">↗</span>
+            <a class="art-link" href="https://www.hankyung.com/article/202612147674Q" target="_blank" rel="noopener">
+              <span class="art-body"><span class="art-tag">[김상훈의 상속비밀노트]</span><span>"아버지가 반씩 나누랬잖아"…유산 안 주는 오빠 어쩌나</span></span><span class="arrow">↗</span>
             </a>
           </div>
         </div>
