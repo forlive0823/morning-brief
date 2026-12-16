@@ -407,6 +407,58 @@
     margin-top: 1px;
   }
 
+
+  /* ===== 지표 이름 옆 티커 태그 ===== */
+  .m-top { flex-wrap: nowrap; }
+  .m-name {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .m-ticker {
+    display: inline-block;
+    flex: 0 0 auto;
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 4px;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+
+  /* ===== 띠별운세 동물 아이콘 ===== */
+  .f-top { flex-wrap: nowrap; gap: 6px; }
+  .f-name-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .f-name { font-size: 15px; white-space: nowrap; }
+  .f-badge { padding: 3px 8px; }
+  .f-ico {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #F4F7FC;
+    border: 1px solid var(--border);
+    font-size: 15px;
+    line-height: 1;
+    overflow: hidden;
+  }
+  .f-badge { flex: 0 0 auto; white-space: nowrap; }
+  .f-detail-title .f-name { white-space: normal; }
+  .f-detail-title .f-ico { width: 26px; height: 26px; font-size: 14px; }
+
   .tip {
     background: var(--hdr);
     color: var(--navy);
@@ -555,34 +607,34 @@
     <section id="tab-market" class="panel">
       <div class="sec-title">국내 증시 지표 (12/16 09:04 기준)</div>
       <div class="grid-3">
-        <a class="m-card" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스피</div><span class="m-arr">↗</span></div><div class="m-val">4,875.79</div><span class="chg dn">△134.25 △2.68%</span></a>
-        <a class="m-card" href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스닥</div><span class="m-arr">↗</span></div><div class="m-val">729.16</div><span class="chg dn">△11.36 △1.53%</span></a>
-        <a class="m-card" href="https://finance.naver.com/sise/sise_index.naver?code=KPI200" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스피 200</div><span class="m-arr">↗</span></div><div class="m-val">744.26</div><span class="chg dn">△21.61 △2.82%</span></a>
+        <a class="m-card" href="https://finance.naver.com/sise/sise_index.naver?code=KOSPI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스피<span class="m-ticker">KOSPI</span></div><span class="m-arr">↗</span></div><div class="m-val">4,875.79</div><span class="chg dn">△134.25 △2.68%</span></a>
+        <a class="m-card" href="https://finance.naver.com/sise/sise_index.naver?code=KOSDAQ" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스닥<span class="m-ticker">KOSDAQ</span></div><span class="m-arr">↗</span></div><div class="m-val">729.16</div><span class="chg dn">△11.36 △1.53%</span></a>
+        <a class="m-card" href="https://finance.naver.com/sise/sise_index.naver?code=KPI200" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스피 200<span class="m-ticker">K200</span></div><span class="m-arr">↗</span></div><div class="m-val">744.26</div><span class="chg dn">△21.61 △2.82%</span></a>
       </div>
 
       <div class="sec-title">세계 주요 증시 현황 (12/16 09:04 기준)</div>
       <div class="grid-3">
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=DJI@DJI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">다우 산업</div><span class="m-arr">↗</span></div><div class="m-val">47,713.51</div><span class="chg dn">△786.04 △1.62%</span></a>
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=NAS@IXIC" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">나스닥 종합</div><span class="m-arr">↗</span></div><div class="m-val">23,106.43</div><span class="chg dn">△202.32 △0.87%</span></a>
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=SPI@SPX" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">S&amp;P 500</div><span class="m-arr">↗</span></div><div class="m-val">6,893.46</div><span class="chg dn">△91.12 △1.30%</span></a>
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=NII@NI225" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">니케이 225</div><span class="m-arr">↗</span></div><div class="m-val">58,198.21</div><span class="chg dn">△485.35 △0.83%</span></a>
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=SHS@000001" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">상해종합</div><span class="m-arr">↗</span></div><div class="m-val">3,627.56</div><span class="chg dn">△5.02 △0.14%</span></a>
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=HSI@HSI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">항셍</div><span class="m-arr">↗</span></div><div class="m-val">22,126.36</div><span class="chg dn">△206.01 △0.92%</span></a>
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=LNS@FTSE100" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">영국 FTSE100</div><span class="m-arr">↗</span></div><div class="m-val">10,604.86</div><span class="chg dn">△152.85 △1.42%</span></a>
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=XTR@DAX30" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">독일 DAX</div><span class="m-arr">↗</span></div><div class="m-val">25,141.77</div><span class="chg dn">△216.55 △0.85%</span></a>
-        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=PAS@CAC40" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">프랑스 CAC40</div><span class="m-arr">↗</span></div><div class="m-val">8,124.02</div><span class="chg dn">△92.06 △1.12%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=DJI@DJI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">다우 산업<span class="m-ticker">DJI</span></div><span class="m-arr">↗</span></div><div class="m-val">47,713.51</div><span class="chg dn">△786.04 △1.62%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=NAS@IXIC" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">나스닥 종합<span class="m-ticker">IXIC</span></div><span class="m-arr">↗</span></div><div class="m-val">23,106.43</div><span class="chg dn">△202.32 △0.87%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=SPI@SPX" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">S&amp;P 500<span class="m-ticker">SPX</span></div><span class="m-arr">↗</span></div><div class="m-val">6,893.46</div><span class="chg dn">△91.12 △1.30%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=NII@NI225" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">니케이 225<span class="m-ticker">N225</span></div><span class="m-arr">↗</span></div><div class="m-val">58,198.21</div><span class="chg dn">△485.35 △0.83%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=SHS@000001" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">상해종합<span class="m-ticker">SSEC</span></div><span class="m-arr">↗</span></div><div class="m-val">3,627.56</div><span class="chg dn">△5.02 △0.14%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=HSI@HSI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">항셍<span class="m-ticker">HSI</span></div><span class="m-arr">↗</span></div><div class="m-val">22,126.36</div><span class="chg dn">△206.01 △0.92%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=LNS@FTSE100" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">영국 FTSE100<span class="m-ticker">FTSE</span></div><span class="m-arr">↗</span></div><div class="m-val">10,604.86</div><span class="chg dn">△152.85 △1.42%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=XTR@DAX30" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">독일 DAX<span class="m-ticker">DAX</span></div><span class="m-arr">↗</span></div><div class="m-val">25,141.77</div><span class="chg dn">△216.55 △0.85%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=PAS@CAC40" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">프랑스 CAC40<span class="m-ticker">CAC</span></div><span class="m-arr">↗</span></div><div class="m-val">8,124.02</div><span class="chg dn">△92.06 △1.12%</span></a>
       </div>
 
       <div class="sec-title">주요 시장 지표 (환율·원자재·금 · 12/16 09:04 기준)</div>
       <div class="grid-2">
-        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">미국 USD</div><span class="m-arr">↗</span></div><div class="m-val">1,344.40 원</div><span class="chg up">+3.40</span></a>
-        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">일본 JPY(100엔)</div><span class="m-arr">↗</span></div><div class="m-val">831.30 원</div><span class="chg up">+2.47</span></a>
-        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">유럽연합 EUR</div><span class="m-arr">↗</span></div><div class="m-val">1,446.57 원</div><span class="chg up">+2.98</span></a>
-        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">중국 CNY</div><span class="m-arr">↗</span></div><div class="m-val">200.54 원</div><span class="chg up">+0.62</span></a>
-        <a class="m-card" href="https://finance.naver.com/marketindex/worldOilDetail.naver?marketindexCd=OIL_CL" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">WTI (서부텍사스유)</div><span class="m-arr">↗</span></div><div class="m-val">$75.86 / 배럴</div><span class="chg dn">△0.22</span></a>
-        <a class="m-card" href="https://finance.naver.com/marketindex/oilDetail.naver?marketindexCd=OIL_GSL" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">휘발유</div><span class="m-arr">↗</span></div><div class="m-val">1,831.00 원</div><span class="chg dn">△2.01</span></a>
-        <a class="m-card" href="https://finance.naver.com/marketindex/worldGoldDetail.naver?marketindexCd=CMDT_GC" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">국제 금</div><span class="m-arr">↗</span></div><div class="m-val">$3,718.20</div><span class="chg dn">△19.90</span></a>
-        <a class="m-card" href="https://finance.naver.com/marketindex/goldDetail.naver" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">국내 금</div><span class="m-arr">↗</span></div><div class="m-val">160,380 원</div><span class="chg up">+290</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">미국<span class="m-ticker">USD/KRW</span></div><span class="m-arr">↗</span></div><div class="m-val">1,344.40 원</div><span class="chg up">+3.40</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">일본<span class="m-ticker">JPY/100</span></div><span class="m-arr">↗</span></div><div class="m-val">831.30 원</div><span class="chg up">+2.47</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">유럽<span class="m-ticker">EUR/KRW</span></div><span class="m-arr">↗</span></div><div class="m-val">1,446.57 원</div><span class="chg up">+2.98</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">중국<span class="m-ticker">CNY/KRW</span></div><span class="m-arr">↗</span></div><div class="m-val">200.54 원</div><span class="chg up">+0.62</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/worldOilDetail.naver?marketindexCd=OIL_CL" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">WTI<span class="m-ticker">CL</span></div><span class="m-arr">↗</span></div><div class="m-val">$75.86 / 배럴</div><span class="chg dn">△0.22</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/oilDetail.naver?marketindexCd=OIL_GSL" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">휘발유<span class="m-ticker">GAS</span></div><span class="m-arr">↗</span></div><div class="m-val">1,831.00 원</div><span class="chg dn">△2.01</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/worldGoldDetail.naver?marketindexCd=CMDT_GC" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">국제 금<span class="m-ticker">XAU</span></div><span class="m-arr">↗</span></div><div class="m-val">$3,718.20</div><span class="chg dn">△19.90</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/goldDetail.naver" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">국내 금<span class="m-ticker">KRX</span></div><span class="m-arr">↗</span></div><div class="m-val">160,380 원</div><span class="chg up">+290</span></a>
       </div>
     </section>
 
@@ -590,82 +642,82 @@
     <section id="tab-fortune" class="panel">
       <div class="sec-title">오늘의 띠별 운세 (12/16 · 갑자일 · 좋은 띠: 소띠 / 조심할 띠: 말띠)</div>
       <div class="grid-3">
-        <div class="f-card"><div class="f-top"><span class="f-name">쥐띠</span><span class="f-badge f-great">내 날</span></div><div class="f-desc">내 글자와 같은 기운이 서는 날. 미는 힘은 세지만 고집도 세지니 내 몫부터 챙기기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐭</span><span class="f-name">쥐띠</span></div><span class="f-badge f-great">내 날</span></div><div class="f-desc">내 글자와 같은 기운이 서는 날. 미는 힘은 세지만 고집도 세지니 내 몫부터 챙기기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">48년생</span><span>오랜 지인과 나누는 대화에서 따뜻한 위안을 얻는다. 건강 관리에 꾸준히 신경 쓰면 겨울을 건강하게 보낸다.</span></div>
 <div class="fy-row"><span class="fy-yr">60년생</span><span>취미 활동에 차분히 집중하기 좋은 날이다. 좋아하는 일을 천천히 즐기다 보면 마음이 한결 가벼워진다.</span></div>
 <div class="fy-row"><span class="fy-yr">72년생</span><span>커리어 방향을 조용히 점검해 보기 좋은 날이다. 자녀와 대화를 나누며 서로의 생각을 확인하는 것도 좋다.</span></div>
 <div class="fy-row"><span class="fy-yr">84년생</span><span>직장에서 맡은 업무를 꼼꼼히 마무리하기에 좋은 흐름이다. 작은 성과가 쌓이면 큰 신뢰로 이어진다.</span></div>
 <div class="fy-row"><span class="fy-yr">96년생</span><span>자기계발에 투자한 노력이 서서히 빛을 발하는 날이다. 목표를 향해 한 걸음씩 나아가는 것만으로도 충분하다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">소띠</span><span class="f-badge f-good">합</span></div><div class="f-desc">육합으로 붙는 날. 미뤄 둔 연락을 먼저 하면 받아 주는 쪽으로 흐름</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐮</span><span class="f-name">소띠</span></div><span class="f-badge f-good">합</span></div><div class="f-desc">육합으로 붙는 날. 미뤄 둔 연락을 먼저 하면 받아 주는 쪽으로 흐름</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">49년생</span><span>가족과 함께하는 소소한 시간이 큰 행복이 된다. 손자녀와 나누는 이야기에서 활력을 되찾을 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">61년생</span><span>오랜 친구와 가볍게 산책하거나 차 한 잔 나누기에 좋은 날이다. 여유로운 대화 속에서 새로운 아이디어가 떠오를 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">73년생</span><span>재테크 관련 정보를 차분히 살펴보기 좋은 날이다. 부부가 함께 가계 계획을 점검하면 더욱 든든한 하루가 된다.</span></div>
 <div class="fy-row"><span class="fy-yr">85년생</span><span>꾸준히 해온 업무 방식이 좋은 평가로 이어지는 날이다. 내 집 마련을 위한 정보를 틈틈이 모아두면 도움이 된다.</span></div>
 <div class="fy-row"><span class="fy-yr">97년생</span><span>취업 준비 과정에서 방향이 조금씩 잡혀가는 느낌이 드는 날이다. 연애에서도 솔직한 마음을 전하면 긍정적인 반응을 얻을 수 있다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">호랑이띠</span><span class="f-badge f-norm">보통</span></div><div class="f-desc">크게 흔들릴 일 없는 평평한 날. 벌이기보다 하던 걸 마무리하기 좋음</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐯</span><span class="f-name">호랑이띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">크게 흔들릴 일 없는 평평한 날. 벌이기보다 하던 걸 마무리하기 좋음</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">50년생</span><span>평소 건강 관리의 성과가 고스란히 드러나는 날이다. 지인들 사이에서 자연스럽게 존재감이 빛나는 하루가 될 것이다.</span></div>
 <div class="fy-row"><span class="fy-yr">62년생</span><span>취미 활동에서 그동안 갈고닦은 실력이 자연스럽게 발휘된다. 애쓰지 않아도 주변에서 먼저 인정해주는 하루가 될 것이다.</span></div>
 <div class="fy-row"><span class="fy-yr">74년생</span><span>직장에서 오랜 경험에서 나오는 판단력이 빛을 발하는 날이다. 자녀 교육 문제에서도 균형 잡힌 시각이 가족에게 큰 힘이 된다.</span></div>
 <div class="fy-row"><span class="fy-yr">86년생</span><span>평소 성실하게 쌓아온 업무 역량이 주변에 자연스럽게 드러나는 날이다. 굳이 나서지 않아도 동료들이 먼저 의지해올 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">98년생</span><span>그동안 꾸준히 준비해온 것들이 면접이나 과제에서 자연스럽게 드러나는 날이다. 연애에서도 진심이 상대에게 잘 전달된다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">토끼띠</span><span class="f-badge f-warn">형</span></div><div class="f-desc">말이 꼬이기 쉬운 날. 단톡방·대화에서 한마디 줄이면 하루가 편해짐</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐰</span><span class="f-name">토끼띠</span></div><span class="f-badge f-warn">형</span></div><div class="f-desc">말이 꼬이기 쉬운 날. 단톡방·대화에서 한마디 줄이면 하루가 편해짐</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">51년생</span><span>건강을 위한 가벼운 실내 운동을 꾸준히 이어가기에 좋은 날이다. 가족의 작은 배려가 마음을 따뜻하게 채워준다.</span></div>
 <div class="fy-row"><span class="fy-yr">63년생</span><span>평소 즐기던 여행 계획을 차분히 세워보기에 좋은 날이다. 소중한 친구에게 먼저 연락해보면 반가운 만남으로 이어질 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">75년생</span><span>커리어에서 꾸준히 이어온 흐름이 안정적으로 유지되는 날이다. 부부가 함께 자녀의 학습 방향을 이야기해보면 좋은 결론을 얻을 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">87년생</span><span>직장에서 묵묵히 맡은 역할을 해내는 것이 가장 큰 경쟁력이 되는 날이다. 결혼이나 미래 계획에 대해 연인과 차분히 대화를 나눠보자.</span></div>
 <div class="fy-row"><span class="fy-yr">99년생</span><span>자기계발을 위한 학습에 집중하기 좋은 흐름이다. 연애에서 작은 배려 하나가 관계를 더욱 단단하게 만들어준다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">용띠</span><span class="f-badge f-good">도움</span></div><div class="f-desc">같은 편이 모이는 날. 혼자 애쓰기보다 부탁하고 도움 받으면 일이 빨라짐</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐲</span><span class="f-name">용띠</span></div><span class="f-badge f-good">도움</span></div><div class="f-desc">같은 편이 모이는 날. 혼자 애쓰기보다 부탁하고 도움 받으면 일이 빨라짐</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">52년생</span><span>오래된 지인과의 연락이 뜻밖의 즐거움을 가져다주는 날이다. 건강을 위한 규칙적인 식사 습관을 이어가는 것이 중요하다.</span></div>
 <div class="fy-row"><span class="fy-yr">64년생</span><span>오랜 친구와 함께 겨울 나들이를 계획해보기에 좋은 날이다. 여유로운 취미 생활 속에서 삶의 활력을 되찾을 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">76년생</span><span>재테크 계획을 꼼꼼하게 점검하기에 좋은 흐름이다. 커리어에서 쌓아온 경험이 안정적인 결과를 만들어준다.</span></div>
 <div class="fy-row"><span class="fy-yr">88년생</span><span>직장에서 꾸준함이 빛을 발하는 날로, 성실한 태도가 주변의 신뢰를 높여준다. 육아와 업무 사이에서 균형을 잡으려는 노력이 빛나는 하루다.</span></div>
 <div class="fy-row"><span class="fy-yr">00년생</span><span>학업이나 첫 사회생활에서 성실하게 임하는 태도가 좋은 인상을 남기는 날이다. 친구와 나누는 대화에서 새로운 아이디어를 얻을 수 있다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">뱀띠</span><span class="f-badge f-norm">보통</span></div><div class="f-desc">조용한 날. 남들이 움직일 때 나는 준비하는 쪽이 이득</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐍</span><span class="f-name">뱀띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">조용한 날. 남들이 움직일 때 나는 준비하는 쪽이 이득</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">53년생</span><span>가족과 함께하는 따뜻한 저녁 식사가 하루의 피로를 말끔히 씻어주는 날이다. 건강 점검을 미루지 않고 실천하면 좋다.</span></div>
 <div class="fy-row"><span class="fy-yr">65년생</span><span>제2의 인생을 위한 새로운 취미를 탐색해보기에 좋은 날이다. 여행 정보를 모아두면 머지않아 즐거운 출발을 할 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">77년생</span><span>꾸준히 이어온 커리어가 안정적인 성과로 이어지는 날이다. 자녀의 교육 방향에 대해 배우자와 의견을 나누면 좋은 결론이 나온다.</span></div>
 <div class="fy-row"><span class="fy-yr">89년생</span><span>직장에서 맡은 프로젝트를 차분하게 진행하기에 좋은 흐름이다. 내 집 마련을 위한 정보를 꼼꼼히 모아두면 준비가 한결 수월해진다.</span></div>
 <div class="fy-row"><span class="fy-yr">01년생</span><span>학업이나 첫 직장 생활에서 성실한 태도가 주변에 긍정적인 인상을 남기는 날이다. 연애에서도 진심이 상대에게 자연스럽게 전달된다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">말띠</span><span class="f-badge f-caut">충</span></div><div class="f-desc">정면으로 부딪히는 날. 말다툼·급한 결정은 하루만 미루기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐴</span><span class="f-name">말띠</span></div><span class="f-badge f-caut">충</span></div><div class="f-desc">정면으로 부딪히는 날. 말다툼·급한 결정은 하루만 미루기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">54년생</span><span>가까운 지인들과 함께하는 자리에서 유대감이 깊어지는 날이다. 함께 나누는 대화가 건강한 활력으로 이어진다.</span></div>
 <div class="fy-row"><span class="fy-yr">66년생</span><span>취미 모임에서 함께하는 즐거움이 배가 되는 날이다. 오랜 친구와 힘을 모아 여행 계획을 세워보면 더욱 신나는 결과가 나온다.</span></div>
 <div class="fy-row"><span class="fy-yr">78년생</span><span>직장에서 동료와 협력하면 혼자 움직일 때보다 훨씬 좋은 성과를 낼 수 있는 날이다. 배우자와 함께 재테크 방향을 의논해보자.</span></div>
 <div class="fy-row"><span class="fy-yr">90년생</span><span>취업 준비나 자기계발 과정에서 스터디 그룹이나 멘토와 함께 움직이면 더 큰 힘을 발휘할 수 있다. 연대가 오늘의 가장 강한 무기다.</span></div>
 <div class="fy-row"><span class="fy-yr">02년생</span><span>학교 과제나 첫 직장 생활에서 팀원들과 적극적으로 소통하면 좋은 결과가 나오는 날이다. 친구와 함께 도전하는 일이 즐거움으로 이어진다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">양띠</span><span class="f-badge f-warn">원진</span></div><div class="f-desc">괜히 미운 사람이 생기는 날. 그 사람 탓이 아니라 날이 그런 것이니 감정은 한발 늦추기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐑</span><span class="f-name">양띠</span></div><span class="f-badge f-warn">원진</span></div><div class="f-desc">괜히 미운 사람이 생기는 날. 그 사람 탓이 아니라 날이 그런 것이니 감정은 한발 늦추기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">55년생</span><span>손자녀와 함께하는 시간이 활력을 불어넣어 주는 날이다. 건강을 위해 가볍게 움직이는 습관을 이어가면 더욱 좋다.</span></div>
 <div class="fy-row"><span class="fy-yr">67년생</span><span>오래 꿈꿔온 취미 활동을 하나씩 실천해보기에 좋은 날이다. 여행을 계획하거나 친구와 가벼운 나들이를 나서보자.</span></div>
 <div class="fy-row"><span class="fy-yr">79년생</span><span>직장에서 꾸준히 이어온 흐름이 안정적인 성과를 만들어주는 날이다. 부부가 함께 자녀 교육이나 재테크 방향을 점검해보면 좋다.</span></div>
 <div class="fy-row"><span class="fy-yr">91년생</span><span>자기계발을 위해 꾸준히 쌓아온 노력이 조금씩 빛을 발하기 시작하는 날이다. 연애에서 솔직한 감정을 표현하면 관계가 더욱 단단해진다.</span></div>
 <div class="fy-row"><span class="fy-yr">03년생</span><span>학업에 집중하기 좋은 흐름으로, 꾸준히 공부한 내용이 머릿속에 잘 정리되는 날이다. 친구와의 관계에서도 작은 배려가 큰 신뢰를 쌓아준다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">원숭이띠</span><span class="f-badge f-good">도움</span></div><div class="f-desc">같은 편이 모이는 날. 내가 주도권을 쥐고 먼저 제안하면 통해</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐵</span><span class="f-name">원숭이띠</span></div><span class="f-badge f-good">도움</span></div><div class="f-desc">같은 편이 모이는 날. 내가 주도권을 쥐고 먼저 제안하면 통해</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">56년생</span><span>예상치 못한 변화가 오히려 건강 관리에 대한 새로운 관심을 불러일으키는 날이다. 지인과의 대화에서 신선한 자극을 받을 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">68년생</span><span>취미나 여행에서 새로운 방향을 시도해보고 싶은 마음이 생기는 날이다. 차분하게 자신이 진정으로 즐기는 것이 무엇인지 돌아보면 좋다.</span></div>
 <div class="fy-row"><span class="fy-yr">80년생</span><span>직장에서 새로운 변화의 흐름이 느껴지는 날이다. 차분하게 방향을 점검하고 나서면 오히려 더 좋은 기회로 이어질 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">92년생</span><span>취업이나 연애에서 새로운 자극이 찾아와 기존 방식을 돌아보게 되는 날이다. 한 발 물러서 생각하면 더 나은 선택이 보인다.</span></div>
 <div class="fy-row"><span class="fy-yr">04년생</span><span>학업이나 친구 관계에서 예상치 못한 변화가 생길 수 있지만, 차분히 받아들이면 오히려 성장의 계기가 된다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">닭띠</span><span class="f-badge f-warn">파</span></div><div class="f-desc">약속이 한 번 어긋나기 쉬운 날. 중요한 일정은 미리 한 번 더 확인하기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐔</span><span class="f-name">닭띠</span></div><span class="f-badge f-warn">파</span></div><div class="f-desc">약속이 한 번 어긋나기 쉬운 날. 중요한 일정은 미리 한 번 더 확인하기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">57년생</span><span>가족과 함께 겨울 저녁을 따뜻하게 보내기에 좋은 날이다. 오랜 지인에게 먼저 안부를 전하면 반가운 소식이 돌아올 수 있다.</span></div>
 <div class="fy-row"><span class="fy-yr">69년생</span><span>평소 즐기던 취미에 차분히 몰두하기에 좋은 흐름이다. 친한 친구와 함께 소소한 겨울 나들이를 계획해보면 좋다.</span></div>
 <div class="fy-row"><span class="fy-yr">81년생</span><span>직장에서 꾸준함이 좋은 평가로 이어지는 날이다. 결혼이나 내 집 마련을 위한 준비를 조금씩 구체화해보면 든든한 하루가 된다.</span></div>
 <div class="fy-row"><span class="fy-yr">93년생</span><span>자기계발에 투자한 시간이 천천히 성과로 나타나기 시작하는 날이다. 연애에서도 안정적인 흐름 속에서 서로에 대한 이해가 깊어진다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">개띠</span><span class="f-badge f-norm">보통</span></div><div class="f-desc">크게 흔들릴 일 없는 날. 무리하지 말고 반만 하고 내일로 넘기기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐶</span><span class="f-name">개띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">크게 흔들릴 일 없는 날. 무리하지 말고 반만 하고 내일로 넘기기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">58년생</span><span>가까운 지인들과 함께 움직이면 혼자보다 훨씬 즐거운 하루가 된다. 가족과의 협력이 건강한 일상을 만들어주는 날이다.</span></div>
 <div class="fy-row"><span class="fy-yr">70년생</span><span>직장에서 동료와 힘을 합치면 기대 이상의 성과를 거둘 수 있는 날이다. 배우자와 함께 자녀 교육이나 재테크 방향을 의논해보면 더욱 좋다.</span></div>
 <div class="fy-row"><span class="fy-yr">82년생</span><span>팀 프로젝트에서 적극적으로 소통하면 혼자 할 때보다 훨씬 강한 결과물이 나오는 날이다. 육아에서도 배우자와의 협력이 빛을 발한다.</span></div>
 <div class="fy-row"><span class="fy-yr">94년생</span><span>취업 준비나 자기계발에서 함께 공부하는 동료나 멘토와 연대하면 큰 힘이 되는 날이다. 연인과 함께 목표를 나누면 관계가 더욱 단단해진다.</span></div>
 </div></div>
-        <div class="f-card"><div class="f-top"><span class="f-name">돼지띠</span><span class="f-badge f-norm">보통</span></div><div class="f-desc">조용한 날. 에너지가 밖으로 나가니 저녁엔 일찍 쉬기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐷</span><span class="f-name">돼지띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">조용한 날. 에너지가 밖으로 나가니 저녁엔 일찍 쉬기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
 <div class="fy-row"><span class="fy-yr">59년생</span><span>오늘의 흐름이 가장 잘 맞는 날로, 가족과 함께하는 자리에서 주도적으로 나서면 모두에게 좋은 기억이 남는다.</span></div>
 <div class="fy-row"><span class="fy-yr">71년생</span><span>직장에서 주도적으로 아이디어를 제안하면 주변의 긍정적인 반응을 얻을 수 있는 날이다. 배우자와 함께 재테크 계획을 논의해보자.</span></div>
 <div class="fy-row"><span class="fy-yr">83년생</span><span>직장에서 먼저 나서서 역할을 맡으면 커리어에 좋은 발판이 되는 날이다. 내 집 마련이나 결혼 계획을 구체적으로 추진하기에도 좋다.</span></div>
@@ -726,13 +778,14 @@
 
       const name = card.querySelector('.f-name').textContent;
       const badge = card.querySelector('.f-badge').outerHTML;
+      const ico = card.querySelector('.f-ico') ? card.querySelector('.f-ico').outerHTML : '';
       const yearsHtml = card.querySelector('.f-years').innerHTML;
 
       const panel = document.createElement('div');
       panel.className = 'f-detail-panel';
       panel.innerHTML =
         `<div class="f-detail-head">` +
-          `<div class="f-detail-title"><span>${name} 연도별 운세</span>${badge}</div>` +
+          `<div class="f-detail-title">${ico}<span>${name} 연도별 운세</span>${badge}</div>` +
           `<button type="button" class="f-detail-close">닫기 ✕</button>` +
         `</div>` +
         `<div class="f-detail-list">${yearsHtml}</div>`;
