@@ -48,7 +48,9 @@
     color: var(--text);
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     line-height: 1.5;
-    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
   .hdr {
     background: var(--hdr);
@@ -471,6 +473,22 @@
     margin-top: 8px;
     text-align: center;
   }
+
+  /* ---------- 맨 위로 ---------- */
+  .to-top {
+    position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 60;
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--card); background: color-mix(in srgb, var(--card) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    color: var(--navy); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+    box-shadow: 0 6px 18px rgba(23,45,89,.18), 0 1px 0 rgba(255,255,255,.6) inset;
+    opacity: 0; transform: translateY(10px) scale(.94); pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .to-top.on { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top:active { transform: scale(.93); opacity: .85; }
+  .to-top svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -731,6 +749,8 @@
     </section>
   </main>
 
+<button class="to-top" type="button" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+
 <script>
   const SUB_TEXTS = {
     news: { text: '제목을 누르시면 기사 원문으로 연결됩니다.', src: '' },
@@ -799,6 +819,26 @@
       anchor.insertAdjacentElement('afterend', panel);
     });
   });
+</script>
+<script>
+(function(){
+  var btn = document.querySelector('.to-top');
+  if (!btn) return;
+  function sync(){
+    var y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    btn.classList.toggle('on', y > 240);
+  }
+  btn.addEventListener('click', function(){
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e) { window.scrollTo(0, 0); }
+  });
+  var queued = false;
+  window.addEventListener('scroll', function(){
+    if (queued) return; queued = true;
+    requestAnimationFrame(function(){ queued = false; sync(); });
+  }, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
 </script>
 </body>
 </html>
