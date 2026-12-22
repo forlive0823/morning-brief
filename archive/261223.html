@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신철규와 함께 하는 오늘의 모닝 브리핑</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026년 12월 23일 (수)">
+<meta property="og:description" content="클릭해서 오늘의 기사 원문 보기">
+<meta property="og:image" content="https://forlive0823.github.io/morning-brief/og-cover-v9.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://forlive0823.github.io/morning-brief/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026년 12월 23일 (수)">
+<meta name="twitter:description" content="클릭해서 오늘의 기사 원문 보기">
+<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/og-cover-v9.png">
+<style>
+  :root {
+    --bg: #F6F8FC;
+    --hdr: #EBF3FF;
+    --hdr-line: #D1E0F8;
+    --navy: #172D59;
+    --royal: #2563EB;
+    --card: #FFFFFF;
+    --border: #E0E7F1;
+    --text: #171E2A;
+    --sub: #56667E;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    --blue: #2563EB;
+    --blue-bg: #EFF6FF;
+    --teal: #0F766E;
+    --teal-bg: #F0FDFA;
+    --violet: #7C3AED;
+    --violet-bg: #F5F3FF;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+    --rose: #BE123C;
+    --rose-bg: #FFF1F2;
+    --slate: #475569;
+    --slate-bg: #F1F5F9;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .hdr {
+    background: var(--hdr);
+    border-bottom: 1px solid var(--hdr-line);
+    padding: 22px 18px 18px;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--royal);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    padding: 4px 11px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .hdr h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -.02em;
+  }
+  .hdr .sub-date {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .hdr .sub-guide {
+    font-size: 12.5px;
+    color: var(--sub);
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .hdr .sub-guide .sub-src { white-space: nowrap; }
+  .tabs-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(246, 248, 252, .94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--sub);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .tab.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .main {
+    max-width: 920px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .sec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .pill-blue { color: var(--royal); background: var(--blue-bg); }
+  .pill-teal { color: var(--teal); background: var(--teal-bg); }
+  .pill-violet { color: var(--violet); background: var(--violet-bg); }
+
+  .news-item {
+    display: flex;
+    gap: 11px;
+    padding: 11px 4px;
+    border-bottom: 1px solid #F1F5F9;
+    align-items: flex-start;
+  }
+  .news-item:last-child { border-bottom: none; padding-bottom: 2px; }
+  .num {
+    flex: 0 0 auto;
+    min-width: 28px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: #EFF4FC;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 7px;
+    margin-top: 2px;
+  }
+  .links {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .art-link {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    border-radius: 8px;
+    word-break: keep-all;
+  }
+  .art-link:active, .art-link:hover {
+    background: #F1F5FD;
+    color: var(--royal);
+  }
+  .art-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .art-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--royal);
+    background: var(--blue-bg);
+    padding: 2px 7px;
+    border-radius: 6px;
+    line-height: 1.35;
+    margin-left: -7px;
+  }
+  .arrow {
+    flex: 0 0 auto;
+    color: #94A3B8;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .sec-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 18px 2px 10px;
+  }
+  .sec-title:first-child { margin-top: 2px; }
+  .sec-title-2l { margin-bottom: 0; }
+  .sec-sub {
+    font-size: 13px;
+    color: #475569;
+    font-weight: 500;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    padding: 0 2px;
+    line-height: 1.45;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .m-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  a.m-card:hover, a.m-card:active {
+    border-color: var(--royal);
+    background: #F8FBFF;
+  }
+  .m-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .m-top .m-name { margin-bottom: 0; }
+  .m-arr { font-size: 11.5px; color: #94A3B8; font-weight: 700; }
+  .m-name { font-size: 12.5px; color: var(--sub); font-weight: 600; margin-bottom: 4px; }
+  .m-val { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+  .chg {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+  }
+  .up { color: var(--red); background: var(--red-bg); }
+  .dn { color: var(--blue); background: var(--blue-bg); }
+
+  .fx-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .fx-row .m-val { margin: 0; font-size: 16.5px; }
+
+  .f-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .f-card:hover { border-color: #BFDBFE; }
+  .f-card.open {
+    border-color: var(--royal);
+    background: #F8FBFF;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, .10);
+  }
+  .f-detail-panel {
+    grid-column: 1 / -1;
+    background: var(--card);
+    border: 1.5px solid var(--royal);
+    border-radius: 16px;
+    padding: 15px 16px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, .10);
+  }
+  .f-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 11px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .f-detail-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .f-detail-close {
+    border: none;
+    background: var(--blue-bg);
+    color: var(--royal);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+  }
+  .f-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .f-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .f-name { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .f-badge { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+  .f-good { color: var(--teal); background: var(--teal-bg); }
+  .f-great { color: var(--royal); background: var(--blue-bg); }
+  .f-norm { color: var(--slate); background: var(--slate-bg); }
+  .f-warn { color: var(--amber); background: var(--amber-bg); }
+  .f-caut { color: var(--rose); background: var(--rose-bg); }
+  .f-desc { font-size: 13.5px; color: var(--text); line-height: 1.5; word-break: keep-all; }
+  .f-hint {
+    margin-top: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--royal);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .f-card.open .f-hint-txt::before { content: "연도별 운세 접기"; }
+  .f-card:not(.open) .f-hint-txt::before { content: "연도별 운세 보기"; }
+  .f-years {
+    display: none;
+    margin-top: 11px;
+    padding-top: 11px;
+    border-top: 1px dashed #DCE5F2;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fy-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    line-height: 1.48;
+    word-break: keep-all;
+  }
+  .fy-yr {
+    flex: 0 0 auto;
+    background: var(--blue-bg);
+    color: var(--navy);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 1px;
+  }
+
+
+  /* ===== 지표 이름 옆 티커 태그 ===== */
+  .m-top { flex-wrap: nowrap; }
+  .m-name {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .m-ticker {
+    display: inline-block;
+    flex: 0 0 auto;
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 4px;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+
+  /* ===== 띠별운세 동물 아이콘 ===== */
+  .f-top { flex-wrap: nowrap; gap: 6px; }
+  .f-name-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .f-name { font-size: 15px; white-space: nowrap; }
+  .f-badge { padding: 3px 8px; }
+  .f-ico {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #F4F7FC;
+    border: 1px solid var(--border);
+    font-size: 15px;
+    line-height: 1;
+    overflow: hidden;
+  }
+  .f-badge { flex: 0 0 auto; white-space: nowrap; }
+  .f-detail-title .f-name { white-space: normal; }
+  .f-detail-title .f-ico { width: 26px; height: 26px; font-size: 14px; }
+
+  .tip {
+    background: var(--hdr);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  /* ---------- 맨 위로 ---------- */
+  .to-top {
+    position: fixed; right: 16px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 60;
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--card); background: color-mix(in srgb, var(--card) 90%, transparent);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    color: var(--navy); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+    box-shadow: 0 6px 18px rgba(23,45,89,.18), 0 1px 0 rgba(255,255,255,.6) inset;
+    opacity: 0; transform: translateY(10px) scale(.94); pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .to-top.on { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top:active { transform: scale(.93); opacity: .85; }
+  .to-top svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap">
+      <span class="badge">MORNING BRIEF</span>
+      <h1>오늘의 모닝 브리핑</h1>
+      <div class="sub-date">2026년 12월 23일 (수)</div>
+      <div class="sub-guide" id="hdr-sub">제목을 누르시면 기사 원문으로 연결됩니다.</div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <div class="tabs">
+      <button class="tab active" data-tab="news">📰 헤드라인 Top 10</button>
+      <button class="tab" data-tab="market">📈 증시 · 주요지표</button>
+      <button class="tab" data-tab="fortune">🔮 오늘의 띠별운세</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <!-- TAB 1: NEWS -->
+    <section id="tab-news" class="panel active">
+      <div class="sec-card">
+        <span class="pill pill-blue">주요 브리핑</span>
+
+        <div class="news-item">
+          <span class="num">01</span>
+          <div class="links">
+            <a class="art-link" href="https://www.mk.co.kr/news/society/12240497" target="_blank" rel="noopener">
+              <span class="art-body"><span class="art-tag">(매-세-지, 12월 23일)</span><span>매경이 전하는 세상의 지식</span></span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">02</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/202612225808i" target="_blank" rel="noopener">
+              <span>오늘의 프리미엄9 콘텐츠 다이제스트(12월 22일)</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sec-card">
+        <span class="pill pill-teal">국내 · 해외 · 증시 · 산업</span>
+
+        <div class="news-item">
+          <span class="num">03</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026122261861" target="_blank" rel="noopener">
+              <span>반도체 업고 4% 성장 넘보지만…소비·건설투자 회복이 변수</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026122262211" target="_blank" rel="noopener">
+              <span>내년 4월 산업 전기료 차등…남부권 최대 17.4원 내린다</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">04</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026122365241" target="_blank" rel="noopener">
+              <span>日 1인당 GDP, 3년만에 韓추월</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026122261261" target="_blank" rel="noopener">
+              <span>한때 14% 급락했는데…외국인이 23조 쓸어담은 &#39;이 나라&#39;</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">05</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026121506776" target="_blank" rel="noopener">
+              <span>&quot;공포에 팔면 손실 확정&quot;…코스피 7500 전망한 전문가 조언 [2027 증시를 묻다]</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026122261551" target="_blank" rel="noopener">
+              <span>돈 주고도 제때 못 구한다니…잘나가던 삼전닉스에 무슨 일?</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sec-card">
+        <span class="pill pill-violet">테크 · 재테크 · 라이프</span>
+
+        <div class="news-item">
+          <span class="num">06</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026122261771" target="_blank" rel="noopener">
+              <span>AI가 머슴이 아니라 상전…&quot;앞으로는 이렇게 해야 살아남는다&quot;</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026122260801" target="_blank" rel="noopener">
+              <span>TV에 에이전틱 AI 탑재…삼성전자, 내년부터 적용</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">07</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026122261521" target="_blank" rel="noopener">
+              <span>포스코퓨처엠, 국내 첫 LFP 양극재 양산품 출하</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026122261451" target="_blank" rel="noopener">
+              <span>유럽·중남미 잠식한 중국차…현대차그룹, 美·인도서만 &#39;관세장벽&#39; 덕에 선방</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">08</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026122261081" target="_blank" rel="noopener">
+              <span>만 39세도 청년 버팀목대출…수도권 전셋집 4억까지 가능</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026122260861" target="_blank" rel="noopener">
+              <span>신용점수 900점 넘는데도 울상…&quot;이럴 줄은&quot; 희비 엇갈렸다</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">09</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/2026122264397" target="_blank" rel="noopener">
+              <span>병원에 세운 크리스마스트리…가까이 보니 &#39;담석 3000개&#39;</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026122261631" target="_blank" rel="noopener">
+              <span>무심코 시켜 먹던 배달 치킨…2028년부터 달라지는 &#39;이것&#39;</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <span class="num">10</span>
+          <div class="links">
+            <a class="art-link" href="https://www.hankyung.com/article/202612225721g" target="_blank" rel="noopener">
+              <span>종이 쓰더니…&#39;친환경&#39; 외치던 컬리, 다시 비닐 꺼낸 까닭 [트렌드+]</span><span class="arrow">↗</span>
+            </a>
+            <a class="art-link" href="https://www.hankyung.com/article/2026122260291" target="_blank" rel="noopener">
+              <span>뉴욕부터 베를린까지…2027년 세계 무대 수놓는 조성진·임윤찬</span><span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tip">기사 제목을 누르시면 원문 기사로 바로 연결됩니다.</div>
+    </section>
+
+    <!-- TAB 2: MARKET -->
+    <section id="tab-market" class="panel">
+      <div class="sec-title">국내 증시 지표 (12/23 07:32 기준)</div>
+      <div class="grid-3">
+        <a class="m-card" href="https://m.stock.naver.com/domestic/index/KOSPI/total" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스피<span class="m-ticker">KOSPI</span></div><span class="m-arr">↗</span></div><div class="m-val">5,173.41</div><span class="chg dn">△116.93 △2.21%</span></a>
+        <a class="m-card" href="https://m.stock.naver.com/domestic/index/KOSDAQ/total" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스닥<span class="m-ticker">KOSDAQ</span></div><span class="m-arr">↗</span></div><div class="m-val">744.27</div><span class="chg dn">△14.92 △1.97%</span></a>
+        <a class="m-card" href="https://m.stock.naver.com/domestic/index/KPI200/total" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">코스피 200<span class="m-ticker">KPI200</span></div><span class="m-arr">↗</span></div><div class="m-val">792.02</div><span class="chg dn">△21.93 △2.69%</span></a>
+      </div>
+
+      <div class="sec-title">세계 주요 증시 현황 (12/23 07:32 기준)</div>
+      <div class="grid-3">
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=DJI@DJI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">다우 산업<span class="m-ticker">DJI</span></div><span class="m-arr">↗</span></div><div class="m-val">49,781.23</div><span class="chg dn">△0.04%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=NAS@IXIC" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">나스닥 종합<span class="m-ticker">IXIC</span></div><span class="m-arr">↗</span></div><div class="m-val">24,745.98</div><span class="chg dn">△1.08%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=SPI@SPX" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">S&amp;P 500<span class="m-ticker">SPX</span></div><span class="m-arr">↗</span></div><div class="m-val">7,318.07</div><span class="chg dn">△0.42%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=NII@NI225" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">니케이 225<span class="m-ticker">N225</span></div><span class="m-arr">↗</span></div><div class="m-val">61,013.60</div><span class="chg dn">△0.69%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=SHS@000001" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">상해종합<span class="m-ticker">SSEC</span></div><span class="m-arr">↗</span></div><div class="m-val">3,603.06</div><span class="chg dn">△0.59%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=HSI@HSI" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">항셍<span class="m-ticker">HSI</span></div><span class="m-arr">↗</span></div><div class="m-val">22,230.68</div><span class="chg up">+0.07%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=LNS@FTSE100" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">영국 FTSE100<span class="m-ticker">FTSE</span></div><span class="m-arr">↗</span></div><div class="m-val">10,802.32</div><span class="chg up">+0.45%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=XTR@DAX30" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">독일 DAX<span class="m-ticker">DAX</span></div><span class="m-arr">↗</span></div><div class="m-val">25,939.93</div><span class="chg up">+0.59%</span></a>
+        <a class="m-card" href="https://finance.naver.com/world/sise.naver?symbol=PAS@CAC40" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">프랑스 CAC40<span class="m-ticker">CAC</span></div><span class="m-arr">↗</span></div><div class="m-val">8,267.09</div><span class="chg up">+0.55%</span></a>
+      </div>
+
+      <div class="sec-title">주요 시장 지표 (환율·원자재·금 · 12/23 07:32 기준)</div>
+      <div class="grid-2">
+        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_USDKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">미국<span class="m-ticker">USD/KRW</span></div><span class="m-arr">↗</span></div><div class="m-val">1,338.50 원</div><span class="chg up">+3.00</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_JPYKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">일본<span class="m-ticker">JPY/100</span></div><span class="m-arr">↗</span></div><div class="m-val">828.02 원</div><span class="chg up">+1.90</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_EURKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">유럽<span class="m-ticker">EUR/KRW</span></div><span class="m-arr">↗</span></div><div class="m-val">1,432.13 원</div><span class="chg up">+3.28</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/exchangeDetail.naver?marketindexCd=FX_CNYKRW" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">중국<span class="m-ticker">CNY/KRW</span></div><span class="m-arr">↗</span></div><div class="m-val">199.46 원</div><span class="chg up">+0.40</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/worldOilDetail.naver?marketindexCd=OIL_CL" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">WTI<span class="m-ticker">CL</span></div><span class="m-arr">↗</span></div><div class="m-val">$84.52 / 배럴</div><span class="chg" style="color:#56667E;background:#F1F5F9">—</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/oilDetail.naver?marketindexCd=OIL_GSL" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">휘발유<span class="m-ticker">GAS</span></div><span class="m-arr">↗</span></div><div class="m-val">1,809.65 원</div><span class="chg dn">△0.59</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/worldGoldDetail.naver?marketindexCd=CMDT_GC" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">국제 금<span class="m-ticker">XAU</span></div><span class="m-arr">↗</span></div><div class="m-val">$3,615.80</div><span class="chg" style="color:#56667E;background:#F1F5F9">—</span></a>
+        <a class="m-card" href="https://finance.naver.com/marketindex/goldDetail.naver" target="_blank" rel="noopener"><div class="m-top"><div class="m-name">국내 금<span class="m-ticker">KRX</span></div><span class="m-arr">↗</span></div><div class="m-val">155,900 원</div><span class="chg dn">△1,620</span></a>
+      </div>
+    </section>
+
+    <!-- TAB 3: FORTUNE -->
+    <section id="tab-fortune" class="panel">
+      <div class="sec-title sec-title-2l">오늘의 띠별 운세</div>
+      <div class="sec-sub">12/23 · 신미일 · 좋은 띠 🐴 말 · 조심할 띠 🐮 소</div>
+      <div class="grid-3">
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐭</span><span class="f-name">쥐띠</span></div><span class="f-badge f-caut">원진</span></div><div class="f-desc">괜히 미운 사람이 생기는 날. 그 사람 탓이 아니라 날이 그런 것, 새로 시작하는 일에 힘이 붙으니 비교는 내려놓기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">48년생</span><span>오늘은 오랜 지인에게서 반가운 소식이 들려올 수 있으니 연락을 열어두는 것이 좋다. 작은 안부 한 마디가 따뜻한 하루를 만든다.</span></div>
+<div class="fy-row"><span class="fy-yr">60년생</span><span>오늘은 즐겨 하는 취미 활동에서 뜻밖의 즐거움을 발견하는 날이다. 오랫동안 미뤄두었던 모임에 가볍게 나가보는 것도 좋다.</span></div>
+<div class="fy-row"><span class="fy-yr">72년생</span><span>오늘은 꾸준히 쌓아온 커리어의 흐름이 안정적으로 이어지는 날이다. 자녀의 학업 문제를 차분히 함께 살펴볼 여유도 생긴다.</span></div>
+<div class="fy-row"><span class="fy-yr">84년생</span><span>오늘은 직장에서 맡은 역할을 묵묵히 해나가는 것만으로도 신뢰가 쌓이는 하루다. 육아와 일 사이의 균형을 작은 것부터 조정해보자.</span></div>
+<div class="fy-row"><span class="fy-yr">96년생</span><span>오늘은 자기계발에 투자한 시간이 조금씩 성과로 돌아오는 흐름이 느껴진다. 꾸준함이 경쟁력임을 다시 한번 확인하는 날이다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐮</span><span class="f-name">소띠</span></div><span class="f-badge f-caut">충</span></div><div class="f-desc">정면으로 부딪히는 날. 일정이 흔들리기 쉬우니 약속은 여유 있게 잡고 서두르지 않기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">49년생</span><span>오늘은 가족과 함께하는 시간이 마음에 든든한 힘이 되는 날이다. 주변 지인과 협력하면 혼자서는 풀기 어려운 문제도 가볍게 해결된다.</span></div>
+<div class="fy-row"><span class="fy-yr">61년생</span><span>오늘은 가까운 친구와 함께 움직일수록 더 큰 즐거움이 생기는 날이다. 여행 계획이나 취미 모임을 함께 준비해보면 활력이 넘친다.</span></div>
+<div class="fy-row"><span class="fy-yr">73년생</span><span>오늘은 믿을 수 있는 동료와 힘을 합칠 때 업무 효율이 눈에 띄게 오르는 날이다. 배우자와의 소통도 원활해 가정 분위기가 편안하다.</span></div>
+<div class="fy-row"><span class="fy-yr">85년생</span><span>오늘은 같은 목표를 가진 동료와 협력할수록 성과가 배로 커지는 날이다. 내 집 마련이나 재무 계획을 배우자와 함께 의논하면 좋은 아이디어가 나온다.</span></div>
+<div class="fy-row"><span class="fy-yr">97년생</span><span>오늘은 연인이나 친한 친구와 함께 움직이면 혼자일 때보다 훨씬 좋은 결과가 생긴다. 취업이나 자격증 준비도 스터디 등 협력 방식으로 접근해보자.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐯</span><span class="f-name">호랑이띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">조용한 날. 해야 할 일을 작게 나누면 부담이 줄고, 하던 일 마무리에 좋은 날</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">50년생</span><span>오늘은 건강 관리 루틴을 꾸준히 유지하기에 좋은 날이다. 손자녀와 함께하는 소소한 일상이 활력이 되어 마음이 넉넉해진다.</span></div>
+<div class="fy-row"><span class="fy-yr">62년생</span><span>오늘은 평소 즐기던 취미를 여유롭게 이어가기 좋은 날이다. 가까운 친구와 겨울 나들이를 계획하면 기분 전환이 된다.</span></div>
+<div class="fy-row"><span class="fy-yr">74년생</span><span>오늘은 꾸준히 준비해온 재테크 계획을 차분히 점검하기 좋은 하루다. 자녀 교육 방향에 대해 배우자와 의견을 나누면 좋은 합의점이 보인다.</span></div>
+<div class="fy-row"><span class="fy-yr">86년생</span><span>오늘은 직장에서 맡은 업무를 흔들림 없이 처리할 수 있는 안정적인 날이다. 가정에서도 육아와 일상의 균형이 잘 맞아 편안한 하루가 된다.</span></div>
+<div class="fy-row"><span class="fy-yr">98년생</span><span>오늘은 꾸준한 자기계발이 빛을 발하는 날로, 지금의 노력이 헛되지 않음을 느낄 수 있다. 연애에서도 진심이 차분하게 전달되는 흐름이다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐰</span><span class="f-name">토끼띠</span></div><span class="f-badge f-good">도움</span></div><div class="f-desc">같은 편이 모이는 날. 주변의 도움을 받아들이면 일이 순하게 풀리고 고마움을 말로 전하기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">51년생</span><span>오늘은 예상치 못한 변화가 찾아올 수 있지만, 오랜 경험이 든든한 버팀목이 되어준다. 건강 점검을 미루지 말고 차분하게 살펴보자.</span></div>
+<div class="fy-row"><span class="fy-yr">63년생</span><span>오늘은 새로운 자극이 제2의 인생에 신선한 활기를 불어넣는 날이다. 익숙한 취미에서 벗어나 색다른 활동을 가볍게 시도해보는 것도 좋다.</span></div>
+<div class="fy-row"><span class="fy-yr">75년생</span><span>오늘은 커리어 방향에 새로운 시각이 생기면서 한 단계 도약할 기회를 발견하게 된다. 차분하게 현재 상황을 점검하면 더 명확한 답이 보인다.</span></div>
+<div class="fy-row"><span class="fy-yr">87년생</span><span>오늘은 직장에서 변화의 흐름이 감지되는 날로, 유연하게 대처하면 오히려 성장의 발판이 된다. 새로운 방식으로 접근해보면 뜻밖의 가능성이 열린다.</span></div>
+<div class="fy-row"><span class="fy-yr">99년생</span><span>오늘은 취업이나 연애에서 예상 밖의 변화가 생길 수 있다. 당황하지 말고 방향을 차분히 재설정하면 더 좋은 선택지가 나타난다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐲</span><span class="f-name">용띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">조용한 날. 베풀고 쓸 일이 생기니 필요한 곳에만 쓰고 지출을 살짝 가늠하기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">52년생</span><span>오늘은 활발하게 움직일수록 주변의 반응이 긍정적으로 돌아오는 날이다. 오랜 지인과의 만남이나 가족 행사에 적극적으로 나서보자.</span></div>
+<div class="fy-row"><span class="fy-yr">64년생</span><span>오늘은 하고 싶었던 활동에 선뜻 나서면 기대 이상의 보람이 따라오는 날이다. 여행이나 새로운 취미를 시작하기에 더없이 좋은 흐름이다.</span></div>
+<div class="fy-row"><span class="fy-yr">76년생</span><span>오늘은 적극적으로 의견을 제시할수록 커리어에서 좋은 흐름이 만들어지는 날이다. 재테크나 투자 결정도 자신 있게 판단하면 결과가 따라온다.</span></div>
+<div class="fy-row"><span class="fy-yr">88년생</span><span>오늘은 직장에서 주도적으로 나설수록 역량을 인정받는 하루다. 내 집 마련이나 중요한 결정도 망설이지 말고 추진해보자.</span></div>
+<div class="fy-row"><span class="fy-yr">00년생</span><span>오늘은 학업이나 첫 사회생활에서 적극적으로 움직일수록 좋은 결과가 따라오는 날이다. 주변에 먼저 다가가면 뜻밖의 좋은 인연이 생긴다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐍</span><span class="f-name">뱀띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">평평한 날. 맡은 일은 주도적으로 밀고 가되 부드러운 설명을 곁들이기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">53년생</span><span>오늘은 가족과 힘을 합칠 때 혼자서는 느끼기 어려운 든든함이 생기는 날이다. 오래 연락하지 못한 지인에게 먼저 손을 내밀어보자.</span></div>
+<div class="fy-row"><span class="fy-yr">65년생</span><span>오늘은 마음이 맞는 친구와 함께 움직이면 활력이 두 배가 되는 날이다. 취미 모임이나 소모임에 적극적으로 참여하면 즐거운 연대감을 느낄 수 있다.</span></div>
+<div class="fy-row"><span class="fy-yr">77년생</span><span>오늘은 믿을 만한 동료와 협력하면 업무에서 시너지가 나는 날이다. 배우자와 함께 자녀 교육이나 재무 계획을 의논하면 실질적인 성과가 나온다.</span></div>
+<div class="fy-row"><span class="fy-yr">89년생</span><span>오늘은 같은 목표를 가진 동료와 함께 나아가면 혼자보다 훨씬 빠른 성장이 가능하다. 결혼이나 육아에 대해 연인과 솔직하게 이야기 나누기 좋은 날이다.</span></div>
+<div class="fy-row"><span class="fy-yr">01년생</span><span>오늘은 함께 공부하거나 취업 준비를 하는 친구와 협력할수록 성과가 커지는 날이다. 연애에서도 서로의 고민을 나누면 한층 가까워지는 흐름이다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐴</span><span class="f-name">말띠</span></div><span class="f-badge f-good">합</span></div><div class="f-desc">오늘은 붙는 날. 반가운 연결과 좋은 인연이 생기니 연락을 열어 두고 약속은 하나만 정하기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">54년생</span><span>오늘은 규칙적인 생활 리듬을 지켜가는 것이 건강에 가장 좋은 선물이 되는 날이다. 가족과 함께하는 따뜻한 대화가 하루의 마무리를 풍성하게 한다.</span></div>
+<div class="fy-row"><span class="fy-yr">66년생</span><span>오늘은 겨울 풍경을 즐기며 가볍게 산책하거나 좋아하는 취미에 집중하기 좋은 날이다. 소중한 친구와 차 한잔 나누는 여유가 행복하게 느껴진다.</span></div>
+<div class="fy-row"><span class="fy-yr">78년생</span><span>오늘은 꾸준히 이어온 커리어에서 안정적인 성과가 느껴지는 날이다. 자녀 교육 계획을 배우자와 차분히 점검하면 좋은 방향이 보인다.</span></div>
+<div class="fy-row"><span class="fy-yr">90년생</span><span>오늘은 취업이나 직장에서 꾸준한 노력이 서서히 인정받는 흐름이 느껴진다. 연애에서도 무리하지 않고 자연스럽게 감정을 표현하면 좋은 반응이 돌아온다.</span></div>
+<div class="fy-row"><span class="fy-yr">02년생</span><span>오늘은 학업이나 첫 직장 생활에서 성실하게 임한 만큼 긍정적인 피드백을 받을 수 있다. 친구와의 관계도 편안하고 순탄하게 이어진다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐑</span><span class="f-name">양띠</span></div><span class="f-badge f-great">내 날</span></div><div class="f-desc">내 글자와 같은 기운이 서는 날. 존재감이 커지니 한 템포 쉬어 가며 양보 한 번으로 마무리</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">55년생</span><span>오늘은 손자녀와 함께하는 시간이 더없이 즐겁고 보람 있게 느껴지는 날이다. 오래된 지인과의 편안한 대화가 마음의 안정을 준다.</span></div>
+<div class="fy-row"><span class="fy-yr">67년생</span><span>오늘은 오랫동안 가고 싶었던 곳을 여유롭게 방문하거나 좋아하는 활동을 즐기기에 좋은 흐름이다. 혼자만의 시간을 충분히 누리는 것도 행복이 된다.</span></div>
+<div class="fy-row"><span class="fy-yr">79년생</span><span>오늘은 재테크 관련 정보를 차분히 정리하고 방향을 점검하기 좋은 날이다. 부부 사이의 대화가 원활해 가정 분위기가 한결 편안하다.</span></div>
+<div class="fy-row"><span class="fy-yr">91년생</span><span>오늘은 꾸준한 자기계발의 흐름이 안정적으로 이어지는 날이다. 연애에서도 감정을 급하게 몰아붙이지 않고 천천히 쌓아가는 것이 좋다.</span></div>
+<div class="fy-row"><span class="fy-yr">03년생</span><span>오늘은 학업이나 진로 준비를 꾸준히 이어가면 좋은 결과가 차곡차곡 쌓이는 날이다. 친구들과의 관계도 편안하고 즐거운 하루가 된다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐵</span><span class="f-name">원숭이띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">무난한 날. 추진력이 붙어 미룬 일을 끝내기 좋으니 말은 한 박자 늦춰 하기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">56년생</span><span>오늘은 평소의 건강 습관을 흐트러지지 않고 지키는 것이 가장 현명한 선택이다. 가족과 함께하는 소박한 저녁 시간이 마음을 따뜻하게 채워준다.</span></div>
+<div class="fy-row"><span class="fy-yr">68년생</span><span>오늘은 평소 즐겨 하는 활동을 느긋하게 즐기기에 좋은 날이다. 오랜 친구와 겨울 여행이나 나들이를 계획해보면 기대 이상의 즐거움이 생긴다.</span></div>
+<div class="fy-row"><span class="fy-yr">80년생</span><span>오늘은 직장에서 맡은 업무를 흔들림 없이 처리하며 신뢰를 쌓는 날이다. 내 집 마련을 위한 정보를 꾸준히 수집하면 좋은 기회가 보이기 시작한다.</span></div>
+<div class="fy-row"><span class="fy-yr">92년생</span><span>오늘은 자기계발에 꾸준히 시간을 투자하면 그 노력이 서서히 눈에 보이는 성과로 이어진다. 연애에서도 진심이 차분하게 전달되는 하루다.</span></div>
+<div class="fy-row"><span class="fy-yr">04년생</span><span>오늘은 학업이나 첫 사회생활에서 맡은 역할을 성실히 수행하면 주변의 신뢰가 자연스럽게 쌓인다. 친구와 함께 미래를 이야기하는 시간이 즐겁다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐔</span><span class="f-name">닭띠</span></div><span class="f-badge f-norm">보통</span></div><div class="f-desc">잔잔한 날. 판단이 또렷해져 문서·숫자 확인에 강하니 반대 의견도 한 번 들어 보기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">57년생</span><span>오늘은 평소 건강을 꾸준히 관리해온 덕분에 몸 상태가 좋게 느껴지는 날이다. 가족과 함께하는 자리에서 자연스러운 존재감이 빛나는 하루다.</span></div>
+<div class="fy-row"><span class="fy-yr">69년생</span><span>오늘은 오랫동안 가꿔온 취미 실력이 주변에 자연스럽게 드러나는 날이다. 굳이 애쓰지 않아도 친구들 사이에서 인정받는 기분 좋은 하루가 된다.</span></div>
+<div class="fy-row"><span class="fy-yr">81년생</span><span>오늘은 직장에서 그동안 쌓아온 실력이 조용히 빛을 발하는 날이다. 애써 나서지 않아도 중요한 순간에 존재감이 자연스럽게 드러난다.</span></div>
+<div class="fy-row"><span class="fy-yr">93년생</span><span>오늘은 꾸준히 준비해온 역량이 취업이나 자기계발 과정에서 인정받는 흐름이다. 연애에서도 진솔한 모습이 그대로 매력이 되는 날이다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐶</span><span class="f-name">개띠</span></div><span class="f-badge f-warn">형</span></div><div class="f-desc">말이 꼬이기 쉬운 날. 남을 챙기다 내 일이 밀리지 않게 내 할 일부터 끝내기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">58년생</span><span>오늘은 오랜 친구나 지인과의 편안한 만남이 마음을 따뜻하게 채워주는 날이다. 건강 관리를 위해 가볍게 산책하는 것만으로도 활력이 생긴다.</span></div>
+<div class="fy-row"><span class="fy-yr">70년생</span><span>오늘은 커리어에서 꾸준히 이어온 흐름이 안정적으로 유지되는 날이다. 자녀 교육이나 부부 관계에서도 차분한 대화가 긍정적인 결과를 만든다.</span></div>
+<div class="fy-row"><span class="fy-yr">82년생</span><span>오늘은 직장에서 꾸준히 노력해온 결과가 조금씩 인정받는 흐름이 느껴진다. 육아와 일을 병행하는 과정에서 작은 여유를 찾는 것도 중요하다.</span></div>
+<div class="fy-row"><span class="fy-yr">94년생</span><span>오늘은 취업이나 자기계발 과정에서 한 발씩 꾸준히 나아가면 좋은 흐름이 이어진다. 연애에서도 서두르지 않고 자연스럽게 감정을 쌓아가는 것이 현명하다.</span></div>
+</div></div>
+        <div class="f-card"><div class="f-top"><div class="f-name-wrap"><span class="f-ico">🐷</span><span class="f-name">돼지띠</span></div><span class="f-badge f-good">도움</span></div><div class="f-desc">같은 편의 힘을 얻는 날. 막혔던 일이 풀릴 실마리가 보이니 끝까지 확인하기</div><div class="f-hint"><span class="f-hint-txt"></span><span>▾</span></div><div class="f-years">
+<div class="fy-row"><span class="fy-yr">59년생</span><span>오늘은 가족과 함께하는 평범한 일상이 가장 큰 행복으로 느껴지는 날이다. 오래된 지인에게 안부 연락을 하면 뜻밖의 반가운 소식을 들을 수 있다.</span></div>
+<div class="fy-row"><span class="fy-yr">71년생</span><span>오늘은 꾸준히 이어온 커리어의 흐름이 안정감 있게 유지되는 날이다. 배우자와 함께 재테크 방향을 점검하면 실질적인 아이디어가 떠오른다.</span></div>
+<div class="fy-row"><span class="fy-yr">83년생</span><span>오늘은 직장에서 성실하게 임한 하루가 든든한 성과로 이어지는 날이다. 내 집 마련을 위한 정보를 꼼꼼히 살펴보면 좋은 선택지가 눈에 들어온다.</span></div>
+<div class="fy-row"><span class="fy-yr">95년생</span><span>오늘은 꾸준한 자기계발과 독립을 향한 노력이 올바른 방향으로 이어지는 날이다. 연애에서도 급하게 결론을 내리지 말고 서로를 충분히 이해하는 시간을 갖자.</span></div>
+</div></div>
+      </div>
+      <div class="tip">원하시는 띠 카드를 누르시면 출생연도별 세부 운세가 펼쳐집니다.</div>
+    </section>
+  </main>
+
+<button class="to-top" type="button" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+
+<script>
+  const SUB_TEXTS = {
+    news: { text: '제목을 누르시면 기사 원문으로 연결됩니다.', src: '' },
+    market: { text: '지표를 누르시면 실시간 현황으로 연결됩니다', src: '(출처: 네이버 증권).' },
+    fortune: { text: '띠를 누르시면 연도별 세부 운세가 펼쳐집니다', src: '(출처: 한국경제).' }
+  };
+  const hdrSub = document.getElementById('hdr-sub');
+  function setSub(tab) {
+    const s = SUB_TEXTS[tab];
+    if (!hdrSub || !s) return;
+    hdrSub.textContent = s.text;
+    if (s.src) {
+      hdrSub.append(' ');
+      const span = document.createElement('span');
+      span.className = 'sub-src';
+      span.textContent = s.src;
+      hdrSub.append(span);
+    }
+  }
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      setSub(btn.dataset.tab);
+    });
+  });
+  const fGrid = document.querySelector('#tab-fortune .grid-3');
+  function closeDetailPanel() {
+    const oldPanel = fGrid.querySelector('.f-detail-panel');
+    if (oldPanel) oldPanel.remove();
+    fGrid.querySelectorAll('.f-card.open').forEach(c => c.classList.remove('open'));
+  }
+  fGrid.querySelectorAll('.f-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const wasOpen = card.classList.contains('open');
+      closeDetailPanel();
+      if (wasOpen) return;
+
+      card.classList.add('open');
+      const cards = Array.from(fGrid.querySelectorAll('.f-card'));
+      const rowTop = card.offsetTop;
+      let anchor = card;
+      for (const c of cards) {
+        if (Math.abs(c.offsetTop - rowTop) <= 8) anchor = c;
+      }
+
+      const name = card.querySelector('.f-name').textContent;
+      const badge = card.querySelector('.f-badge').outerHTML;
+      const ico = card.querySelector('.f-ico') ? card.querySelector('.f-ico').outerHTML : '';
+      const yearsHtml = card.querySelector('.f-years').innerHTML;
+
+      const panel = document.createElement('div');
+      panel.className = 'f-detail-panel';
+      panel.innerHTML =
+        `<div class="f-detail-head">` +
+          `<div class="f-detail-title">${ico}<span>${name} 연도별 운세</span>${badge}</div>` +
+          `<button type="button" class="f-detail-close">닫기 ✕</button>` +
+        `</div>` +
+        `<div class="f-detail-list">${yearsHtml}</div>`;
+      panel.querySelector('.f-detail-close').addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeDetailPanel();
+      });
+      anchor.insertAdjacentElement('afterend', panel);
+    });
+  });
+</script>
+<script>
+(function(){
+  var btn = document.querySelector('.to-top');
+  if (!btn) return;
+  function sync(){
+    var y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    btn.classList.toggle('on', y > 240);
+  }
+  btn.addEventListener('click', function(){
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e) { window.scrollTo(0, 0); }
+  });
+  var queued = false;
+  window.addEventListener('scroll', function(){
+    if (queued) return; queued = true;
+    requestAnimationFrame(function(){ queued = false; sync(); });
+  }, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
