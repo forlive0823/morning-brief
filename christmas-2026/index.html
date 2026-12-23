@@ -3,54 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>메리 크리스마스 · 2026 → 2027 동행 티켓</title>
-<meta name="description" content="올 한 해 함께해 주셔서 감사합니다. 붉은 봉인을 눌러 카드를 열어 보세요.">
-<meta name="theme-color" content="#faf5ec">
+<title>메리 크리스마스 · 2026 → 2027</title>
+<meta name="description" content="봉인을 눌러 따뜻한 연말 인사를 열어 보세요.">
+<meta name="theme-color" content="#f3ead9">
 
 <!-- Open Graph (KakaoTalk preview) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="2026 → 2027 동행 티켓">
-<meta property="og:title" content="메리 크리스마스 · 2026 → 2027 동행 티켓">
-<meta property="og:description" content="봉인을 눌러 2027 동행 티켓을 열어 보세요.">
+<meta property="og:site_name" content="메리 크리스마스 · 2026 → 2027">
+<meta property="og:title" content="메리 크리스마스 · 2026 → 2027">
+<meta property="og:description" content="봉인을 눌러 따뜻한 연말 인사를 열어 보세요.">
 <meta property="og:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="메리 크리스마스 · 2026 → 2027 동행 티켓">
+<meta property="og:image:alt" content="메리 크리스마스 · 2026 → 2027 연하장">
 <meta property="og:url" content="https://forlive0823.github.io/morning-brief/christmas-2026/">
 <meta property="og:locale" content="ko_KR">
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="메리 크리스마스 · 2026 → 2027 동행 티켓">
-<meta name="twitter:description" content="봉인을 눌러 2027 동행 티켓을 열어 보세요.">
+<meta name="twitter:title" content="메리 크리스마스 · 2026 → 2027">
+<meta name="twitter:description" content="봉인을 눌러 따뜻한 연말 인사를 열어 보세요.">
 <meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/og.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a6343d' stroke='%23e8c987' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23fbe9c6'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
 
 <style>
   :root{
-    --cream:#faf5ec;
     --paper:#fffdf8;
-    --paper-2:#fbf6ee;
     --cranberry:#9e2f38;
     --cranberry-deep:#7f2530;
-    --cranberry-soft:rgba(158,47,56,.42);
-    --seal-red:#a6343d;
-    --gold:#b89246;
-    --champagne:#c29b57;
-    --gold-soft:rgba(194,155,87,.55);
+    --gold:#b48c40;
+    --gold-2:#c9a45c;
     --ink:#24332d;
-    --ink-soft:#3a4b44;
+    --ink-soft:#3b4c45;
     --muted:#5e6c65;
     --serif:'Noto Serif KR','Noto Serif CJK KR','Apple SD Gothic Neo',serif;
-    --sans:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-    --latin:'Cormorant Garamond','Noto Serif KR',Georgia,'Times New Roman',serif;
   }
 
   *,*::before,*::after{box-sizing:border-box;}
@@ -58,9 +49,10 @@
   html{-webkit-text-size-adjust:100%;}
   body{
     min-height:100%;
-    background:#f4eee2;
+    background:#efe5d4;
     color:var(--ink);
     font-family:var(--serif);
+    font-variant-numeric:lining-nums tabular-nums;
     word-break:keep-all;
     line-break:strict;
     overflow-wrap:break-word;
@@ -73,11 +65,12 @@
   body.fortune-open{overflow:hidden;}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
   a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;}
+  img{-webkit-user-drag:none;}
 
-  /* ---------- background ---------- */
+  /* ---------- background (slightly deeper warm paper so the cream card stands out) ---------- */
   .bg{
     position:fixed;inset:0;z-index:-3;
-    background:#f7f1e6 url("assets/bg-portrait.png") center/cover no-repeat;
+    background:#f3ebdb url("assets/bg-portrait.png") center/cover no-repeat;
   }
   @media (min-aspect-ratio: 1/1){
     .bg{background-image:url("assets/bg.png");background-size:cover;background-position:center;}
@@ -85,8 +78,8 @@
   .bg::after{
     content:"";position:absolute;inset:0;
     background:
-      radial-gradient(90% 62% at 50% 46%, rgba(255,253,247,.72) 0%, rgba(255,253,247,.30) 46%, rgba(255,253,247,0) 78%),
-      linear-gradient(180deg, rgba(255,252,244,.10) 0%, rgba(255,252,244,0) 26%, rgba(238,224,202,0) 70%, rgba(232,214,188,.26) 100%);
+      radial-gradient(74% 54% at 50% 47%, rgba(255,252,243,.42) 0%, rgba(255,252,243,.16) 48%, rgba(213,183,142,.26) 100%),
+      linear-gradient(180deg, rgba(226,203,170,.10) 0%, rgba(226,203,170,0) 30%, rgba(226,203,170,0) 68%, rgba(214,186,148,.24) 100%);
     pointer-events:none;
   }
   #snow{
@@ -96,11 +89,18 @@
 
   main{position:relative;z-index:1;}
 
+  /* ---------- shared: antique gold double frame ---------- */
+  .frame{position:relative;}
+  .frame::before{
+    content:"";position:absolute;inset:5px;border-radius:inherit;pointer-events:none;
+    border:1px solid rgba(180,140,64,.42);
+  }
+
   /* ---------- Stage 1 : sealed envelope ---------- */
   .stage{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     min-height:100vh;min-height:100svh;min-height:100dvh;
-    padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 28px);
+    padding:calc(env(safe-area-inset-top,0px) + 24px) 18px calc(env(safe-area-inset-bottom,0px) + 24px);
   }
   .stage--envelope{
     transition:opacity .55s ease, transform .55s ease;
@@ -109,90 +109,89 @@
 
   .envelope{
     position:relative;
-    width:min(86vw, 368px);
-    padding:270px 26px 36px;
+    width:min(86vw, 356px);
+    padding:252px 24px 26px;
     text-align:center;
-    border-radius:18px;
-    border:1px solid rgba(194,155,87,.80);
+    border-radius:20px;
+    border:1px solid rgba(180,140,64,.85);
     background:
-      linear-gradient(168deg, #fffefb 0%, #fdf9f1 46%, #f6eddd 100%);
+      linear-gradient(168deg, #fffefb 0%, #fffdf8 44%, #f7f0e1 100%);
     box-shadow:
-      0 32px 62px -26px rgba(112,74,48,.44),
-      0 10px 24px -12px rgba(112,74,48,.22),
-      inset 0 1px 0 rgba(255,255,255,.95),
-      inset 0 0 0 1px rgba(255,255,255,.55);
+      0 34px 62px -26px rgba(96,62,36,.52),
+      0 10px 24px -12px rgba(96,62,36,.26),
+      inset 0 1px 0 rgba(255,255,255,.95);
     perspective:1200px;
     cursor:pointer;
     isolation:isolate;
-    transition:transform .5s cubic-bezier(.22,.8,.3,1), box-shadow .5s ease, border-color .5s ease;
+    transition:transform .5s cubic-bezier(.22,.8,.3,1), box-shadow .5s ease;
     -webkit-tap-highlight-color:transparent;
+  }
+  .envelope::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(158,47,56,.02) 0 1px, transparent 1px 5px),
+      radial-gradient(90% 55% at 50% 0%, rgba(180,140,64,.14) 0%, rgba(180,140,64,0) 62%),
+      radial-gradient(70% 45% at 50% 100%, rgba(158,47,56,.05) 0%, rgba(158,47,56,0) 70%);
+  }
+  .envelope::after{
+    content:"";position:absolute;inset:5px;border-radius:15px;pointer-events:none;z-index:1;
+    border:1px solid rgba(180,140,64,.34);
   }
   .envelope:hover,
   .envelope:focus-visible{
     transform:translateY(-3px);
-    border-color:rgba(158,47,56,.52);
     box-shadow:
-      0 38px 68px -26px rgba(112,74,48,.5),
-      0 12px 28px -12px rgba(112,74,48,.26),
-      0 0 0 1px rgba(194,155,87,.22),
+      0 40px 68px -26px rgba(96,62,36,.56),
+      0 12px 28px -12px rgba(96,62,36,.3),
+      0 0 0 1px rgba(180,140,64,.25),
       inset 0 1px 0 rgba(255,255,255,1);
     outline:none;
   }
   .envelope:active{transform:translateY(-1px) scale(.992);}
-
-  /* subtle paper texture inside envelope */
-  .envelope::before{
-    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
-    background-image:
-      repeating-linear-gradient(115deg, rgba(158,47,56,.022) 0 1px, transparent 1px 5px),
-      radial-gradient(90% 55% at 50% 0%, rgba(194,155,87,.16) 0%, rgba(194,155,87,0) 62%),
-      radial-gradient(70% 45% at 50% 100%, rgba(158,47,56,.05) 0%, rgba(158,47,56,0) 70%);
-    opacity:.95;
-  }
+  .envelope:focus-visible{box-shadow:0 0 0 3px rgba(158,47,56,.28), 0 34px 62px -26px rgba(96,62,36,.52);}
 
   .flap{
-    position:absolute;left:-1px;right:-1px;top:-1px;height:196px;z-index:4;
-    border-radius:17px 17px 0 0;
+    position:absolute;left:-1px;right:-1px;top:-1px;height:184px;z-index:4;
+    border-radius:19px 19px 0 0;
     overflow:hidden;
     transform-origin:50% 0%;
     transform:rotateX(0deg);
     transition:transform .95s cubic-bezier(.55,-0.08,.32,1.22);
     will-change:transform;
     pointer-events:none;
-    filter:drop-shadow(0 8px 10px rgba(112,74,48,.16));
+    filter:drop-shadow(0 8px 10px rgba(96,62,36,.16));
   }
   .flap svg{display:block;width:100%;height:100%;overflow:visible;}
   .envelope.is-opening .flap{
     transform:rotateX(182deg);
-    filter:drop-shadow(0 -6px 12px rgba(112,74,48,.14));
+    filter:drop-shadow(0 -6px 12px rgba(96,62,36,.14));
   }
 
-  /* back pocket chevron (subtle) */
   .pocket{
-    position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;z-index:0;pointer-events:none;opacity:.85;
-    border-radius:0 0 17px 17px;
+    position:absolute;left:0;right:0;bottom:0;width:100%;height:146px;z-index:0;pointer-events:none;opacity:.85;
+    border-radius:0 0 19px 19px;
   }
   .pocket svg{display:block;width:100%;height:100%;}
 
   .seal-wrap{
-    position:absolute;left:50%;top:196px;z-index:6;
-    width:112px;height:112px;
+    position:absolute;left:50%;top:184px;z-index:6;
+    width:104px;height:104px;
     transform:translate(-50%,-50%);
     display:grid;place-items:center;
     transition:transform .6s cubic-bezier(.3,.9,.3,1.4), opacity .45s ease;
   }
   .seal-wrap::before{
     content:"";position:absolute;inset:-20px;border-radius:50%;
-    background:radial-gradient(circle, rgba(226,170,110,.36) 0%, rgba(226,170,110,.14) 44%, rgba(226,170,110,0) 70%);
+    background:radial-gradient(circle, rgba(226,170,110,.34) 0%, rgba(226,170,110,.13) 44%, rgba(226,170,110,0) 70%);
     animation:sealGlow 3.6s ease-in-out infinite;
     pointer-events:none;
   }
   .seal{
-    position:relative;display:block;width:112px;height:112px;object-fit:contain;
+    position:relative;display:block;width:104px;height:104px;object-fit:contain;
     border-radius:50%;
     filter:drop-shadow(0 9px 12px rgba(96,44,32,.38)) drop-shadow(0 2px 3px rgba(96,44,32,.25));
     animation:sealPulse 3.6s ease-in-out infinite;
-    user-select:none;-webkit-user-drag:none;
+    user-select:none;
   }
   @keyframes sealGlow{
     0%,100%{opacity:.5;transform:scale(.94);}
@@ -208,255 +207,281 @@
   }
 
   .envelope__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;}
+  .envelope__ornament{
+    display:block;width:min(74%, 214px);height:auto;
+    margin:0 auto 6px;
+    mix-blend-mode:multiply;
+  }
   .eyebrow{
-    font-family:var(--latin);
+    font-family:var(--serif);
     font-weight:600;
-    font-size:12.5px;
-    letter-spacing:.30em;
+    font-size:11px;
+    letter-spacing:.20em;
     color:var(--cranberry);
-    text-transform:uppercase;
     white-space:nowrap;
+    line-height:1.4;
   }
   .envelope__to{
     display:block;
-    margin:0 0 8px;
+    margin:7px 0 0;
     font-family:var(--serif);
     font-weight:500;
-    font-size:12.5px;
-    letter-spacing:.10em;
-    color:var(--cranberry);
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--cranberry-deep);
     line-height:1.4;
     max-width:100%;
     overflow-wrap:anywhere;
   }
   .envelope__title{
-    margin:13px 0 0;
+    margin:8px 0 0;
     font-family:var(--serif);
     font-weight:600;
-    font-size:clamp(19px, 5.4vw, 22.5px);
-    line-height:1.56;
+    font-size:clamp(19px, 5.2vw, 22px);
+    line-height:1.5;
     letter-spacing:.005em;
     color:var(--ink);
   }
   .envelope__rule{
-    width:42px;height:1px;margin:18px 0 13px;
-    background:linear-gradient(90deg, rgba(158,47,56,0), rgba(158,47,56,.75), rgba(194,155,87,.85), rgba(194,155,87,0));
+    width:42px;height:1px;margin:13px 0 10px;
+    background:linear-gradient(90deg, rgba(158,47,56,0), rgba(158,47,56,.75), rgba(180,140,64,.85), rgba(180,140,64,0));
   }
   .envelope__hint{
     font-family:var(--serif);
     font-weight:400;
-    font-size:13px;
+    font-size:12.5px;
     letter-spacing:.08em;
-    color:#5b6a63;
+    color:var(--muted);
     animation:hintBreathe 2.8s ease-in-out infinite;
   }
   @keyframes hintBreathe{
-    0%,100%{opacity:.6;}
+    0%,100%{opacity:.62;}
     50%{opacity:1;}
   }
 
-  /* ---------- Stage 2 : opened ticket ---------- */
-  .stage--ticket{
+  /* ---------- Stage 2 : opened greeting card ---------- */
+  .stage--card{
     justify-content:flex-start;
-    padding:calc(env(safe-area-inset-top,0px) + 10px) 14px calc(env(safe-area-inset-bottom,0px) + 8px);
-    min-height:100vh;min-height:100svh;min-height:100dvh;
+    padding:calc(env(safe-area-inset-top,0px) + 8px) 14px calc(env(safe-area-inset-bottom,0px) + 8px);
   }
-  .ticket-wrap{
+  .card-wrap{
     width:100%;
     max-width:452px;
     margin:auto 0;
     display:flex;flex-direction:column;align-items:center;
-    opacity:0;transform:translateY(26px) scale(.975);
+    opacity:0;transform:translateY(24px) scale(.975);
     transition:opacity .8s ease, transform .9s cubic-bezier(.22,.8,.28,1);
   }
-  .stage--ticket.is-shown .ticket-wrap{opacity:1;transform:none;}
-  .stage--ticket.is-leaving .ticket-wrap{opacity:0;transform:translateY(10px) scale(.985);transition:opacity .38s ease, transform .38s ease;}
+  .stage--card.is-shown .card-wrap{opacity:1;transform:none;}
+  .stage--card.is-leaving .card-wrap{opacity:0;transform:translateY(10px) scale(.985);transition:opacity .38s ease, transform .38s ease;}
 
-  .ticket{
-    --perfY: 430px;
+  .card{
     position:relative;
     width:100%;
     background:
-      radial-gradient(140% 100% at 20% 0%, #ffffff 0%, #fffdf8 46%, #f9f3e8 100%);
+      radial-gradient(140% 100% at 20% 0%, #ffffff 0%, #fffdf8 46%, #fbf6ec 100%);
     color:var(--ink);
-    border-radius:16px;
+    border-radius:20px;
+    border:1px solid rgba(180,140,64,.85);
     box-shadow:
-      0 32px 56px -28px rgba(126,86,52,.42),
-      0 12px 24px -12px rgba(126,86,52,.24);
-    -webkit-mask-image:
-      radial-gradient(circle 17px at -1px var(--perfY), transparent 14.4px, #000 15.6px),
-      radial-gradient(circle 17px at calc(100% + 1px) var(--perfY), transparent 14.4px, #000 15.6px);
-    -webkit-mask-composite: source-in;
-    mask-image:
-      radial-gradient(circle 17px at -1px var(--perfY), transparent 14.4px, #000 15.6px),
-      radial-gradient(circle 17px at calc(100% + 1px) var(--perfY), transparent 14.4px, #000 15.6px);
-    mask-composite: intersect;
+      0 34px 58px -26px rgba(96,62,36,.50),
+      0 12px 24px -12px rgba(96,62,36,.26),
+      inset 0 1px 0 rgba(255,255,255,.95);
+    isolation:isolate;
+  }
+  /* inner antique-gold hairline = double frame */
+  .card::before{
+    content:"";position:absolute;inset:6px;border-radius:14px;pointer-events:none;z-index:1;
+    border:1px solid rgba(180,140,64,.46);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);
   }
   /* fine cotton paper grain */
-  .ticket::before{
-    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:19px;pointer-events:none;z-index:2;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode:multiply;
-    opacity:.9;
+    opacity:.85;
   }
-  .ticket::after{
-    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
-    box-shadow:
-      inset 0 0 0 1px rgba(194,155,87,.55),
-      inset 0 1px 0 rgba(255,255,255,.95);
-  }
-
-  .ticket__top{position:relative;z-index:1;padding:11px 22px 2px;}
-
-  .ticket__head{
-    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-    padding-bottom:7px;
-    border-bottom:1px solid rgba(36,51,45,.15);
-  }
-  .ticket__brand{
-    font-family:var(--latin);font-weight:700;font-size:12.5px;letter-spacing:.28em;
-    color:var(--cranberry);text-transform:uppercase;white-space:nowrap;
-  }
-  .ticket__no{
-    font-family:var(--latin);font-style:italic;font-weight:500;font-size:13px;letter-spacing:.04em;
-    color:#4f5e57;white-space:nowrap;
-  }
-
-  .route{
-    display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:4px;
-    padding:7px 0 7px;
-  }
-  .port{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;}
-  .port__k{
-    font-family:var(--sans);font-weight:600;font-size:8.5px;letter-spacing:.30em;color:var(--gold);
-    text-indent:.30em;
-  }
-  .port__code{
-    font-family:var(--latin);font-weight:600;font-size:clamp(34px,10.6vw,46px);line-height:1;
-    letter-spacing:.01em;color:var(--ink);
-    font-variant-numeric:lining-nums tabular-nums;
-  }
-  .port__sub{
-    font-family:var(--serif);font-weight:500;font-size:11px;letter-spacing:.06em;color:#4f5e57;
-    white-space:nowrap;
-  }
-  .route__mid{display:flex;align-items:center;gap:5px;padding-bottom:19px;color:var(--gold);}
-  .route__line{display:block;width:14px;height:1px;background:linear-gradient(90deg, rgba(184,146,70,.15), rgba(184,146,70,.75));}
-  .route__line:last-child{background:linear-gradient(90deg, rgba(184,146,70,.75), rgba(184,146,70,.15));}
-  .route__star{font-size:15px;line-height:1;color:var(--cranberry);text-shadow:0 0 10px rgba(158,47,56,.28);}
-
-  .meta{
-    display:grid;grid-template-columns:1fr 1fr;
-    border-top:1px solid rgba(36,51,45,.16);
-    border-bottom:1px solid rgba(36,51,45,.16);
-  }
-  .meta__cell{
-    display:flex;flex-direction:column;gap:1px;
-    padding:5px 10px 5px 0;
-    min-width:0;
-  }
-  .meta__cell:nth-child(2n){padding:5px 4px 5px 12px;border-left:1px solid rgba(36,51,45,.12);}
-  .meta__cell:nth-child(n+3){border-top:1px solid rgba(36,51,45,.12);}
-  .meta__k{
-    font-family:var(--sans);font-weight:600;font-size:8.5px;letter-spacing:.24em;color:var(--cranberry);
-    line-height:1.3;
-  }
-  .meta__v{
-    font-family:var(--serif);font-weight:500;font-size:12.6px;letter-spacing:.03em;color:var(--ink);
-    line-height:1.35;
-    white-space:nowrap;
-  }
-  .meta__v--passenger{
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    max-width:100%;
-    line-height:1.25;
-  }
-  .meta__v--en{
-    font-family:var(--latin);font-weight:600;font-size:13.2px;letter-spacing:.035em;
-    font-variant-numeric:lining-nums tabular-nums;
-  }
-
-  .benefits{
-    list-style:none;margin:4px 0 0;padding:0;
-  }
-  .benefits li{
-    display:flex;align-items:baseline;gap:11px;
-    padding:5px 0;
-    border-bottom:1px solid rgba(36,51,45,.09);
-  }
-  .benefits li:last-child{border-bottom:0;padding-bottom:2px;}
-  .benefits__no{
-    flex:none;
-    font-family:var(--latin);font-weight:600;font-size:15.5px;letter-spacing:.04em;line-height:1;
-    color:var(--gold);font-variant-numeric:lining-nums tabular-nums;
-  }
-  .benefits__tx{
-    font-family:var(--serif);font-weight:400;font-size:12.6px;line-height:1.42;letter-spacing:.01em;color:#26362f;
-  }
-
-  .perforation{
-    position:relative;z-index:1;
-    height:0;
-    margin:8px 24px 0;
-    border-top:1.6px dashed rgba(158,47,56,.40);
-  }
-
-  .letter{
-    position:relative;z-index:1;
-    padding:9px 24px 11px;
+  .card__body{
+    position:relative;z-index:3;
+    padding:12px 22px 14px;
     text-align:center;
   }
-  .letter .nw{white-space:nowrap;}
+
+  .card__label{
+    margin:0;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:10.4px;
+    letter-spacing:.19em;
+    line-height:1.3;
+    color:var(--cranberry);
+    white-space:nowrap;
+    text-transform:uppercase;
+  }
+  .card__ornament{
+    display:block;
+    width:min(96%, 300px);height:auto;
+    margin:7px auto 1px;
+    mix-blend-mode:multiply;
+  }
+  .card__to{
+    display:block;
+    margin:2px 0 0;
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:13.4px;
+    letter-spacing:.10em;
+    line-height:1.4;
+    color:var(--cranberry-deep);
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  .card__rule{
+    display:block;
+    width:46px;height:1px;
+    margin:8px auto 7px;
+    background:linear-gradient(90deg, rgba(158,47,56,0), rgba(158,47,56,.72) 30%, rgba(180,140,64,.9) 70%, rgba(180,140,64,0));
+  }
+
+  .letter{text-align:center;}
   .letter p{
-    margin:0 0 3px;
-    font-family:var(--serif);font-weight:400;font-size:12.4px;line-height:1.6;letter-spacing:.01em;
-    color:#3a4b44;
+    margin:0 0 7px;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:13.6px;
+    line-height:1.72;
+    letter-spacing:.01em;
+    color:var(--ink-soft);
   }
-  .letter p:last-of-type{margin-bottom:0;}
-  .letter__mark{
-    display:block;margin:0 auto 4px;color:var(--cranberry);font-size:10px;letter-spacing:.4em;text-indent:.4em;
-    line-height:1;
-  }
-  .letter__highlight{
-    margin-top:7px !important;
-    font-family:var(--serif) !important;font-weight:600 !important;font-size:13.8px !important;line-height:1.48 !important;
-    letter-spacing:.01em;color:var(--ink) !important;
+  .letter p:last-child{margin-bottom:0;}
+  .letter .ln{display:block;white-space:nowrap;}
+  .letter .letter__bless{
+    margin-top:2px;
+    font-weight:600;
+    font-size:14.6px;
+    line-height:1.66;
+    color:var(--ink);
   }
   .signature{
-    margin-top:6px !important;
-    text-align:right;
-    font-family:var(--serif) !important;font-weight:500 !important;font-size:13.8px !important;line-height:1.4 !important;letter-spacing:.12em;
-    color:var(--ink) !important;
+    margin:8px 0 0;
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:13.8px;
+    line-height:1.4;
+    letter-spacing:.12em;
+    color:var(--ink);
+    white-space:nowrap;
+    text-align:center;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{
+    width:100%;
+    margin-top:9px;
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+  }
+  .controls__row{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    height:40px;
+    padding:0 17px;
+    border-radius:999px;
+    font-family:var(--serif);font-weight:600;font-size:12.8px;letter-spacing:.04em;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
     white-space:nowrap;
   }
-  .signature::before{
-    content:"";display:inline-block;vertical-align:middle;
-    width:26px;height:1px;margin-right:10px;
-    background:linear-gradient(90deg, rgba(184,146,70,0), rgba(184,146,70,.95));
+  .btn:active{transform:scale(.97);}
+  .btn:focus-visible{outline:2px solid rgba(158,47,56,.6);outline-offset:3px;}
+  .btn--fortune{
+    border:1px solid rgba(158,47,56,.42);
+    color:var(--cranberry-deep);
+    background:rgba(255,253,248,.86);
+    box-shadow:0 10px 22px -16px rgba(110,70,40,.45), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .btn--fortune:hover{border-color:rgba(158,47,56,.75);background:#fffdf8;}
+  .btn--primary{
+    background:linear-gradient(180deg, #b63d47 0%, #9e2f38 58%, #862530 100%);
+    color:#fff8ee;
+    box-shadow:0 12px 24px -12px rgba(158,47,56,.55), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .btn--primary:hover{box-shadow:0 14px 28px -10px rgba(158,47,56,.62), inset 0 1px 0 rgba(255,255,255,.28);}
+  .btn--ghost{
+    border:1px solid rgba(158,47,56,.45);
+    color:#7f2530;
+    background:rgba(255,253,248,.82);
+  }
+  .btn--ghost:hover{border-color:rgba(158,47,56,.75);background:#fffdf8;}
+  .actions{display:flex;justify-content:center;gap:8px;width:100%;}
+
+  .music-toggle{
+    flex:none;
+    width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;
+    border:1px solid rgba(180,140,64,.8);
+    background:rgba(255,253,248,.94);
+    font-family:var(--serif);
+    font-size:17px;line-height:1;
+    box-shadow:0 10px 22px -16px rgba(110,70,40,.45), inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    animation:musicPulse 2.4s ease-out infinite;
+  }
+  .music-toggle:active{transform:scale(.95);}
+  .music-toggle:focus-visible{outline:2px solid rgba(158,47,56,.6);outline-offset:3px;}
+  .music-toggle.is-off{
+    animation:none;
+    border-color:rgba(158,47,56,.42);
+    background:rgba(255,253,248,.78);
+  }
+  @keyframes musicPulse{
+    0%{box-shadow:0 10px 22px -16px rgba(110,70,40,.45), 0 0 0 0 rgba(180,140,64,.34);}
+    70%{box-shadow:0 10px 22px -16px rgba(110,70,40,.45), 0 0 0 7px rgba(180,140,64,0);}
+    100%{box-shadow:0 10px 22px -16px rgba(110,70,40,.45), 0 0 0 0 rgba(180,140,64,0);}
+  }
+
+  /* ---------- sparkle burst (once, when the seal opens) ---------- */
+  #burst{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;}
+  #burst i{
+    position:absolute;left:0;top:0;
+    display:block;
+    will-change:transform,opacity;
+    animation:sparkleFly var(--dur,900ms) cubic-bezier(.16,.72,.32,1) var(--delay,0ms) forwards;
+  }
+  #burst i.dot{
+    width:var(--sz,6px);height:var(--sz,6px);border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff6d8 0%, #e6c377 55%, rgba(184,140,64,0) 100%);
+    box-shadow:0 0 8px rgba(230,195,119,.85);
+  }
+  #burst i.star{
+    color:#d9b25e;
+    font-style:normal;
+    font-size:var(--sz,14px);
+    line-height:1;
+    text-shadow:0 0 10px rgba(240,210,140,.9);
+  }
+  @keyframes sparkleFly{
+    0%{opacity:0;transform:translate(-50%,-50%) translate(0,0) scale(.4) rotate(0deg);}
+    16%{opacity:1;}
+    100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(var(--sc,1)) rotate(var(--rot,0deg));}
   }
 
   /* ---------- fortune one-liner (overlay dialog) ---------- */
-  .fortune{
-    width:100%;
-    margin-top:8px;
-    display:flex;flex-direction:column;align-items:center;
-  }
   .fortune-backdrop{
     position:fixed;inset:0;z-index:40;
-    background:rgba(38,30,24,.42);
-    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    background:rgba(36,28,22,.40);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
     opacity:0;transition:opacity .28s ease;
   }
   .fortune-backdrop.is-show{opacity:1;}
   .fortune__quote{
     position:fixed;z-index:41;left:50%;top:50%;
     margin:0;
-    width:min(82vw,320px);
+    width:min(84vw,324px);
     padding:26px 22px 22px;
     border-radius:18px;
-    border:1px solid rgba(194,155,87,.75);
+    border:1px solid rgba(180,140,64,.75);
     background:linear-gradient(170deg,#fffefb 0%,#fdf7ec 100%);
     box-shadow:0 30px 60px -22px rgba(70,44,30,.55), 0 8px 20px -10px rgba(70,44,30,.25), inset 0 1px 0 rgba(255,255,255,.95);
     text-align:center;
@@ -464,6 +489,9 @@
     color:var(--ink);
     opacity:0;transform:translate(-50%,-46%) scale(.96);
     transition:opacity .3s ease, transform .34s cubic-bezier(.22,.8,.3,1);
+  }
+  .fortune__quote::before{
+    content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(180,140,64,.34);pointer-events:none;
   }
   .fortune__quote[hidden],
   .fortune-backdrop[hidden]{display:none !important;}
@@ -477,78 +505,31 @@
     position:absolute;top:7px;right:8px;
     width:34px;height:34px;border-radius:50%;
     display:grid;place-items:center;
-    font-family:var(--sans);font-size:19px;line-height:1;font-weight:400;
+    font-family:var(--serif);font-size:19px;line-height:1;font-weight:400;
     color:var(--cranberry-deep);
     background:rgba(158,47,56,.07);
   }
   .fortune__close:hover{background:rgba(158,47,56,.14);}
   .fortune__close:focus-visible{outline:2px solid rgba(158,47,56,.6);outline-offset:2px;}
-  .btn--fortune{
-    border:1px solid rgba(158,47,56,.42);
-    color:var(--cranberry-deep);
-    background:rgba(255,253,248,.82);
-    box-shadow:0 10px 22px -16px rgba(126,86,52,.4), inset 0 1px 0 rgba(255,255,255,.9);
-  }
-  .btn--fortune:hover{border-color:rgba(158,47,56,.75);background:#fffdf8;}
-  .btn--fortune:focus-visible{outline:2px solid rgba(158,47,56,.6);outline-offset:3px;}
-  .fortune + .actions{margin-top:7px;}
-
-  .actions{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
-    margin-top:7px;
-    width:100%;
-  }
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    min-height:42px;
-    padding:0 20px;
-    border-radius:999px;
-    font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.05em;
-    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
-    white-space:nowrap;
-  }
-  .btn:active{transform:scale(.97);}
-  .btn:focus-visible{outline:2px solid rgba(158,47,56,.6);outline-offset:3px;}
-  .btn--gold{
-    background:linear-gradient(180deg, #b63d47 0%, #9e2f38 58%, #862530 100%);
-    color:#fff8ee;
-    box-shadow:0 12px 24px -12px rgba(158,47,56,.55), inset 0 1px 0 rgba(255,255,255,.22);
-  }
-  .btn--gold:hover{box-shadow:0 14px 28px -10px rgba(158,47,56,.62), inset 0 1px 0 rgba(255,255,255,.28);}
-  .btn--ghost{
-    border:1px solid rgba(158,47,56,.45);
-    color:#7f2530;
-    background:rgba(255,253,248,.7);
-  }
-  .btn--ghost:hover{border-color:rgba(158,47,56,.75);background:#fffdf8;}
-
-  .footnote{
-    margin:5px 0 0;
-    font-family:var(--serif);font-size:10px;letter-spacing:.14em;
-    color:rgba(36,51,45,.45);
-  }
 
   @media (max-width:359px){
-    .envelope{padding-left:20px;padding-right:20px;}
-    .eyebrow{font-size:10.5px;letter-spacing:.2em;}
-    .envelope__title{font-size:19px;}
-    .ticket__top{padding:20px 20px 4px;}
-    .letter{padding:18px 20px 22px;}
-    .letter .nw{white-space:normal;}
-    .letter p{font-size:13.2px;line-height:1.9;}
-    .letter__highlight{font-size:15px !important;}
-    .meta__v{font-size:13.5px;}
-    .meta__v--en{font-size:13.5px;letter-spacing:.02em;}
-    .benefits__tx{font-size:13.2px;}
-    .port__sub{font-size:11.5px;}
-    .route__line{width:9px;}
-    .btn{padding:0 16px;font-size:13px;}
+    .envelope{padding-left:18px;padding-right:18px;}
+    .eyebrow{font-size:9.6px;letter-spacing:.12em;}
+    .envelope__title{font-size:18.5px;}
+    .card__body{padding:10px 15px 12px;}
+    .card__label{font-size:9.2px;letter-spacing:.11em;}
+    .letter p{font-size:12.8px;}
+    .letter .letter__bless{font-size:13.6px;}
+    .signature{font-size:13px;}
+    .btn{padding:0 13px;font-size:12px;}
   }
   @media (min-width:600px){
-    .ticket__top{padding:26px 30px 8px;}
-    .letter{padding:24px 30px 30px;}
-    .letter p{font-size:15px;}
-    .letter__highlight{font-size:17px !important;}
+    .card__body{padding:18px 30px 20px;}
+    .card__label{font-size:11.5px;}
+    .letter p{font-size:14.6px;line-height:1.8;}
+    .letter .letter__bless{font-size:15.8px;}
+    .signature{font-size:15px;}
+    .card__ornament{width:min(96%,330px);}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -560,7 +541,8 @@
     .seal-wrap::before{animation:none;opacity:.7;}
     .seal{animation:none;}
     .envelope__hint{animation:none;opacity:.9;}
-    .fortune__quote.is-pop{animation:none;}
+    .music-toggle{animation:none;}
+    #burst{display:none;}
   }
 </style>
 </head>
@@ -573,29 +555,29 @@
 
   <!-- ============ Stage 1 : sealed envelope ============ -->
   <section class="stage stage--envelope" id="stageEnvelope">
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="붉은 봉인을 눌러 2026 → 2027 동행 티켓 열기">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="붉은 봉인을 눌러 크리스마스 카드 열기">
 
-      <svg class="pocket" viewBox="0 0 340 150" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M1 149 L170 34 L339 149" fill="none" stroke="rgba(184,146,70,.24)" stroke-width="1"/>
-        <path d="M1 149 L170 62 L339 149" fill="none" stroke="rgba(158,47,56,.12)" stroke-width="1"/>
+      <svg class="pocket" viewBox="0 0 340 146" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M1 145 L170 32 L339 145" fill="none" stroke="rgba(180,140,64,.24)" stroke-width="1"/>
+        <path d="M1 145 L170 60 L339 145" fill="none" stroke="rgba(158,47,56,.12)" stroke-width="1"/>
       </svg>
 
       <div class="flap" aria-hidden="true">
-        <svg viewBox="0 0 340 196" preserveAspectRatio="none">
+        <svg viewBox="0 0 340 184" preserveAspectRatio="none">
           <defs>
             <linearGradient id="flapFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#fffefb"/>
-              <stop offset=".55" stop-color="#fbf5e9"/>
-              <stop offset="1" stop-color="#f3e8d4"/>
+              <stop offset=".55" stop-color="#fcf7ec"/>
+              <stop offset="1" stop-color="#f3e9d6"/>
             </linearGradient>
             <linearGradient id="flapEdge" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="rgba(158,47,56,.55)"/>
-              <stop offset=".5" stop-color="rgba(194,155,87,.75)"/>
+              <stop offset=".5" stop-color="rgba(180,140,64,.8)"/>
               <stop offset="1" stop-color="rgba(158,47,56,.55)"/>
             </linearGradient>
           </defs>
-          <path d="M1.5 1.5 L338.5 1.5 L170 192 Z" fill="url(#flapFill)" stroke="url(#flapEdge)" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-          <path d="M22 2 L170 84 L318 2" fill="none" stroke="rgba(184,146,70,.28)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          <path d="M1.5 1.5 L338.5 1.5 L170 179 Z" fill="url(#flapFill)" stroke="url(#flapEdge)" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          <path d="M22 2 L170 82 L318 2" fill="none" stroke="rgba(180,140,64,.30)" stroke-width="1" vector-effect="non-scaling-stroke"/>
         </svg>
       </div>
 
@@ -604,9 +586,10 @@
       </div>
 
       <div class="envelope__content">
-        <span class="eyebrow">MERRY CHRISTMAS · 2026</span>
+        <img class="envelope__ornament" src="assets/ornament.png" alt="" width="760" height="260" draggable="false">
+        <span class="eyebrow">MERRY CHRISTMAS · 2026 → 2027</span>
         <span class="envelope__to" id="envelopeTo" hidden></span>
-        <h1 class="envelope__title">따뜻한 크리스마스 카드가 도착했어요</h1>
+        <h1 class="envelope__title">따뜻한 크리스마스 카드가<br>도착했어요</h1>
         <span class="envelope__rule" aria-hidden="true"></span>
         <span class="envelope__hint">붉은 봉인을 눌러 열어 주세요</span>
       </div>
@@ -614,98 +597,39 @@
     </div>
   </section>
 
-  <!-- ============ Stage 2 : opened boarding-pass ticket ============ -->
-  <section class="stage stage--ticket" id="stageTicket" hidden>
-    <div class="ticket-wrap">
+  <!-- ============ Stage 2 : opened greeting card ============ -->
+  <section class="stage stage--card" id="stageCard" hidden>
+    <div class="card-wrap">
 
-      <article class="ticket" id="ticket" aria-label="2026 → 2027 동행 티켓">
-
-        <div class="ticket__top">
-          <div class="ticket__head">
-            <span class="ticket__brand">CHRISTMAS CARD</span>
-            <span class="ticket__no">No. 2026-1225</span>
-          </div>
-
-          <div class="route">
-            <div class="port">
-              <span class="port__k">FROM</span>
-              <span class="port__code">2026</span>
-              <span class="port__sub">함께 건넌 한 해</span>
-            </div>
-            <div class="route__mid" aria-hidden="true">
-              <span class="route__line"></span>
-              <span class="route__star">✦</span>
-              <span class="route__line"></span>
-            </div>
-            <div class="port">
-              <span class="port__k">TO</span>
-              <span class="port__code">2027</span>
-              <span class="port__sub">더 든든할 새해</span>
-            </div>
-          </div>
-
-          <div class="meta">
-            <div class="meta__cell">
-              <span class="meta__k">PASSENGER</span>
-              <span class="meta__v meta__v--passenger" id="passengerValue">소중한 당신</span>
-            </div>
-            <div class="meta__cell">
-              <span class="meta__k">SEAT</span>
-              <span class="meta__v meta__v--en">ALWAYS WITH YOU</span>
-            </div>
-            <div class="meta__cell">
-              <span class="meta__k">DATE</span>
-              <span class="meta__v meta__v--en">2026. 12. 25</span>
-            </div>
-            <div class="meta__cell">
-              <span class="meta__k">CLASS</span>
-              <span class="meta__v meta__v--en">WARMTH &amp; PEACE</span>
-            </div>
-          </div>
-
-          <ul class="benefits">
-            <li>
-              <span class="benefits__no">01</span>
-              <span class="benefits__tx">건강하고 평온한 매일의 여정</span>
-            </li>
-            <li>
-              <span class="benefits__no">02</span>
-              <span class="benefits__tx">뜻밖의 순간에도 흔들리지 않는 안심</span>
-            </li>
-            <li>
-              <span class="benefits__no">03</span>
-              <span class="benefits__tx">언제든 편하게 기댈 수 있는 한 통의 연락</span>
-            </li>
-          </ul>
+      <article class="card" id="card" aria-label="메리 크리스마스 · 2026 → 2027 연하장">
+        <div class="card__body">
+          <p class="card__label">MERRY CHRISTMAS · 2026 → 2027</p>
+          <img class="card__ornament" src="assets/ornament.png" alt="" width="760" height="260" draggable="false">
+          <p class="card__to" id="cardTo" hidden></p>
+          <span class="card__rule" aria-hidden="true"></span>
+          <div class="letter" id="letter"></div>
+          <p class="signature" id="signature"></p>
         </div>
-
-        <div class="perforation" id="perforation" aria-hidden="true"></div>
-
-        <section class="letter">
-          <span class="letter__mark" aria-hidden="true">✦</span>
-          <p><span class="nw">올 한 해 저를 믿고 곁을 내어 주셔서</span> <span class="nw">진심으로 감사드립니다.</span></p>
-          <p><span class="nw">바쁜 날들 속에서도 건강과 웃음이 먼저인</span> <span class="nw">연말 보내시길 바랍니다.</span></p>
-          <p><span class="nw">2027년에도 변함없이 같은 자리에서</span> <span class="nw">따뜻하게 동행하겠습니다.</span></p>
-          <p class="letter__highlight"><span class="nw">메리 크리스마스,</span> <span class="nw">그리고 행복한 새해 되십시오.</span></p>
-          <p class="signature">신철규 드림</p>
-        </section>
-
       </article>
 
-      <div class="fortune" id="fortune">
-        <button class="btn btn--fortune" id="btnFortune" type="button" aria-haspopup="dialog" aria-controls="fortuneQuote">🍀 2027 행운의 한 줄 뽑기</button>
+      <div class="controls">
+        <div class="controls__row">
+          <button class="btn btn--fortune" id="btnFortune" type="button" aria-haspopup="dialog" aria-controls="fortuneQuote">🍀 2027 행운의 한 줄 뽑기</button>
+          <button class="music-toggle" id="bgmToggle" type="button" aria-label="배경음악 끄기" aria-pressed="true" title="배경음악 켜기/끄기">🔊</button>
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary" id="btnSave" href="assets/card.png" download="2026-2027_크리스마스카드_신철규.png">카드 이미지 저장</a>
+          <button class="btn btn--ghost" id="btnReset" type="button">다시 봉투에 넣기</button>
+        </div>
       </div>
 
-      <div class="actions">
-        <a class="btn btn--gold" href="ticket.png" download="2026-2027_동행티켓_신철규.png">티켓 이미지 저장</a>
-        <button class="btn btn--ghost" id="btnReset" type="button">다시 봉투에 넣기</button>
-      </div>
-
-      <p class="footnote">2026 → 2027 · WITH WARMTH</p>
     </div>
   </section>
 
 </main>
+
+<!-- sparkle burst layer -->
+<div id="burst" aria-hidden="true"></div>
 
 <!-- fortune one-liner overlay (hidden until tapped) -->
 <div class="fortune-backdrop" id="fortuneBackdrop" hidden></div>
@@ -715,6 +639,9 @@
   <span class="fortune__text" id="fortuneText" aria-live="polite"></span>
 </div>
 
+<!-- background music (36s music box & piano, loops) -->
+<audio id="bgm" src="assets/xmas_music.mp3" loop preload="auto"></audio>
+
 <script>
 (function () {
   'use strict';
@@ -722,14 +649,16 @@
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  /* ---------------- Snow canvas (champagne gold & warm white on bright paper) ---------------- */
+  var body = document.body;
+
+  /* ---------------- Snow canvas : warm white snow + fine gold bokeh ---------------- */
   var canvas = document.getElementById('snow');
   var ctx = canvas.getContext('2d');
-  var W = 0, H = 0, flakes = [], speed = 1, speedTarget = 1, rafId = 0;
+  var W = 0, H = 0, flakes = [], bokeh = [], speed = 1, speedTarget = 1, rafId = 0;
 
   function makeFlake(anywhere) {
     var gold = Math.random() < 0.62;
-    var r = 0.7 + Math.pow(Math.random(), 1.5) * 2.4;
+    var r = 0.7 + Math.pow(Math.random(), 1.5) * 2.2;
     return {
       x: Math.random() * W,
       y: anywhere ? Math.random() * H : -8 - Math.random() * 40,
@@ -738,9 +667,20 @@
       vx: (Math.random() - 0.5) * 0.18,
       ph: Math.random() * Math.PI * 2,
       sw: 0.22 + Math.random() * 0.55,
-      alpha: gold ? (0.20 + Math.random() * 0.30) : (0.55 + Math.random() * 0.40),
+      alpha: gold ? (0.20 + Math.random() * 0.28) : (0.55 + Math.random() * 0.38),
       color: gold ? '190,146,78' : '255,252,244',
       glow: gold ? 'rgba(190,146,78,0.55)' : 'rgba(196,156,96,0.45)'
+    };
+  }
+
+  function makeBokeh(anywhere) {
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -30 - Math.random() * 60,
+      r: 5 + Math.random() * 8,
+      vy: 0.06 + Math.random() * 0.06,
+      ph: Math.random() * Math.PI * 2,
+      alpha: 0.05 + Math.random() * 0.06
     };
   }
 
@@ -749,6 +689,9 @@
     if (reduceMotion) count = Math.min(count, 40);
     flakes = [];
     for (var i = 0; i < count; i++) flakes.push(makeFlake(true));
+    bokeh = [];
+    var bcount = reduceMotion ? 0 : 10;
+    for (var j = 0; j < bcount; j++) bokeh.push(makeBokeh(true));
   }
 
   function resize() {
@@ -766,7 +709,19 @@
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < flakes.length; i++) {
+    var i;
+    /* faint gold bokeh first */
+    for (i = 0; i < bokeh.length; i++) {
+      var b = bokeh[i];
+      var g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      g.addColorStop(0, 'rgba(226,190,120,' + b.alpha.toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(226,190,120,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    for (i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       ctx.beginPath();
       ctx.fillStyle = 'rgba(' + f.color + ',' + f.alpha.toFixed(3) + ')';
@@ -778,7 +733,7 @@
     ctx.shadowBlur = 0;
   }
 
-  function tick(now) {
+  function tick() {
     speed += (speedTarget - speed) * 0.032;
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
@@ -788,6 +743,13 @@
       if (f.y > H + 12) { f.y = -10 - Math.random() * 30; f.x = Math.random() * W; }
       if (f.x < -14) f.x = W + 12;
       if (f.x > W + 14) f.x = -12;
+    }
+    for (var j = 0; j < bokeh.length; j++) {
+      var b = bokeh[j];
+      b.ph += 0.004;
+      b.y += b.vy * speed;
+      b.x += Math.sin(b.ph) * 0.12 * speed;
+      if (b.y > H + 40) { b.y = -40; b.x = Math.random() * W; }
     }
     draw();
     rafId = window.requestAnimationFrame(tick);
@@ -810,32 +772,104 @@
     speedTarget = 2.7;
     window.setTimeout(function () { speedTarget = 1.35; }, 2600);
   }
-  function snowCalm() {
-    speedTarget = 1;
+  function snowCalm() { speedTarget = 1; }
+
+  /* ---------------- query params : ?t=a|b|c  &  ?to=이름 (textContent only) ---------------- */
+  var params;
+  try { params = new URLSearchParams(window.location.search || ''); }
+  catch (e) { params = null; }
+
+  function qp(key) {
+    if (params) {
+      var v = params.get(key);
+      return v == null ? '' : String(v);
+    }
+    var m = (window.location.search || '').match(new RegExp('[?&]' + key + '=([^&]*)'));
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
   }
 
-  /* ---------------- ?to=이름 personalization (textContent only, no HTML injection) ---------------- */
-  function getGuestName() {
-    try {
-      var q = window.location.search || '';
-      var m = q.match(/[?&]to=([^&]*)/);
-      if (!m) return '';
-      var v = m[1].replace(/\+/g, ' ');
-      try { v = decodeURIComponent(v); } catch (e) {}
-      v = String(v).replace(/[\u0000-\u001f\u007f<>{}]/g, ' ').replace(/\s+/g, ' ').trim();
-      if (v.length > 12) v = v.slice(0, 12).trim();
-      return v;
-    } catch (e) { return ''; }
+  function cleanName(v) {
+    v = String(v || '').replace(/[\u0000-\u001f\u007f<>{}]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (v.length > 12) v = v.slice(0, 12).trim();
+    return v;
   }
 
-  function applyGuestName() {
-    var name = getGuestName();
-    if (!name) return;
-    var pv = document.getElementById('passengerValue');
-    var et = document.getElementById('envelopeTo');
-    if (pv) pv.textContent = name + ' 님';
-    if (et) { et.textContent = name + ' 님께'; et.hidden = false; }
-    try { document.title = name + ' 님께 · 메리 크리스마스 2026 → 2027 동행 티켓'; } catch (e) {}
+  function getType() {
+    var t = qp('t').toLowerCase();
+    return (t === 'b' || t === 'c') ? t : 'a';
+  }
+
+  var cardType = getType();
+  var guestName = cleanName(qp('to'));
+
+  function recipientText() {
+    if (!guestName) return '';
+    return cardType === 'c' ? guestName : guestName + ' 님께';
+  }
+
+  /* ---------------- letters (A / B / C) ---------------- */
+  var LETTERS = {
+    a: {
+      stanzas: [
+        ['올 한 해도 잊지 않고 함께해 주셔서', '진심으로 감사드립니다.'],
+        ['추운 계절, 건강 잘 챙기시고', '따뜻하고 평안한 연말 보내시길 바랍니다.'],
+        ['다가오는 2027년에도', '필요하실 때 언제든 편하게 찾아주세요.'],
+        ['메리 크리스마스,', '그리고 행복한 새해 되십시오.']
+      ],
+      sign: '- 신철규 드림 -'
+    },
+    b: {
+      stanzas: [
+        ['문득 한 해를 돌아보며', '감사한 마음에 안부 전합니다.'],
+        ['바쁘신 일상 속에서도 건강이 먼저인', '따뜻한 연말 보내시길 바랍니다.'],
+        ['2027년에도 좋은 일들만 가득하시고,', '새해에 반가운 인사로 다시 뵙겠습니다.'],
+        ['메리 크리스마스,', '그리고 행복한 새해 되십시오.']
+      ],
+      sign: '- 신철규 드림 -'
+    },
+    c: {
+      stanzas: [
+        ['올 한 해도 정말 고생 많았어.', '연말이라 따뜻한 안부 전하고 싶어서', '카드 하나 보내.'],
+        ['추운 날씨에 건강 잘 챙기고,', '2027년엔 웃을 일도 좋은 소식도', '더 가득한 한 해 되길 응원해.'],
+        ['메리 크리스마스, 새해 복 많이 받아!']
+      ],
+      sign: '- 신철규 -'
+    }
+  };
+
+  function renderLetter() {
+    var data = LETTERS[cardType] || LETTERS.a;
+    var box = document.getElementById('letter');
+    var sign = document.getElementById('signature');
+    if (!box) return;
+    box.textContent = '';
+    for (var i = 0; i < data.stanzas.length; i++) {
+      var p = document.createElement('p');
+      if (i === data.stanzas.length - 1) p.className = 'letter__bless';
+      var lines = data.stanzas[i];
+      for (var j = 0; j < lines.length; j++) {
+        var span = document.createElement('span');
+        span.className = 'ln';
+        span.textContent = lines[j];
+        p.appendChild(span);
+      }
+      box.appendChild(p);
+    }
+    if (sign) sign.textContent = data.sign;
+  }
+
+  function applyPersonalization() {
+    var txt = recipientText();
+    var toCard = document.getElementById('cardTo');
+    var toEnv = document.getElementById('envelopeTo');
+    if (txt) {
+      if (toCard) { toCard.textContent = txt; toCard.hidden = false; }
+      if (toEnv) { toEnv.textContent = txt; toEnv.hidden = false; }
+      try {
+        document.title = (cardType === 'c' ? guestName : guestName + ' 님께') + ' · 메리 크리스마스 · 2026 → 2027';
+      } catch (e) {}
+    }
   }
 
   /* ---------------- Fortune one-liner ---------------- */
@@ -851,7 +885,7 @@
     '작은 기쁨을 자주 만나는 한 해,\n마음이 넉넉해지는 한 해 되십시오.',
     '2027년에도 변함없이 응원하겠습니다.\n편안한 연말 보내십시오.'
   ];
-  var fortuneBag = [], fortuneLast = -1;
+  var fortuneBag = [], fortuneLast = -1, fortuneCloseTimer = 0;
 
   function nextFortuneIndex() {
     if (fortuneBag.length === 0) {
@@ -867,7 +901,6 @@
     return fortuneBag.shift();
   }
 
-  var fortuneCloseTimer = 0;
   function drawFortune() {
     var q = document.getElementById('fortuneQuote');
     var bd = document.getElementById('fortuneBackdrop');
@@ -902,59 +935,155 @@
       body.classList.remove('fortune-open');
       fortuneCloseTimer = 0;
     }, 300);
+    var btnFortune = document.getElementById('btnFortune');
     if (btnFortune) { try { btnFortune.focus({ preventScroll: true }); } catch (e) {} }
   }
 
-  /* ---------------- Music-box chime (Web Audio) ---------------- */
-  function playChime() {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      var ac = new AC();
-      if (ac.state === 'suspended') { ac.resume(); }
-      var t0 = ac.currentTime + 0.03;
-      var master = ac.createGain();
-      master.gain.value = 0.85;
-      master.connect(ac.destination);
-      var notes = [783.99, 1046.50, 1318.51]; /* G5 · C6 · E6 — C major triad, music-box */
-      for (var i = 0; i < notes.length; i++) {
-        (function (freq, idx) {
-          var t = t0 + idx * 0.14;
-          var g = ac.createGain();
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(0.14, t + 0.012);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
-          var o1 = ac.createOscillator();
-          o1.type = 'sine';
-          o1.frequency.value = freq;
-          var o2 = ac.createOscillator();
-          o2.type = 'triangle';
-          o2.frequency.value = freq * 2;
-          var g2 = ac.createGain();
-          g2.gain.value = 0.10;
-          o1.connect(g);
-          o2.connect(g2);
-          g2.connect(g);
-          g.connect(master);
-          o1.start(t);
-          o2.start(t);
-          o1.stop(t + 2.6);
-          o2.stop(t + 2.6);
-        })(notes[i], i);
+  /* ---------------- Background music (fade in on seal tap, fade out on reset) ---------------- */
+  var bgm = document.getElementById('bgm');
+  var bgmToggle = document.getElementById('bgmToggle');
+  var MUSIC_VOL = 0.32;
+  var FADE_IN_MS = 1800;
+  var FADE_OUT_MS = 600;
+  var musicOn = false;
+  var fadeTimer = 0;
+
+  function setToggleUI(on) {
+    if (!bgmToggle) return;
+    bgmToggle.textContent = on ? '🔊' : '🔇';
+    bgmToggle.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+    bgmToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bgmToggle.classList.toggle('is-off', !on);
+  }
+
+  function fadeVolume(from, to, ms, done) {
+    if (!bgm) { if (done) done(); return; }
+    if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = 0; }
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (!(ms > 0)) {
+      try { bgm.volume = Math.max(0, Math.min(1, to)); } catch (e) {}
+      if (done) done();
+      return;
+    }
+    fadeTimer = window.setInterval(function () {
+      var now = (window.performance && performance.now) ? performance.now() : Date.now();
+      var k = Math.min(1, (now - t0) / ms);
+      var v = from + (to - from) * k;
+      try { bgm.volume = Math.max(0, Math.min(1, v)); } catch (e) {}
+      if (k >= 1) {
+        window.clearInterval(fadeTimer); fadeTimer = 0;
+        if (done) done();
       }
-      window.setTimeout(function () {
-        try { if (ac.state !== 'closed') ac.close(); } catch (e) {}
-      }, 3600);
-    } catch (e) { /* silent */ }
+    }, 30);
+  }
+
+  function startMusic() {
+    if (!bgm) return;
+    try {
+      if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = 0; }
+      bgm.volume = 0;
+      try { bgm.currentTime = 0; } catch (e) {}
+      var p = bgm.play();
+      musicOn = true;
+      setToggleUI(true);
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          if (musicOn) fadeVolume(0, MUSIC_VOL, FADE_IN_MS);
+        }).catch(function () {
+          musicOn = false;
+          setToggleUI(false);
+        });
+      } else {
+        fadeVolume(0, MUSIC_VOL, FADE_IN_MS);
+      }
+    } catch (e) {
+      musicOn = false;
+      setToggleUI(false);
+    }
+  }
+
+  function stopMusic(ms) {
+    if (!bgm) return;
+    var from = 0;
+    try { from = bgm.volume; } catch (e) {}
+    if (!musicOn) {
+      try { bgm.pause(); bgm.volume = 0; } catch (e) {}
+      setToggleUI(false);
+      return;
+    }
+    fadeVolume(from, 0, ms, function () {
+      try { bgm.pause(); bgm.volume = 0; } catch (e) {}
+      musicOn = false;
+      setToggleUI(false);
+    });
+  }
+
+  function toggleMusic() {
+    if (!bgm) return;
+    if (musicOn) {
+      /* off : pause immediately */
+      if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = 0; }
+      try { bgm.pause(); } catch (e) {}
+      musicOn = false;
+      setToggleUI(false);
+    } else {
+      try {
+        var p = bgm.play();
+        musicOn = true;
+        setToggleUI(true);
+        var cur = 0;
+        try { cur = bgm.volume; } catch (e) {}
+        if (cur <= 0.01) fadeVolume(0, MUSIC_VOL, 500);
+        if (p && typeof p.then === 'function') {
+          p.catch(function () { musicOn = false; setToggleUI(false); });
+        }
+      } catch (e) {
+        musicOn = false;
+        setToggleUI(false);
+      }
+    }
+  }
+
+  /* ---------------- Sparkle burst (once on open) ---------------- */
+  function sparkleBurst() {
+    if (reduceMotion) return;
+    var layer = document.getElementById('burst');
+    if (!layer) return;
+    var seal = document.querySelector('.seal');
+    var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    if (seal) {
+      var r = seal.getBoundingClientRect();
+      if (r.width) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+    }
+    layer.textContent = '';
+    var total = 26;
+    for (var i = 0; i < total; i++) {
+      var el = document.createElement('i');
+      var ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.42;
+      var dist = 84 + Math.random() * 92;
+      var dx = Math.cos(ang) * dist;
+      var dy = Math.sin(ang) * dist - 12;
+      var star = i % 4 === 0;
+      el.className = star ? 'star' : 'dot';
+      el.textContent = star ? '✦' : '';
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.setProperty('--dx', dx.toFixed(1) + 'px');
+      el.style.setProperty('--dy', dy.toFixed(1) + 'px');
+      el.style.setProperty('--sz', star ? (9 + Math.random() * 5).toFixed(1) + 'px' : (4 + Math.random() * 4).toFixed(1) + 'px');
+      el.style.setProperty('--sc', (0.7 + Math.random() * 0.7).toFixed(2));
+      el.style.setProperty('--rot', (Math.random() * 160 - 80).toFixed(0) + 'deg');
+      el.style.setProperty('--dur', (760 + Math.random() * 360).toFixed(0) + 'ms');
+      el.style.setProperty('--delay', (Math.random() * 90).toFixed(0) + 'ms');
+      layer.appendChild(el);
+    }
+    window.setTimeout(function () { if (layer) layer.textContent = ''; }, 1500);
   }
 
   /* ---------------- Screen flow ---------------- */
-  var body = document.body;
   var stageEnvelope = document.getElementById('stageEnvelope');
-  var stageTicket = document.getElementById('stageTicket');
+  var stageCard = document.getElementById('stageCard');
   var envelope = document.getElementById('envelope');
-  var ticket = document.getElementById('ticket');
-  var perforation = document.getElementById('perforation');
   var btnReset = document.getElementById('btnReset');
   var opened = false;
   var timers = [];
@@ -964,17 +1093,12 @@
     timers = [];
   }
 
-  function layoutNotches() {
-    if (!ticket || !perforation) return;
-    var y = perforation.offsetTop;
-    if (y > 0) ticket.style.setProperty('--perfY', y + 'px');
-  }
-
   function openCard() {
     if (opened) return;
     opened = true;
-    playChime();
     snowAccelerate();
+    sparkleBurst();
+    startMusic();
     envelope.classList.add('is-opening');
 
     timers.push(window.setTimeout(function () {
@@ -983,37 +1107,34 @@
 
     timers.push(window.setTimeout(function () {
       stageEnvelope.hidden = true;
-      stageTicket.hidden = false;
+      stageCard.hidden = false;
       body.classList.add('is-open');
       window.scrollTo(0, 0);
-      layoutNotches();
       window.requestAnimationFrame(function () {
-        layoutNotches();
-        window.requestAnimationFrame(function () {
-          stageTicket.classList.add('is-shown');
-        });
+        stageCard.classList.add('is-shown');
       });
-    }, 1000));
+    }, 980));
   }
 
   function resetCard() {
     if (!opened) return;
     opened = false;
     clearTimers();
-    stageTicket.classList.remove('is-shown');
-    stageTicket.classList.add('is-leaving');
+    stageCard.classList.remove('is-shown');
+    stageCard.classList.add('is-leaving');
     snowCalm();
+    stopMusic(FADE_OUT_MS);
 
     timers.push(window.setTimeout(function () {
-      stageTicket.hidden = true;
-      stageTicket.classList.remove('is-leaving');
+      stageCard.hidden = true;
+      stageCard.classList.remove('is-leaving');
       body.classList.remove('is-open');
       window.scrollTo(0, 0);
       stageEnvelope.hidden = false;
       stageEnvelope.classList.remove('is-leaving');
       envelope.classList.remove('is-opening');
       void envelope.offsetWidth;
-    }, 420));
+    }, 440));
   }
 
   envelope.addEventListener('click', openCard);
@@ -1031,19 +1152,14 @@
   if (btnFortune) btnFortune.addEventListener('click', drawFortune);
   if (fortuneBackdrop) fortuneBackdrop.addEventListener('click', closeFortune);
   if (btnFortuneClose) btnFortuneClose.addEventListener('click', closeFortune);
+  if (bgmToggle) bgmToggle.addEventListener('click', toggleMusic);
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' || ev.key === 'Esc') closeFortune();
   });
-  applyGuestName();
 
-  window.addEventListener('resize', layoutNotches);
-  window.addEventListener('load', layoutNotches);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { layoutNotches(); });
-    try { document.fonts.addEventListener('loadingdone', layoutNotches); } catch (e) {}
-  }
-  window.setTimeout(layoutNotches, 600);
-  window.setTimeout(layoutNotches, 1600);
+  renderLetter();
+  applyPersonalization();
+  setToggleUI(false);
 
   startSnow();
 })();
