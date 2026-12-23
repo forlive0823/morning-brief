@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2026 → 2027 동행 티켓">
 <meta property="og:title" content="메리 크리스마스 · 2026 → 2027 동행 티켓">
-<meta property="og:description" content="올 한 해 함께해 주셔서 감사합니다. 봉인을 눌러 카드를 열어 보세요.">
+<meta property="og:description" content="봉인을 눌러 2027 동행 티켓을 열어 보세요.">
 <meta property="og:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="메리 크리스마스 · 2026 → 2027 동행 티켓">
-<meta name="twitter:description" content="올 한 해 함께해 주셔서 감사합니다. 봉인을 눌러 카드를 열어 보세요.">
+<meta name="twitter:description" content="봉인을 눌러 2027 동행 티켓을 열어 보세요.">
 <meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/og.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a6343d' stroke='%23e8c987' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23fbe9c6'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
@@ -472,7 +472,7 @@
     display:block;margin:0 auto 8px;color:var(--cranberry);
     font-size:11px;letter-spacing:.4em;text-indent:.4em;line-height:1;
   }
-  .fortune__text{display:block;}
+  .fortune__text{display:block;white-space:pre-line;word-break:keep-all;line-height:1.68;}
   .fortune__close{
     position:absolute;top:7px;right:8px;
     width:34px;height:34px;border-radius:50%;
@@ -840,16 +840,16 @@
 
   /* ---------------- Fortune one-liner ---------------- */
   var FORTUNES = [
-    '한 해의 마지막 밤, 마음에 남은 것은 따뜻한 기억뿐이시길 바랍니다.',
-    '새해 첫걸음은 가볍게, 가실 길은 넓고 편하게 열려 있기를 바랍니다.',
-    '올해 애쓰신 시간들이 내년에는 반드시 좋은 소식으로 돌아올 것입니다.',
-    '날씨가 추워도 마음만은 늘 따뜻한 겨울 보내시길 바랍니다.',
-    '2027년, 웃음이 머무는 날이 한 해 내내 이어지시길 기원합니다.',
-    '서두르지 않으셔도 괜찮습니다. 새해의 좋은 일은 차분히 찾아옵니다.',
-    '건강이 먼저이고, 그다음이 행복입니다. 두 가지 모두 가득하시길 바랍니다.',
-    '어려운 순간에도 기댈 곳이 있어 든든한 한 해가 되시길 바랍니다.',
-    '작은 기쁨을 자주 만나는 한 해, 마음이 넉넉해지는 한 해 되십시오.',
-    '2027년에도 변함없이 곁에서 응원하겠습니다. 편안한 연말 보내십시오.'
+    '한 해의 마지막 밤,\n마음에 남은 것은 따뜻한 기억뿐이시길 바랍니다.',
+    '새해 첫걸음은 가볍게,\n가실 길은 넓고 편하게 열려 있기를 바랍니다.',
+    '올해 애쓰신 시간들이 내년에는\n반드시 좋은 소식으로 돌아올 것입니다.',
+    '날씨가 추워도 마음만은\n늘 따뜻한 겨울 보내시길 바랍니다.',
+    '2027년, 웃음이 머무는 날이\n한 해 내내 이어지시길 기원합니다.',
+    '서두르지 않으셔도 괜찮습니다.\n새해의 좋은 일은 차분히 찾아옵니다.',
+    '건강이 먼저이고, 그다음이 행복입니다.\n두 가지 모두 가득하시길 바랍니다.',
+    '어려운 순간에도 기댈 곳이 있어\n든든한 한 해가 되시길 바랍니다.',
+    '작은 기쁨을 자주 만나는 한 해,\n마음이 넉넉해지는 한 해 되십시오.',
+    '2027년에도 변함없이 응원하겠습니다.\n편안한 연말 보내십시오.'
   ];
   var fortuneBag = [], fortuneLast = -1;
 
