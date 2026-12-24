@@ -55,116 +55,85 @@
     overflow:hidden;
   }
 
-  /* glass pane (letter sits behind the frost) */
-  .glass{
-    position:absolute;left:36px;top:64px;width:322px;height:386px;
-    z-index:1;
-    display:flex;align-items:center;justify-content:center;
-    overflow:hidden;
-    border-radius:3px;
+  /* ---------- glass pane : clipped to the real pane quad in the photo ---------- */
+  .pane{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    clip-path:polygon(37px 87px, 366px 2px, 366px 498px, 37px 426px);
+    -webkit-clip-path:polygon(37px 87px, 366px 2px, 366px 498px, 37px 426px);
+  }
+  /* soft dark pooling behind the lettering — no box, just looking into the dim café */
+  .pane__shade{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(66% 52% at 50.5% 50%, rgba(18,22,24,.42) 0%, rgba(18,22,24,.36) 46%, rgba(18,22,24,.17) 77%, rgba(18,22,24,0) 100%),
+      linear-gradient(180deg, rgba(18,22,24,0) 16%, rgba(18,22,24,.15) 50%, rgba(18,22,24,0) 84%);
   }
 
-  /* frosted ivory vellum : café light glows through from behind */
+  /* letter written straight onto the wiped glass — warm ivory, soft shadow */
   .letter-card{
-    position:relative;
-    width:304px;
-    padding:11px 16px 11px;
-    border-radius:14px;
-    border:1px solid rgba(226,196,132,.56);
-    background:
-      linear-gradient(168deg, rgba(255,249,238,.70) 0%, rgba(255,246,232,.60) 100%);
-    -webkit-backdrop-filter:blur(12px) saturate(1.08);
-    backdrop-filter:blur(12px) saturate(1.08);
-    box-shadow:
-      0 18px 34px -16px rgba(18,10,4,.56),
-      0 4px 12px -6px rgba(18,10,4,.28),
-      0 0 0 1px rgba(255,255,255,.20),
-      inset 0 1px 0 rgba(255,255,255,.66),
-      inset 0 0 32px rgba(255,224,166,.22);
+    position:absolute;left:50%;top:50%;
+    width:282px;margin:0;
+    transform:translate(-50%,-51%);
     text-align:center;
-    opacity:1;
-    transition:transform .9s cubic-bezier(.22,.8,.28,1), box-shadow .8s ease;
+    color:#FFF8EC;
     z-index:2;
+    transition:transform .9s cubic-bezier(.22,.8,.28,1);
   }
-  .letter-card::before{
-    content:"";position:absolute;inset:4px;border-radius:10px;pointer-events:none;
-    border:1px solid rgba(226,196,132,.30);
-  }
-  .letter-card::after{
-    content:"";position:absolute;inset:0;border-radius:13px;pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode:multiply;
-  }
-  .letter-card > *{position:relative;z-index:1;}
+  body.is-cleared .letter-card{transform:translate(-50%,-51%) scale(1.012);}
 
   .lc-label{
     margin:0;
     font-family:var(--serif);font-weight:600;font-size:9.6px;
     letter-spacing:.2em;line-height:1.35;
-    color:var(--cranberry);
+    color:#FFE0A6;
     white-space:nowrap;text-transform:uppercase;
+    text-shadow:0 1px 8px rgba(0,0,0,.72), 0 0 14px rgba(0,0,0,.5);
   }
   .lc-to{
     margin:5px 0 0;
     font-family:var(--serif);font-weight:500;font-size:13px;
     letter-spacing:.1em;line-height:1.4;
-    color:var(--cranberry-deep);
+    color:#FFF8EC;
     max-width:100%;overflow-wrap:anywhere;
+    text-shadow:0 1px 10px rgba(0,0,0,.65), 0 0 3px rgba(0,0,0,.45);
   }
   .lc-rule{
-    display:block;width:44px;height:1px;margin:6px auto 6px;
-    background:linear-gradient(90deg, rgba(158,47,56,0), rgba(158,47,56,.72) 30%, rgba(180,140,64,.9) 70%, rgba(180,140,64,0));
+    display:block;width:50px;height:1px;margin:7px auto 8px;
+    background:linear-gradient(90deg, rgba(255,224,166,0), rgba(255,224,166,.85) 30%, rgba(255,236,198,.95) 70%, rgba(255,224,166,0));
+    box-shadow:0 1px 5px rgba(0,0,0,.5);
   }
   .letter{text-align:center;}
   .letter p{
     margin:0 0 6px;
-    font-family:var(--serif);font-weight:400;
-    font-size:13.2px;line-height:1.66;letter-spacing:.01em;
-    color:var(--ink-soft);
+    font-family:var(--serif);font-weight:500;
+    font-size:13.2px;line-height:1.64;letter-spacing:.01em;
+    color:#FFF8EC;
+    text-shadow:0 1px 10px rgba(0,0,0,.65), 0 0 4px rgba(0,0,0,.55);
   }
   .letter p:last-child{margin-bottom:0;}
   .letter .ln{display:block;white-space:nowrap;}
   .letter .letter__bless{
-    margin-top:1px;
-    font-weight:600;font-size:14px;line-height:1.62;
-    color:var(--ink);
+    margin-top:2px;
+    font-weight:600;font-size:14px;line-height:1.6;
+    color:#FFFBF2;
+    text-shadow:0 1px 10px rgba(0,0,0,.72), 0 0 3px rgba(0,0,0,.5);
   }
   .signature{
-    margin:5px 0 0;
-    font-family:var(--serif);font-weight:600;font-size:13.4px;
-    line-height:1.4;letter-spacing:.12em;color:var(--ink);
+    margin:6px 0 0;
+    font-family:var(--serif);font-weight:600;font-size:13.6px;
+    line-height:1.4;letter-spacing:.12em;color:#FFE7BC;
     white-space:nowrap;text-align:center;
+    text-shadow:0 1px 10px rgba(0,0,0,.65), 0 0 3px rgba(0,0,0,.45);
   }
 
-  body.is-cleared .letter-card{
-    transform:scale(1.008);
-    box-shadow:
-      0 22px 40px -16px rgba(18,10,4,.60),
-      0 6px 14px -8px rgba(18,10,4,.32),
-      0 0 0 1px rgba(255,255,255,.20),
-      inset 0 1px 0 rgba(255,255,255,.66),
-      inset 0 0 36px rgba(255,224,166,.26);
-  }
-
-  /* blurred frost layer (backdrop) – melts away with the frost */
-  .frost-blur{
-    position:absolute;left:30px;top:62px;width:338px;height:390px;
-    z-index:2;pointer-events:none;
-    border-radius:8px;
-    background:rgba(255,255,255,0.004);
-    -webkit-backdrop-filter:blur(10px) saturate(.9);
-    backdrop-filter:blur(10px) saturate(.9);
-    opacity:1;
-    transition:opacity .95s ease;
-  }
-  body.is-cleared .frost-blur{opacity:0;}
-
-  /* frost canvas over the glass */
+  /* frost canvas : covers the pane quad only (never the wooden frame or bulbs) */
   .frost{
-    position:absolute;left:26px;top:58px;width:346px;height:398px;
+    position:absolute;left:37px;top:2px;width:330px;height:496px;
     z-index:3;
     display:block;
     border-radius:0;
+    clip-path:polygon(0 85px, 329px 0, 329px 496px, 0 424px);
+    -webkit-clip-path:polygon(0 85px, 329px 0, 329px 496px, 0 424px);
     touch-action:none;
     cursor:crosshair;
     opacity:1;
@@ -186,11 +155,13 @@
       linear-gradient(180deg, rgba(4,10,9,.18) 0%, rgba(4,10,9,0) 12%);
   }
   .gloss{
-    position:absolute;left:30px;top:62px;width:336px;height:390px;
-    z-index:6;pointer-events:none;border-radius:4px;
+    position:absolute;inset:0;
+    z-index:6;pointer-events:none;
+    clip-path:polygon(37px 87px, 366px 2px, 366px 498px, 37px 426px);
+    -webkit-clip-path:polygon(37px 87px, 366px 2px, 366px 498px, 37px 426px);
     background:
-      linear-gradient(118deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.05) 18%, rgba(255,255,255,0) 34%),
-      radial-gradient(70% 40% at 22% 10%, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 70%);
+      linear-gradient(121deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.045) 15%, rgba(255,255,255,0) 28%),
+      radial-gradient(48% 30% at 24% 11%, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 72%);
     transition:opacity .9s ease;
   }
 
@@ -326,7 +297,8 @@
 <div class="frame" id="frame">
   <div class="photo" id="photo">
 
-    <div class="glass" id="glass">
+    <div class="pane">
+      <div class="pane__shade" aria-hidden="true"></div>
       <article class="letter-card" id="letterCard" aria-label="김 서린 창문 엽서">
         <p class="lc-label">MERRY CHRISTMAS · 2026 → 2027</p>
         <p class="lc-to" id="cardTo" hidden></p>
@@ -336,7 +308,6 @@
       </article>
     </div>
 
-    <div class="frost-blur" aria-hidden="true"></div>
     <canvas id="frost" class="frost" aria-label="김 서린 유리창. 손가락으로 문질러 닦아 보세요."></canvas>
     <canvas id="snowfall" class="snowfall" aria-hidden="true"></canvas>
     <div class="vignette" aria-hidden="true"></div>
@@ -480,15 +451,28 @@
   }
 
   /* ---------------- frosted window panel : geometry + canvas ----------------
-     photo  390 x 520  |  glass pane at (36, 64) 322 x 386                      */
+     photo 390 x 520 | glass pane quad in photo px :
+       TL(37,87) TR(366,2) BR(366,498) BL(37,426)
+     the frost canvas sits at (37,2), 330 x 496, and is clipped to that quad in CSS  */
   var card = document.getElementById('frost');
   var fctx = card.getContext('2d');
-  var FW = 346, FH = 398, DPR = 1;
+  var FW = 330, FH = 496, DPR = 1;
+  var PHOTO_X = 37, PHOTO_Y = 2;
+  var QUAD = [[0, 85], [329, 0], [329, 496], [0, 424]]; /* canvas-local : TL TR BR BL */
+
+  function insideQuad(x, y) {
+    for (var i = 0; i < 4; i++) {
+      var a = QUAD[i], b = QUAD[(i + 1) % 4];
+      var cr = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+      if (cr <= 0) return false;
+    }
+    return true;
+  }
 
   function setupFrostCanvas() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    FW = card.clientWidth || 346;
-    FH = card.clientHeight || 398;
+    FW = card.clientWidth || 330;
+    FH = card.clientHeight || 496;
     card.width = Math.round(FW * DPR);
     card.height = Math.round(FH * DPR);
   }
@@ -516,6 +500,10 @@
     if (rnd() < 0.32) frostBranch(ctx, x2, y2, ang + (rnd() - 0.5) * 0.28, len * 0.72, depth - 1, rnd, alphaBase);
   }
 
+  /* the real café photo behind the glass → condensation scatters it into warm haze */
+  var frostImg = new Image();
+  var frostImgReady = false;
+
   function paintFrost() {
     var w = FW, h = FH;
     fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -524,107 +512,143 @@
 
     var rnd = mulberry32(20261225);
 
-    /* 1) base icy vapour (semi-transparent so café light glows through) */
-    var g = fctx.createLinearGradient(0, 0, w * 0.55, h);
-    g.addColorStop(0, 'rgba(212,228,241,0.955)');
-    g.addColorStop(0.45, 'rgba(232,241,247,0.935)');
-    g.addColorStop(1, 'rgba(204,220,234,0.96)');
-    fctx.fillStyle = g;
+    /* 1) frosted glass = the photo behind it, scattered by the steam */
+    if (frostImgReady) {
+      try {
+        fctx.save();
+        fctx.filter = 'blur(15px) brightness(1.3) saturate(0.74)';
+        fctx.drawImage(frostImg, -PHOTO_X, -PHOTO_Y, 390, 520);
+        fctx.restore();
+      } catch (e) { frostImgReady = false; }
+    }
+    if (!frostImgReady) {
+      var bg = fctx.createLinearGradient(0, 0, w * 0.55, h);
+      bg.addColorStop(0, 'rgba(208,223,238,0.96)');
+      bg.addColorStop(0.45, 'rgba(233,241,248,0.94)');
+      bg.addColorStop(1, 'rgba(202,218,233,0.96)');
+      fctx.fillStyle = bg;
+      fctx.fillRect(0, 0, w, h);
+    }
+
+    /* 2) milky condensation veil */
+    var vg = fctx.createLinearGradient(0, 0, w * 0.5, h);
+    vg.addColorStop(0, 'rgba(212,227,242,0.76)');
+    vg.addColorStop(0.42, 'rgba(240,245,249,0.68)');
+    vg.addColorStop(1, 'rgba(206,221,236,0.78)');
+    fctx.fillStyle = vg;
     fctx.fillRect(0, 0, w, h);
 
-    /* 2) warm breath patches + cool clouds */
+    /* 3) breath patches : warm café glow + cool clouds */
     var i;
-    for (i = 0; i < 82; i++) {
-      var x = rnd() * w, y = rnd() * h, r = 16 + rnd() * 58;
+    for (i = 0; i < 70; i++) {
+      var x = rnd() * w, y = rnd() * h, r = 18 + rnd() * 64;
       var cg = fctx.createRadialGradient(x, y, 0, x, y, r);
-      var a = 0.04 + rnd() * 0.07;
-      if (rnd() < 0.42) {
-        cg.addColorStop(0, 'rgba(255,238,208,' + a.toFixed(3) + ')');
-        cg.addColorStop(1, 'rgba(255,238,208,0)');
-      } else if (rnd() < 0.6) {
+      var a = 0.05 + rnd() * 0.08;
+      if (rnd() < 0.46) {
+        cg.addColorStop(0, 'rgba(255,226,176,' + a.toFixed(3) + ')');
+        cg.addColorStop(1, 'rgba(255,226,176,0)');
+      } else if (rnd() < 0.62) {
         cg.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')');
         cg.addColorStop(1, 'rgba(255,255,255,0)');
       } else {
-        cg.addColorStop(0, 'rgba(146,172,198,' + a.toFixed(3) + ')');
-        cg.addColorStop(1, 'rgba(146,172,198,0)');
+        cg.addColorStop(0, 'rgba(150,176,202,' + a.toFixed(3) + ')');
+        cg.addColorStop(1, 'rgba(150,176,202,0)');
       }
       fctx.fillStyle = cg;
       fctx.beginPath(); fctx.arc(x, y, r, 0, Math.PI * 2); fctx.fill();
     }
 
-    /* 3) breath wipe streaks (diagonal, soft) */
+    /* 4) breath wipe streaks (diagonal, soft) */
     fctx.save();
-    fctx.globalAlpha = 0.10;
+    fctx.globalAlpha = 0.055;
     fctx.strokeStyle = 'rgba(255,255,255,0.9)';
-    fctx.lineWidth = 12;
+    fctx.lineWidth = 13;
     fctx.lineCap = 'round';
-    for (i = 0; i < 5; i++) {
-      var sx = 30 + rnd() * (w - 140), sy = 70 + rnd() * (h - 140);
+    for (i = 0; i < 4; i++) {
+      var sx = 24 + rnd() * (w - 150), sy = 80 + rnd() * (h - 180);
       fctx.beginPath();
       fctx.moveTo(sx, sy);
-      fctx.quadraticCurveTo(sx + 50, sy - 16 + rnd() * 30, sx + 96 + rnd() * 40, sy - 6 + rnd() * 22);
+      fctx.quadraticCurveTo(sx + 50, sy - 18 + rnd() * 32, sx + 96 + rnd() * 44, sy - 6 + rnd() * 24);
       fctx.stroke();
     }
     fctx.restore();
 
-    /* 4) frost ferns growing in from edges & corners */
-    var edgeCount = 26, kk;
-    for (kk = 0; kk < edgeCount; kk++) {
-      var side = kk % 4;
-      var p0x, p0y, ang0;
-      if (side === 0) { p0x = rnd() * w; p0y = 1; ang0 = Math.PI / 2 + (rnd() - 0.5) * 0.9; }
-      else if (side === 1) { p0x = rnd() * w; p0y = h - 1; ang0 = -Math.PI / 2 + (rnd() - 0.5) * 0.9; }
-      else if (side === 2) { p0x = 1; p0y = rnd() * h; ang0 = (rnd() - 0.5) * 1.0; }
-      else { p0x = w - 1; p0y = rnd() * h; ang0 = Math.PI + (rnd() - 0.5) * 1.0; }
-      frostBranch(fctx, p0x, p0y, ang0, 13 + rnd() * 12, 4, rnd, 0.26);
-    }
-    /* a few corner crystals */
-    var corners = [[6, 6, 0.78], [w - 6, 6, Math.PI - 0.78], [6, h - 6, -0.78], [w - 6, h - 6, Math.PI + 0.78]];
-    for (kk = 0; kk < corners.length; kk++) {
-      frostBranch(fctx, corners[kk][0], corners[kk][1], corners[kk][2], 20, 4, rnd, 0.3);
-      frostBranch(fctx, corners[kk][0], corners[kk][1], corners[kk][2] + 0.55, 15, 3, rnd, 0.24);
+    /* 5) heavier frost hugging the pane edge */
+    fctx.save();
+    try { fctx.filter = 'blur(8px)'; } catch (e) {}
+    fctx.strokeStyle = 'rgba(244,250,255,0.6)';
+    fctx.lineWidth = 26;
+    fctx.lineJoin = 'round';
+    fctx.beginPath();
+    fctx.moveTo(QUAD[0][0], QUAD[0][1]);
+    for (i = 1; i < 4; i++) fctx.lineTo(QUAD[i][0], QUAD[i][1]);
+    fctx.closePath();
+    fctx.stroke();
+    fctx.restore();
+
+    /* 6) frost ferns growing in from each edge of the pane quad */
+    var edgeFerns = 12, kk, ei;
+    for (ei = 0; ei < 4; ei++) {
+      var pa = QUAD[ei], pb = QUAD[(ei + 1) % 4];
+      var ex = pb[0] - pa[0], ey = pb[1] - pa[1];
+      var elen = Math.sqrt(ex * ex + ey * ey);
+      var inx = -ey / elen, iny = ex / elen; /* inward normal (clockwise quad) */
+      var baseAng = Math.atan2(iny, inx);
+      for (kk = 0; kk < edgeFerns; kk++) {
+        var t = (kk + 0.15 + rnd() * 0.7) / edgeFerns;
+        var px = pa[0] + ex * t - inx * 3;
+        var py = pa[1] + ey * t - iny * 3;
+        var ang = baseAng + (rnd() - 0.5) * 1.15;
+        frostBranch(fctx, px, py, ang, 11 + rnd() * 13, 4, rnd, 0.24);
+      }
     }
 
-    /* 5) heavier condensation at the frame edges */
-    var eg = fctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.30, w / 2, h / 2, Math.max(w, h) * 0.74);
+    /* 7) heavier condensation toward the borders */
+    var eg = fctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.30, w / 2, h / 2, Math.max(w, h) * 0.72);
     eg.addColorStop(0, 'rgba(246,251,255,0)');
-    eg.addColorStop(0.72, 'rgba(244,250,255,0.16)');
-    eg.addColorStop(1, 'rgba(246,251,255,0.58)');
+    eg.addColorStop(0.7, 'rgba(244,250,255,0.16)');
+    eg.addColorStop(1, 'rgba(246,251,255,0.56)');
     fctx.fillStyle = eg;
     fctx.fillRect(0, 0, w, h);
 
-    /* 6) tiny droplets & grains */
-    for (i = 0; i < 240; i++) {
-      var dx = rnd() * w, dy = rnd() * h, dr = 0.4 + rnd() * 1.15;
-      fctx.fillStyle = 'rgba(255,255,255,' + (0.22 + rnd() * 0.42).toFixed(3) + ')';
+    /* 8) condensation beads */
+    for (i = 0; i < 260; i++) {
+      var dx = rnd() * w, dy = rnd() * h, dr = 0.4 + rnd() * 1.2;
+      fctx.fillStyle = 'rgba(255,255,255,' + (0.20 + rnd() * 0.4).toFixed(3) + ')';
       fctx.beginPath(); fctx.arc(dx, dy, dr, 0, Math.PI * 2); fctx.fill();
     }
-    for (i = 0; i < 26; i++) {
-      var rx = rnd() * w, ry = rnd() * h, rrad = 2.2 + rnd() * 3.4;
+    for (i = 0; i < 30; i++) {
+      var rx = rnd() * w, ry = rnd() * h, rrad = 2.2 + rnd() * 3.6;
       var dg = fctx.createRadialGradient(rx - rrad * 0.3, ry - rrad * 0.35, 0, rx, ry, rrad);
-      dg.addColorStop(0, 'rgba(255,255,255,0.55)');
-      dg.addColorStop(0.55, 'rgba(255,255,255,0.12)');
+      dg.addColorStop(0, 'rgba(255,255,255,0.56)');
+      dg.addColorStop(0.55, 'rgba(255,255,255,0.13)');
       dg.addColorStop(1, 'rgba(255,255,255,0)');
       fctx.fillStyle = dg;
       fctx.beginPath(); fctx.arc(rx, ry, rrad, 0, Math.PI * 2); fctx.fill();
     }
 
-    /* 7) feather the outer 10px so the frost melts into the window frame */
-    var fe = 10;
-    fctx.globalCompositeOperation = 'destination-out';
-    var fL = fctx.createLinearGradient(0, 0, fe, 0);
-    fL.addColorStop(0, 'rgba(0,0,0,1)'); fL.addColorStop(1, 'rgba(0,0,0,0)');
-    fctx.fillStyle = fL; fctx.fillRect(0, 0, fe, h);
-    var fR = fctx.createLinearGradient(w - fe, 0, w, 0);
-    fR.addColorStop(0, 'rgba(0,0,0,0)'); fR.addColorStop(1, 'rgba(0,0,0,1)');
-    fctx.fillStyle = fR; fctx.fillRect(w - fe, 0, fe, h);
-    var fT = fctx.createLinearGradient(0, 0, 0, fe);
-    fT.addColorStop(0, 'rgba(0,0,0,1)'); fT.addColorStop(1, 'rgba(0,0,0,0)');
-    fctx.fillStyle = fT; fctx.fillRect(0, 0, w, fe);
-    var fB = fctx.createLinearGradient(0, h - fe, 0, h);
-    fB.addColorStop(0, 'rgba(0,0,0,0)'); fB.addColorStop(1, 'rgba(0,0,0,1)');
-    fctx.fillStyle = fB; fctx.fillRect(0, h - fe, w, fe);
-    fctx.globalCompositeOperation = 'source-over';
+    /* 9) a few drops that slid down the glass */
+    for (i = 0; i < 5; i++) {
+      var tx = 36 + rnd() * (w - 72), ty = 110 + rnd() * (h - 250), tlen = 40 + rnd() * 90;
+      var tg = fctx.createLinearGradient(tx, ty, tx, ty + tlen);
+      tg.addColorStop(0, 'rgba(255,255,255,0)');
+      tg.addColorStop(0.2, 'rgba(255,255,255,0.20)');
+      tg.addColorStop(0.9, 'rgba(255,255,255,0.34)');
+      tg.addColorStop(1, 'rgba(255,255,255,0.58)');
+      fctx.strokeStyle = tg;
+      fctx.lineWidth = 1.4 + rnd() * 1.6;
+      fctx.lineCap = 'round';
+      fctx.beginPath();
+      fctx.moveTo(tx, ty);
+      fctx.bezierCurveTo(tx + 4, ty + tlen * 0.33, tx - 4, ty + tlen * 0.66, tx + 2, ty + tlen);
+      fctx.stroke();
+      var bead = fctx.createRadialGradient(tx + 1.2, ty + tlen - 1.4, 0, tx + 2, ty + tlen, 4.4);
+      bead.addColorStop(0, 'rgba(255,255,255,0.85)');
+      bead.addColorStop(0.6, 'rgba(255,255,255,0.22)');
+      bead.addColorStop(1, 'rgba(255,255,255,0)');
+      fctx.fillStyle = bead;
+      fctx.beginPath(); fctx.arc(tx + 2, ty + tlen, 4.4, 0, Math.PI * 2); fctx.fill();
+    }
 
     fctx.restore();
   }
@@ -643,27 +667,29 @@
   var HINT_DONE = '창이 환하게 열렸어요 · 메리 크리스마스';
 
   var probe = document.createElement('canvas');
-  probe.width = 44; probe.height = 50;
+  probe.width = 66; probe.height = 100;
   var pctx = probe.getContext('2d', { willReadFrequently: true });
-  var PROBE_INSET = 12; /* ignore the feathered / clipped rim when measuring */
 
+  /* fraction of the glass quad that has been wiped clear (alpha < 120) */
   function calcWiped() {
     try {
       pctx.save();
       pctx.setTransform(1, 0, 0, 1, 0, 0);
       pctx.clearRect(0, 0, probe.width, probe.height);
-      var sx = Math.round(PROBE_INSET * DPR);
-      var sy = Math.round(PROBE_INSET * DPR);
-      var sw = Math.max(1, card.width - sx * 2);
-      var sh = Math.max(1, card.height - sy * 2);
-      pctx.drawImage(card, sx, sy, sw, sh, 0, 0, probe.width, probe.height);
+      pctx.drawImage(card, 0, 0, card.width, card.height, 0, 0, probe.width, probe.height);
       pctx.restore();
       var d = pctx.getImageData(0, 0, probe.width, probe.height).data;
-      var clear = 0, total = probe.width * probe.height;
-      for (var i = 3; i < d.length; i += 4) {
-        if (d[i] < 120) clear++;
+      var clear = 0, total = 0;
+      for (var j = 0; j < probe.height; j++) {
+        var py = (j + 0.5) / probe.height * FH;
+        for (var i = 0; i < probe.width; i++) {
+          var px = (i + 0.5) / probe.width * FW;
+          if (!insideQuad(px, py)) continue;
+          total++;
+          if (d[(j * probe.width + i) * 4 + 3] < 120) clear++;
+        }
       }
-      return clear / total;
+      return total ? clear / total : 0;
     } catch (e) { return 0; }
   }
 
@@ -1052,6 +1078,12 @@
   fitFrame();
   setupFrostCanvas();
   paintFrost();
+  frostImg.onload = function () {
+    frostImgReady = true;
+    if (!cleared) paintFrost();
+  };
+  frostImg.onerror = function () { frostImgReady = false; };
+  frostImg.src = 'assets/ref_window.png';
   startSnow();
   setToggleUI(false);
 })();
