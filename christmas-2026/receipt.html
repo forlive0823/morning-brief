@@ -405,7 +405,7 @@
   .fortune__close:hover{background:rgba(158,47,56,.14);}
   .fortune__close:focus-visible{outline:2px solid rgba(158,47,56,.6);outline-offset:2px;}
 
-  /* ---------- intro gate : wait for the '영수증 받기' tap (also unlocks audio on iOS) ---------- */
+  /* ---------- intro gate : wait for the '감사 인사 열기' tap (also unlocks audio on iOS) ---------- */
   body.is-idle .printer{opacity:0;pointer-events:none;}
   body.is-idle .skip{display:none;}
   .gate{
@@ -486,7 +486,7 @@
 
 <div class="frame" id="frame">
 
-  <!-- intro gate : dark green/gold snow scene, centered slot + warm line + '🎁 영수증 받기' -->
+  <!-- intro gate : dark green/gold snow scene, centered slot + warm line + '🎁 감사 인사 열기' -->
   <div class="gate" id="gate">
     <div class="gate__inner" id="gateInner">
       <div class="gate__slot" aria-hidden="true">
@@ -511,7 +511,7 @@
       </div>
       <p class="gate__to" id="gateTo">소중한 분께</p>
       <p class="gate__msg">도착한 크리스마스 영수증이 있어요</p>
-      <button class="gate__btn" id="btnOpen" type="button">🎁 영수증 받기</button>
+      <button class="gate__btn" id="btnOpen" type="button">🎁 감사 인사 열기</button>
     </div>
   </div>
 
@@ -595,7 +595,7 @@
 
           <div class="r-to"><span class="r-to__tag">TO.</span><span id="receiptTo"></span></div>
           <div class="r-greet" id="receiptGreet"></div>
-          <div class="r-merry">Merry Christmas</div>
+          <div class="r-merry">Merry Christmas!!!</div>
           <div class="r-sign" id="receiptSign"></div>
 
           <div class="r-barcode">
@@ -1218,7 +1218,7 @@
     snowStyle: function () { return { frontCount: SNOW_FRONT_COUNT, paperAlpha: SNOW_PAPER_ALPHA.slice(), paperShadow: SNOW_PAPER_SHADOW }; }
   };
 
-  /* ---------------- intro gate : wait for '🎁 영수증 받기' (this tap also unlocks audio on iOS) ---------------- */
+  /* ---------------- intro gate : wait for '🎁 감사 인사 열기' (this tap also unlocks audio on iOS) ---------------- */
   var gate = document.getElementById('gate');
   var gateInner = document.getElementById('gateInner');
   var btnOpen = document.getElementById('btnOpen');
