@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 마음의 영수증 · MERRY CHRISTMAS</title>
+<meta name="description" content="2026 마음의 영수증 — 합계 0원, 거스름돈은 감사입니다.">
+<meta name="theme-color" content="#6f4d2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a6343d' stroke='%23e8c987' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23fbe9c6'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#fdfaf2;
+    --cranberry:#9e2f38;
+    --cranberry-deep:#7f2530;
+    --gold:#b48c40;
+    --ink:#2a231d;
+    --ink-soft:#463b31;
+    --muted:#7a6a59;
+    --serif:'Noto Serif KR','Noto Serif CJK KR','Apple SD Gothic Neo',serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:#4a321e;
+    color:var(--ink);
+    font-family:var(--serif);
+    font-variant-numeric:lining-nums tabular-nums;
+    word-break:keep-all;
+    line-break:strict;
+    overflow-wrap:break-word;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  [hidden]{display:none !important;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  body.fortune-open{overflow:hidden;}
+
+  /* ---------- 390 x 660 stage (centered, auto-fit on smaller screens) ---------- */
+  .frame{
+    position:absolute;left:50%;top:50%;
+    width:390px;height:660px;
+    margin:-330px 0 0 -195px;
+    transform-origin:center center;
+    overflow:hidden;
+    background:#7a5530;
+  }
+  .desk{position:absolute;inset:0;overflow:hidden;}
+  .desk::before{
+    content:"";position:absolute;inset:-24px;
+    background:url("assets/ref_receipt.png") center 62%/cover no-repeat;
+    filter:blur(64px) brightness(.72) saturate(1.16);
+    transform:scale(1.12);
+  }
+  .desk::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.32' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.09 0 0 0 0 0.03 0 0 0 0.20 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+      radial-gradient(86% 58% at 50% 38%, rgba(255,236,198,.16) 0%, rgba(74,44,18,.12) 58%, rgba(26,14,6,.58) 100%),
+      linear-gradient(180deg, rgba(24,13,5,.30) 0%, rgba(24,13,5,0) 14%, rgba(24,13,5,0) 70%, rgba(24,13,5,.68) 100%);
+  }
+
+  /* ---------- thermal printer slot ---------- */
+  .printer{position:absolute;left:23px;top:10px;width:344px;z-index:5;}
+  .slot{
+    position:relative;z-index:6;
+    width:318px;height:20px;margin:0 auto;
+    border-radius:10px;
+    background:linear-gradient(180deg,#4c3f33 0%,#2c231b 54%,#17110d 100%);
+    box-shadow:0 10px 16px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.20), inset 0 -2px 3px rgba(0,0,0,.6);
+  }
+  .slot::before{
+    content:"";position:absolute;left:14px;right:42px;top:8px;height:4px;border-radius:2px;
+    background:linear-gradient(180deg,#060403 0%,#1d1712 100%);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.08);
+  }
+  .slot__led{
+    position:absolute;right:16px;top:7px;width:6px;height:6px;border-radius:50%;
+    background:#f3cf7e;box-shadow:0 0 8px rgba(243,207,126,.9);
+    animation:led 2.2s ease-in-out infinite;
+  }
+  @keyframes led{0%,100%{opacity:.35;}50%{opacity:1;}}
+
+  /* ---------- paper (grows out of the slot) ---------- */
+  .paper-clip{
+    position:relative;z-index:5;
+    width:342px;margin:-8px auto 0;height:0;
+    overflow:hidden;
+    filter:drop-shadow(0 16px 20px rgba(28,15,4,.46));
+    transition:height .17s cubic-bezier(.2,.7,.3,1);
+  }
+  /* paper-coloured sawtooth bottom edge = torn thermal paper */
+  .paper-clip::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:9px;z-index:9;pointer-events:none;
+    background:
+      linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0/12px 9px repeat-x,
+      linear-gradient(45deg, transparent 50%, var(--paper) 50%) 0 0/12px 9px repeat-x;
+  }
+  .paper{
+    position:relative;
+    padding:13px 20px 10px;
+    background:
+      linear-gradient(180deg,#fffefb 0%,#fdf9ef 46%,#f8f1e1 100%);
+    box-shadow:inset 0 0 22px rgba(180,140,70,.08);
+  }
+  .paper::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+  .paper > *{position:relative;z-index:1;}
+
+  /* each printed line */
+  .pl{opacity:0;transform:translateY(-5px);transition:opacity .2s ease, transform .22s cubic-bezier(.2,.7,.3,1);}
+  .pl.is-on{opacity:1;transform:none;}
+
+  .r-store{display:block;text-align:center;font-size:10.2px;font-weight:600;letter-spacing:.24em;color:var(--cranberry);line-height:1.4;}
+  .r-title{margin:5px 0 0;text-align:center;font-size:21px;font-weight:700;letter-spacing:.07em;color:#2a231d;line-height:1.3;}
+  .r-sub{margin:2px 0 0;text-align:center;font-size:9.2px;letter-spacing:.21em;color:var(--muted);line-height:1.4;}
+  .r-meta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:10.4px;color:var(--muted);letter-spacing:.02em;line-height:1.4;}
+  .r-hr{height:1px;margin:7px 0;background:repeating-linear-gradient(90deg,rgba(70,52,34,.44) 0 4px,transparent 4px 8px);}
+
+  .r-items{list-style:none;margin:0;padding:0;}
+  .r-item{padding:5px 0 6px;}
+  .r-item__row{display:flex;align-items:baseline;gap:6px;}
+  .r-item__name{font-size:13.5px;font-weight:500;color:#2a231d;white-space:nowrap;line-height:1.35;}
+  .r-item__lead{flex:1 1 auto;border-bottom:1px dotted rgba(90,70,48,.46);transform:translateY(-3px);min-width:8px;}
+  .r-item__price{font-size:13.5px;font-weight:700;color:#2a231d;white-space:nowrap;line-height:1.35;}
+  .r-item__note{margin-top:1px;font-size:9.8px;color:var(--muted);letter-spacing:.02em;line-height:1.4;}
+
+  .r-total{position:relative;display:flex;align-items:baseline;justify-content:space-between;padding:1px 0 0;}
+  .r-total__label{font-size:14.5px;font-weight:700;letter-spacing:.05em;line-height:1.3;}
+  .r-total__label em{font-style:normal;font-size:9.6px;font-weight:500;letter-spacing:.18em;color:var(--muted);margin-left:6px;}
+  .r-total__value{font-size:29px;font-weight:700;letter-spacing:.01em;color:var(--cranberry-deep);line-height:1.15;}
+  .r-stamp{
+    position:absolute;right:66px;top:50%;
+    width:62px;height:62px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    border:2px solid rgba(158,47,56,.76);
+    color:var(--cranberry);
+    font-size:8.6px;letter-spacing:.1em;line-height:1.05;
+    mix-blend-mode:multiply;
+    opacity:0;transform:translateY(-50%) rotate(-11deg) scale(.5);
+  }
+  .r-stamp b{font-size:13px;font-weight:700;letter-spacing:.02em;}
+  .paper.is-done .r-stamp{opacity:.86;transform:translateY(-50%) rotate(-11deg) scale(1);transition:opacity .3s ease .15s, transform .5s cubic-bezier(.3,1.5,.5,1) .15s;}
+
+  .r-pay{display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-size:9.8px;color:var(--muted);letter-spacing:.02em;line-height:1.4;}
+
+  .r-to{text-align:center;margin-top:4px;font-size:12.6px;font-weight:600;letter-spacing:.06em;color:var(--cranberry-deep);line-height:1.5;}
+  .r-to__tag{font-size:9.6px;letter-spacing:.2em;color:var(--muted);font-weight:500;margin-right:3px;}
+  .r-greet{text-align:center;font-size:12.6px;line-height:1.62;color:var(--ink-soft);letter-spacing:.01em;}
+  .r-greet .ln{display:block;white-space:nowrap;}
+  .r-sign{margin-top:6px;text-align:center;font-size:13px;font-weight:600;letter-spacing:.14em;color:#2a231d;line-height:1.4;white-space:nowrap;}
+
+  .r-barcode{margin-top:9px;text-align:center;}
+  .r-barcode svg{display:block;width:160px;height:30px;margin:0 auto;}
+  .r-barcode__num{display:block;margin-top:1px;font-size:8.6px;letter-spacing:.28em;color:var(--muted);line-height:1.4;}
+  .r-foot{margin-top:7px;text-align:center;font-size:9.4px;letter-spacing:.06em;color:var(--muted);line-height:1.4;}
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);
+    z-index:15;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:0 14px;
+    transition:opacity .3s ease;
+  }
+  body:not(.is-done) .controls{opacity:0;pointer-events:none;}
+  .controls__row{display:flex;align-items:center;justify-content:center;gap:8px;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    height:38px;padding:0 16px;border-radius:999px;
+    font-family:var(--serif);font-weight:600;font-size:12.5px;letter-spacing:.04em;
+    transition:transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn:focus-visible{outline:2px solid rgba(255,244,220,.85);outline-offset:3px;}
+  .btn--fortune{
+    border:1px solid rgba(180,140,64,.75);
+    color:var(--cranberry-deep);
+    background:rgba(255,251,240,.96);
+    box-shadow:0 10px 22px -12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .btn--fortune:hover{background:#fffdf8;}
+  .btn--replay{
+    height:31px;padding:0 15px;
+    font-size:11.6px;font-weight:500;letter-spacing:.08em;
+    color:#fff4e2;
+    border:1px solid rgba(255,240,214,.42);
+    background:rgba(38,25,14,.46);
+    -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+    box-shadow:0 8px 18px -12px rgba(0,0,0,.5);
+  }
+  .btn--replay:hover{border-color:rgba(255,240,214,.75);background:rgba(38,25,14,.62);}
+
+  .music-toggle{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;
+    border:1px solid rgba(180,140,64,.8);
+    background:rgba(255,251,240,.96);
+    font-family:var(--serif);font-size:16px;line-height:1;
+    box-shadow:0 10px 22px -12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .22s ease, border-color .22s ease, background .22s ease;
+    animation:musicPulse 2.4s ease-out infinite;
+  }
+  .music-toggle:active{transform:scale(.95);}
+  .music-toggle:focus-visible{outline:2px solid rgba(255,244,220,.85);outline-offset:3px;}
+  .music-toggle.is-off{animation:none;border-color:rgba(158,47,56,.42);background:rgba(255,251,240,.82);}
+  @keyframes musicPulse{
+    0%{box-shadow:0 10px 22px -12px rgba(0,0,0,.55), 0 0 0 0 rgba(243,207,126,.40);}
+    70%{box-shadow:0 10px 22px -12px rgba(0,0,0,.55), 0 0 0 7px rgba(243,207,126,0);}
+    100%{box-shadow:0 10px 22px -12px rgba(0,0,0,.55), 0 0 0 0 rgba(243,207,126,0);}
+  }
+
+  /* skip printing */
+  .skip{
+    position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);
+    transform:translateX(-50%);
+    z-index:20;
+    height:40px;padding:0 22px;border-radius:999px;
+    border:1px solid rgba(255,246,228,.72);
+    background:rgba(34,23,13,.72);
+    color:#fff6e6;
+    font-family:var(--serif);font-weight:600;font-size:12.4px;letter-spacing:.07em;
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+    box-shadow:0 12px 26px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
+    white-space:nowrap;
+    transition:opacity .25s ease, transform .25s ease;
+    animation:skipBreathe 2.4s ease-in-out infinite;
+  }
+  body:not(.is-printing) .skip{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(8px);animation:none;}
+  .skip:focus-visible{outline:2px solid rgba(255,244,220,.85);outline-offset:3px;}
+  @keyframes skipBreathe{0%,100%{box-shadow:0 12px 26px -12px rgba(0,0,0,.6), 0 0 0 0 rgba(243,207,126,.3);}50%{box-shadow:0 12px 26px -12px rgba(0,0,0,.6), 0 0 0 6px rgba(243,207,126,0);}}
+
+  /* ---------- fortune one-liner (overlay dialog) ---------- */
+  .fortune-backdrop{
+    position:fixed;inset:0;z-index:40;
+    background:rgba(36,28,22,.44);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    opacity:0;transition:opacity .28s ease;
+  }
+  .fortune-backdrop.is-show{opacity:1;}
+  .fortune__quote{
+    position:fixed;z-index:41;left:50%;top:50%;margin:0;
+    width:min(84vw,324px);
+    padding:26px 22px 22px;
+    border-radius:18px;
+    border:1px solid rgba(180,140,64,.75);
+    background:linear-gradient(170deg,#fffefb 0%,#fdf7ec 100%);
+    box-shadow:0 30px 60px -22px rgba(40,24,12,.6), 0 8px 20px -10px rgba(40,24,12,.3), inset 0 1px 0 rgba(255,255,255,.95);
+    text-align:center;
+    font-family:var(--serif);font-weight:500;font-size:15px;line-height:1.75;letter-spacing:.01em;
+    color:var(--ink);
+    opacity:0;transform:translate(-50%,-46%) scale(.96);
+    transition:opacity .3s ease, transform .34s cubic-bezier(.22,.8,.3,1);
+  }
+  .fortune__quote::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(180,140,64,.34);pointer-events:none;}
+  .fortune__quote[hidden],.fortune-backdrop[hidden]{display:none !important;}
+  .fortune__quote.is-show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  .fortune__mark{display:block;margin:0 auto 8px;color:var(--cranberry);font-size:11px;letter-spacing:.4em;text-indent:.4em;line-height:1;}
+  .fortune__text{display:block;white-space:pre-line;word-break:keep-all;line-height:1.68;}
+  .fortune__close{
+    position:absolute;top:7px;right:8px;width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;
+    font-family:var(--serif);font-size:19px;line-height:1;font-weight:400;
+    color:var(--cranberry-deep);background:rgba(158,47,56,.07);
+  }
+  .fortune__close:hover{background:rgba(158,47,56,.14);}
+  .fortune__close:focus-visible{outline:2px solid rgba(158,47,56,.6);outline-offset:2px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+    .slot__led{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="frame" id="frame">
+  <div class="desk" id="desk">
+
+    <div class="printer" id="printer">
+      <div class="slot" aria-hidden="true"><span class="slot__led"></span></div>
+
+      <div class="paper-clip" id="paperClip">
+        <article class="paper" id="paper" aria-label="2026 마음의 영수증">
+
+          <div class="pl r-head" data-d="360">
+            <span class="r-store">✦ &nbsp;SHIN &amp; YOU 마음상회&nbsp; ✦</span>
+            <h1 class="r-title">2026 마음의 영수증</h1>
+            <p class="r-sub">YEAR-END RECEIPT · MERRY CHRISTMAS</p>
+          </div>
+
+          <div class="pl r-meta" data-d="240"><span>2026.12.24 (목) 08:51</span><span>No. 1225-0001</span></div>
+
+          <div class="pl r-hr" data-d="80" aria-hidden="true"></div>
+
+          <ul class="r-items">
+            <li class="pl r-item" data-d="330">
+              <div class="r-item__row"><span class="r-item__name">지나간 걱정 내려놓기</span><span class="r-item__lead" aria-hidden="true"></span><span class="r-item__price">0원</span></div>
+              <div class="r-item__note">1 × 평생 보관 · 무게 0g</div>
+            </li>
+            <li class="pl r-item" data-d="260">
+              <div class="r-item__row"><span class="r-item__name">올 한 해 수고 박수</span><span class="r-item__lead" aria-hidden="true"></span><span class="r-item__price">무료</span></div>
+              <div class="r-item__note">1 × 힘찬 박수 · 무제한 리필</div>
+            </li>
+            <li class="pl r-item" data-d="260">
+              <div class="r-item__row"><span class="r-item__name">2027 좋은 소식 예약</span><span class="r-item__lead" aria-hidden="true"></span><span class="r-item__price">100%</span></div>
+              <div class="r-item__note">1 × 선착순 아님 · 전원 당첨</div>
+            </li>
+            <li class="pl r-item" data-d="260">
+              <div class="r-item__row"><span class="r-item__name">언제든 안부 물을 사람</span><span class="r-item__lead" aria-hidden="true"></span><span class="r-item__price">상시 무료</span></div>
+              <div class="r-item__note">1 × 연중무휴 · 24시간 응답</div>
+            </li>
+          </ul>
+
+          <div class="pl r-hr" data-d="80" aria-hidden="true"></div>
+
+          <div class="pl r-total" data-d="400">
+            <span class="r-total__label">합계 <em>TOTAL</em></span>
+            <span class="r-total__value">0원</span>
+            <span class="r-stamp" aria-hidden="true"><small>결제 완료</small><b>0원</b></span>
+          </div>
+
+          <div class="pl r-pay" data-d="130"><span>결제 수단 · 마음</span><span>거스름돈 · 감사</span></div>
+
+          <div class="pl r-hr" data-d="80" aria-hidden="true"></div>
+
+          <div class="pl r-to" data-d="190"><span class="r-to__tag">TO.</span><span id="receiptTo"></span></div>
+          <div class="pl r-greet" id="receiptGreet" data-d="190"></div>
+          <div class="pl r-sign" id="receiptSign" data-d="190"></div>
+
+          <div class="pl r-barcode" data-d="250">
+            <svg id="barcode" viewBox="0 0 150 28" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <span class="r-barcode__num">2026 · 1225 · 0000 · 2027</span>
+          </div>
+
+          <div class="pl r-foot" data-d="170">이 영수증은 2027년에도 계속 유효합니다 ✦</div>
+
+        </article>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="controls__row">
+        <button class="btn btn--fortune" id="btnFortune" type="button" aria-haspopup="dialog" aria-controls="fortuneQuote">🍀 2027 행운의 한 줄 뽑기</button>
+        <button class="music-toggle" id="bgmToggle" type="button" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악 켜기/끄기">🔇</button>
+      </div>
+      <button class="btn btn--replay" id="btnReplay" type="button">↻ 다시 뽑기</button>
+    </div>
+
+    <button class="skip" id="btnSkip" type="button">탭해서 즉시 보기</button>
+
+  </div>
+</div>
+
+<!-- fortune one-liner overlay (hidden until tapped) -->
+<div class="fortune-backdrop" id="fortuneBackdrop" hidden></div>
+<div class="fortune__quote" id="fortuneQuote" role="dialog" aria-modal="true" aria-label="2027 행운의 한 줄" hidden>
+  <button class="fortune__close" id="btnFortuneClose" type="button" aria-label="행운의 한 줄 닫기">×</button>
+  <span class="fortune__mark" aria-hidden="true">✦</span>
+  <span class="fortune__text" id="fortuneText" aria-live="polite"></span>
+</div>
+
+<!-- background music (36s music box & piano, loops) -->
+<audio id="bgm" src="assets/xmas_music.mp3" loop preload="auto"></audio>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var body = document.body;
+
+  /* ---------------- fit 390 x 660 frame on smaller screens ---------------- */
+  var frame = document.getElementById('frame');
+  function fitFrame() {
+    if (!frame) return;
+    var s = 1;
+    try {
+      s = Math.min(1, (window.innerWidth || 390) / 390, (window.innerHeight || 660) / 660);
+    } catch (e) {}
+    frame.style.transform = 'scale(' + s + ')';
+  }
+
+  /* ---------------- query params : ?t=a|b|c  &  ?to=이름 (textContent only) ---------------- */
+  var params;
+  try { params = new URLSearchParams(window.location.search || ''); }
+  catch (e) { params = null; }
+
+  function qp(key) {
+    if (params) {
+      var v = params.get(key);
+      return v == null ? '' : String(v);
+    }
+    var m = (window.location.search || '').match(new RegExp('[?&]' + key + '=([^&]*)'));
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
+  }
+
+  function cleanName(v) {
+    v = String(v || '').replace(/[\u0000-\u001f\u007f<>{}]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (v.length > 12) v = v.slice(0, 12).trim();
+    return v;
+  }
+
+  function getType() {
+    var t = qp('t').toLowerCase();
+    return (t === 'b' || t === 'c') ? t : 'a';
+  }
+
+  var cardType = getType();
+  var guestName = cleanName(qp('to'));
+
+  function recipientText() {
+    if (!guestName) return '';
+    return cardType === 'c' ? guestName : guestName + ' 님께';
+  }
+
+  /* ---------------- short greetings (A / B / C) ---------------- */
+  var GREET = {
+    a: {
+      lines: ['올 한 해도 함께해 주셔서 감사합니다.', '따뜻하고 평안한 연말 보내십시오.'],
+      sign: '- 신철규 드림 -'
+    },
+    b: {
+      lines: ['감사한 마음에 안부 전합니다.', '따뜻한 연말, 행복한 새해 보내십시오.'],
+      sign: '- 신철규 드림 -'
+    },
+    c: {
+      lines: ['올 한 해 정말 고생 많았어.', '2027년엔 웃을 일만 가득하길 응원해.'],
+      sign: '- 신철규 -'
+    }
+  };
+
+  function renderGreeting() {
+    var data = GREET[cardType] || GREET.a;
+    var toEl = document.getElementById('receiptTo');
+    var greetEl = document.getElementById('receiptGreet');
+    var signEl = document.getElementById('receiptSign');
+    if (toEl) toEl.textContent = guestName ? recipientText() : '소중한 분께';
+    if (greetEl) {
+      greetEl.textContent = '';
+      for (var i = 0; i < data.lines.length; i++) {
+        var span = document.createElement('span');
+        span.className = 'ln';
+        span.textContent = data.lines[i];
+        greetEl.appendChild(span);
+      }
+    }
+    if (signEl) signEl.textContent = data.sign;
+    if (guestName) {
+      try {
+        document.title = (cardType === 'c' ? guestName : guestName + ' 님께') + ' · 2026 마음의 영수증';
+      } catch (e) {}
+    }
+  }
+
+  /* ---------------- barcode (purely decorative, generated locally) ---------------- */
+  (function buildBarcode() {
+    var svg = document.getElementById('barcode');
+    if (!svg) return;
+    var pattern = [2,1,1,2,1,3,2,1,1,2,3,1,1,1,2,2,1,3,1,1,2,1,1,2,3,2,1,1,2,1,3,1,1,2,2,1,1,3,1,2,1,1,2,1,3,1,2,1,1,2,1,2,3,1,1,2,1,1];
+    var unit = 1.45, x = 0, out = [], bar = true, i, w;
+    for (i = 0; i < pattern.length; i++) {
+      w = pattern[i] * unit;
+      if (bar) out.push('<rect x="' + x.toFixed(2) + '" y="0" width="' + w.toFixed(2) + '" height="28" fill="#2b2622"/>');
+      x += w;
+      bar = !bar;
+    }
+    svg.setAttribute('viewBox', '0 0 ' + x.toFixed(2) + ' 28');
+    svg.innerHTML = out.join('');
+  })();
+
+  /* ---------------- printing animation ---------------- */
+  var paper = document.getElementById('paper');
+  var clip = document.getElementById('paperClip');
+  var desk = document.getElementById('desk');
+  var TEETH = 9;
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.pl'));
+  var timers = [];
+  var printing = false;
+  var printRun = 0;
+
+  function clearTimers() {
+    for (var i = 0; i < timers.length; i++) window.clearTimeout(timers[i]);
+    timers = [];
+  }
+
+  function topWithin(el, root) {
+    var y = 0, n = el, guard = 0;
+    while (n && n !== root && guard < 12) { y += n.offsetTop; n = n.offsetParent; guard++; }
+    return y;
+  }
+
+  function measureStep(el) {
+    return topWithin(el, paper) + el.offsetHeight;
+  }
+
+  function startPrint() {
+    if (reduceMotion) {
+      finishPrint();
+      return;
+    }
+    clearTimers();
+    printRun++;
+    var run = printRun;
+    printing = true;
+    body.classList.remove('is-done');
+    body.classList.add('is-printing');
+    paper.classList.remove('is-done');
+
+    for (var i = 0; i < steps.length; i++) steps[i].classList.remove('is-on');
+
+    clip.style.transition = 'none';
+    clip.style.height = '0px';
+    void clip.offsetHeight;
+    clip.style.transition = '';
+
+    var t = 140;
+    steps.forEach(function (el) {
+      t += Number(el.getAttribute('data-d') || 180);
+      var at = t;
+      timers.push(window.setTimeout(function () {
+        if (run !== printRun) return;
+        var h = Math.min(paper.offsetHeight, measureStep(el)) + TEETH;
+        clip.style.height = h + 'px';
+        el.classList.add('is-on');
+      }, at));
+    });
+
+    timers.push(window.setTimeout(function () {
+      if (run !== printRun) return;
+      finishPrint();
+    }, t + 260));
+  }
+
+  function finishPrint() {
+    clearTimers();
+    printRun++;
+    printing = false;
+    for (var i = 0; i < steps.length; i++) steps[i].classList.add('is-on');
+    clip.style.height = (paper.offsetHeight + TEETH) + 'px';
+    body.classList.remove('is-printing');
+    body.classList.add('is-done');
+    paper.classList.add('is-done');
+  }
+
+  function replay() {
+    if (printing) return;
+    startPrint();
+  }
+
+  var skipBtn = document.getElementById('btnSkip');
+  if (skipBtn) skipBtn.addEventListener('click', function () { if (printing) finishPrint(); });
+  if (desk) desk.addEventListener('click', function (ev) {
+    if (!printing) return;
+    var t = ev.target;
+    if (t && t.closest && t.closest('button,a')) return;
+    finishPrint();
+  });
+
+  var btnReplay = document.getElementById('btnReplay');
+  if (btnReplay) btnReplay.addEventListener('click', replay);
+
+  /* ---------------- Fortune one-liner ---------------- */
+  var FORTUNES = [
+    '한 해의 마지막 밤,\n마음에 남은 것은 따뜻한 기억뿐이시길 바랍니다.',
+    '새해 첫걸음은 가볍게,\n가실 길은 넓고 편하게 열려 있기를 바랍니다.',
+    '올해 애쓰신 시간들이 내년에는\n반드시 좋은 소식으로 돌아올 것입니다.',
+    '날씨가 추워도 마음만은\n늘 따뜻한 겨울 보내시길 바랍니다.',
+    '2027년, 웃음이 머무는 날이\n한 해 내내 이어지시길 기원합니다.',
+    '서두르지 않으셔도 괜찮습니다.\n새해의 좋은 일은 차분히 찾아옵니다.',
+    '건강이 먼저이고, 그다음이 행복입니다.\n두 가지 모두 가득하시길 바랍니다.',
+    '어려운 순간에도 기댈 곳이 있어\n든든한 한 해가 되시길 바랍니다.',
+    '작은 기쁨을 자주 만나는 한 해,\n마음이 넉넉해지는 한 해 되십시오.',
+    '2027년에도 변함없이 응원하겠습니다.\n편안한 연말 보내십시오.'
+  ];
+  var fortuneBag = [], fortuneLast = -1, fortuneCloseTimer = 0;
+
+  function nextFortuneIndex() {
+    if (fortuneBag.length === 0) {
+      var idx = [];
+      for (var i = 0; i < FORTUNES.length; i++) idx.push(i);
+      for (var j = idx.length - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1));
+        var tmp = idx[j]; idx[j] = idx[k]; idx[k] = tmp;
+      }
+      if (idx[0] === fortuneLast && idx.length > 1) { var t = idx[0]; idx[0] = idx[1]; idx[1] = t; }
+      fortuneBag = idx;
+    }
+    return fortuneBag.shift();
+  }
+
+  function drawFortune() {
+    var q = document.getElementById('fortuneQuote');
+    var bd = document.getElementById('fortuneBackdrop');
+    var t = document.getElementById('fortuneText');
+    if (!q || !t) return;
+    var i = nextFortuneIndex();
+    fortuneLast = i;
+    t.textContent = FORTUNES[i];
+    if (fortuneCloseTimer) { window.clearTimeout(fortuneCloseTimer); fortuneCloseTimer = 0; }
+    q.hidden = false;
+    if (bd) bd.hidden = false;
+    body.classList.add('fortune-open');
+    q.classList.remove('is-show');
+    if (bd) bd.classList.remove('is-show');
+    void q.offsetWidth;
+    q.classList.add('is-show');
+    if (bd) bd.classList.add('is-show');
+    var btnClose = document.getElementById('btnFortuneClose');
+    if (btnClose) { try { btnClose.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function closeFortune() {
+    var q = document.getElementById('fortuneQuote');
+    var bd = document.getElementById('fortuneBackdrop');
+    if (!q || q.hidden) return;
+    q.classList.remove('is-show');
+    if (bd) bd.classList.remove('is-show');
+    if (fortuneCloseTimer) window.clearTimeout(fortuneCloseTimer);
+    fortuneCloseTimer = window.setTimeout(function () {
+      q.hidden = true;
+      if (bd) bd.hidden = true;
+      body.classList.remove('fortune-open');
+      fortuneCloseTimer = 0;
+    }, 300);
+    var btnFortune = document.getElementById('btnFortune');
+    if (btnFortune) { try { btnFortune.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  /* ---------------- Background music (fade in on first gesture, 0 -> 0.32) ---------------- */
+  var bgm = document.getElementById('bgm');
+  var bgmToggle = document.getElementById('bgmToggle');
+  var MUSIC_VOL = 0.32;
+  var FADE_IN_MS = 1800;
+  var musicOn = false;
+  var fadeTimer = 0;
+
+  function setToggleUI(on) {
+    if (!bgmToggle) return;
+    bgmToggle.textContent = on ? '🔊' : '🔇';
+    bgmToggle.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+    bgmToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bgmToggle.classList.toggle('is-off', !on);
+  }
+
+  function fadeVolume(from, to, ms, done) {
+    if (!bgm) { if (done) done(); return; }
+    if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = 0; }
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    if (!(ms > 0)) {
+      try { bgm.volume = Math.max(0, Math.min(1, to)); } catch (e) {}
+      if (done) done();
+      return;
+    }
+    fadeTimer = window.setInterval(function () {
+      var now = (window.performance && performance.now) ? performance.now() : Date.now();
+      var k = Math.min(1, (now - t0) / ms);
+      var v = from + (to - from) * k;
+      try { bgm.volume = Math.max(0, Math.min(1, v)); } catch (e) {}
+      if (k >= 1) {
+        window.clearInterval(fadeTimer); fadeTimer = 0;
+        if (done) done();
+      }
+    }, 30);
+  }
+
+  function startMusic() {
+    if (!bgm) return;
+    if (musicOn) return;
+    try {
+      if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = 0; }
+      bgm.volume = 0;
+      try { if (bgm.currentTime > 0 || bgm.ended) bgm.currentTime = 0; } catch (e) {}
+      var p = bgm.play();
+      musicOn = true;
+      setToggleUI(true);
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          if (musicOn) fadeVolume(0, MUSIC_VOL, FADE_IN_MS);
+        }).catch(function () {
+          musicOn = false;
+          setToggleUI(false);
+        });
+      } else {
+        fadeVolume(0, MUSIC_VOL, FADE_IN_MS);
+      }
+    } catch (e) {
+      musicOn = false;
+      setToggleUI(false);
+    }
+  }
+
+  function toggleMusic() {
+    if (!bgm) return;
+    if (musicOn) {
+      if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = 0; }
+      try { bgm.pause(); } catch (e) {}
+      musicOn = false;
+      setToggleUI(false);
+    } else {
+      try {
+        var p = bgm.play();
+        musicOn = true;
+        setToggleUI(true);
+        var cur = 0;
+        try { cur = bgm.volume; } catch (e) {}
+        if (cur <= 0.01) fadeVolume(0, MUSIC_VOL, 500);
+        if (p && typeof p.then === 'function') {
+          p.catch(function () { musicOn = false; setToggleUI(false); });
+        }
+      } catch (e) {
+        musicOn = false;
+        setToggleUI(false);
+      }
+    }
+  }
+
+  /* ---------------- events ---------------- */
+  var btnFortune = document.getElementById('btnFortune');
+  var fortuneBackdrop = document.getElementById('fortuneBackdrop');
+  var btnFortuneClose = document.getElementById('btnFortuneClose');
+  if (btnFortune) btnFortune.addEventListener('click', drawFortune);
+  if (fortuneBackdrop) fortuneBackdrop.addEventListener('click', closeFortune);
+  if (btnFortuneClose) btnFortuneClose.addEventListener('click', closeFortune);
+  if (bgmToggle) bgmToggle.addEventListener('click', toggleMusic);
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' || ev.key === 'Esc') closeFortune();
+  });
+
+  /* first gesture anywhere (except the music toggle) starts the music */
+  function onFirstGesture(ev) {
+    if (ev && ev.target && ev.target.closest && ev.target.closest('#bgmToggle')) return;
+    window.removeEventListener('pointerdown', onFirstGesture, true);
+    window.removeEventListener('keydown', onFirstGesture, true);
+    startMusic();
+  }
+  window.addEventListener('pointerdown', onFirstGesture, true);
+  window.addEventListener('keydown', onFirstGesture, true);
+
+  window.addEventListener('resize', fitFrame);
+
+  renderGreeting();
+  fitFrame();
+  setToggleUI(false);
+
+  /* start printing once fonts are ready (never wait more than 1.6s) */
+  var started = false;
+  function begin() {
+    if (started) return;
+    started = true;
+    startPrint();
+  }
+  try {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { window.setTimeout(begin, 120); });
+    }
+  } catch (e) {}
+  window.setTimeout(begin, 1600);
+})();
+</script>
+</body>
+</html>
