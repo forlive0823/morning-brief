@@ -184,14 +184,9 @@
     position:relative;
     padding:11px 20px 14px;
     background:
-      /* soft diagonal crease : highlight + shadow */
-      linear-gradient(103deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.56) 29.8%, rgba(146,114,66,.10) 31.2%, rgba(146,114,66,0) 33.4%),
-      linear-gradient(76deg, rgba(255,255,255,0) 63%, rgba(255,255,255,.50) 71.2%, rgba(146,114,66,.09) 72.6%, rgba(146,114,66,0) 75%),
-      /* gentle horizontal folds */
-      linear-gradient(180deg, rgba(255,255,255,0) 0 22.9%, rgba(136,102,56,.11) 23.35%, rgba(255,255,255,.62) 23.9%, rgba(255,255,255,0) 25.6%),
-      linear-gradient(180deg, rgba(255,255,255,0) 0 59.9%, rgba(136,102,56,.09) 60.35%, rgba(255,255,255,.55) 60.9%, rgba(255,255,255,0) 62.6%),
-      linear-gradient(180deg,#fffefb 0%,#fdf9ef 46%,#f8f1e1 100%);
-    box-shadow:inset 0 0 22px rgba(180,140,70,.09), inset 0 -7px 9px -7px rgba(118,82,34,.17);
+      /* warm ivory base the real crumpled thermal-paper photo multiplies onto */
+      linear-gradient(180deg,#fffdf8 0%,#fdf9ef 50%,#fbf5e8 100%);
+    box-shadow:inset 0 0 22px rgba(180,140,70,.10), inset 0 -7px 9px -7px rgba(118,82,34,.18);
     transform:translateY(-100%);
     will-change:transform;
     backface-visibility:hidden;
@@ -201,23 +196,29 @@
     transition:transform 2.4s cubic-bezier(0.22,1,0.36,1);
   }
   .paper.is-shown{transform:translateY(0);transition:none;}
+  /* real crumpled thermal receipt paper photo (AI-generated, text-free), multiplied onto the ivory base */
   .paper::before{
     content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
     background-image:
-      /* very fine paper grain */
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      /* faint fibre streaks */
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.022 0.62' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.56 0 0 0 0 0.44 0 0 0 0 0.28 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+      /* faint fibre streaks on top of the photo */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.022 0.62' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.56 0 0 0 0 0.44 0 0 0 0 0.28 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+      url("assets/receipt_paper_crumpled.jpg");
+    background-size:240px 240px, 100% 100%;
+    background-position:0 0, center;
+    background-repeat:repeat, no-repeat;
+    filter:brightness(1.115) contrast(1.04) saturate(.9);
+    opacity:.95;
     mix-blend-mode:multiply;
   }
   /* paper-coloured sawtooth bottom edge = torn thermal paper */
   .paper::after{
     content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;z-index:2;pointer-events:none;
     background:
-      linear-gradient(135deg, #f8f1e1 50%, transparent 50%) 0 0/12px 9px repeat-x,
-      linear-gradient(45deg, transparent 50%, #f8f1e1 50%) 0 0/12px 9px repeat-x;
+      linear-gradient(135deg, #f8f1e2 50%, transparent 50%) 0 0/12px 9px repeat-x,
+      linear-gradient(45deg, transparent 50%, #f8f1e2 50%) 0 0/12px 9px repeat-x;
   }
-  .paper > *{position:relative;z-index:1;}
+  /* printed ink sits in the paper : multiply over the crinkled texture */
+  .paper > *{position:relative;z-index:1;mix-blend-mode:multiply;opacity:.95;}
 
   /* ---------- receipt header ---------- */
   .r-holly{display:block;width:54px;height:20px;margin:0 auto 2px;}
@@ -581,11 +582,11 @@
   /* ---------------- short greetings (A / B / C) ---------------- */
   var GREET = {
     a: {
-      lines: ['올 한 해도 함께해 주셔서 감사합니다.', '따뜻하고 평안한 연말 보내십시오.'],
+      lines: ['올 한 해도 함께해 주셔서 감사합니다.', '따뜻하고 평안한 연말 보내세요.'],
       sign: '- 신철규 드림 -'
     },
     b: {
-      lines: ['감사한 마음에 안부 전합니다.', '따뜻한 연말, 행복한 새해 보내십시오.'],
+      lines: ['감사한 마음에 안부 전합니다.', '따뜻한 연말, 행복한 새해 보내세요.'],
       sign: '- 신철규 드림 -'
     },
     c: {
@@ -778,8 +779,8 @@
     '서두르지 않으셔도 괜찮습니다.\n새해의 좋은 일은 차분히 찾아옵니다.',
     '건강이 먼저이고, 그다음이 행복입니다.\n두 가지 모두 가득하시길 바랍니다.',
     '어려운 순간에도 기댈 곳이 있어\n든든한 한 해가 되시길 바랍니다.',
-    '작은 기쁨을 자주 만나는 한 해,\n마음이 넉넉해지는 한 해 되십시오.',
-    '2027년에도 변함없이 응원하겠습니다.\n편안한 연말 보내십시오.'
+    '작은 기쁨을 자주 만나는 한 해,\n마음이 넉넉해지는 한 해 되세요.',
+    '2027년에도 변함없이 응원하겠습니다.\n편안한 연말 보내세요.'
   ];
   var fortuneBag = [], fortuneLast = -1, fortuneCloseTimer = 0;
 
