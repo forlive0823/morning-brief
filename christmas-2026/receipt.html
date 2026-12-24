@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="2026 감사 영수증">
 <meta property="og:title" content="2026 감사 영수증 · 메리 크리스마스">
 <meta property="og:description" content="도착한 성탄 영수증을 눌러 열어 보세요.">
-<meta property="og:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt.png">
+<meta property="og:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt_v8.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="2026 감사 영수증 · 메리 크리스마스 미리보기">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 감사 영수증 · 메리 크리스마스">
 <meta name="twitter:description" content="도착한 성탄 영수증을 눌러 열어 보세요.">
-<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt.png">
+<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt_v8.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a6343d' stroke='%23e8c987' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23fbe9c6'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,7 +131,7 @@
   @keyframes bokehB{from{opacity:1;}to{opacity:.5;}}
 
   .snow{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block;}
-  /* soft snow layer drifting in front of the scene (kept faint over the receipt paper so text stays crisp) */
+  /* soft snow layer drifting in front of the scene (visible over the receipt paper with a thin dark halo so it reads on ivory) */
   .snow--front{position:fixed;left:0;top:0;width:100%;height:100%;z-index:12;pointer-events:none;display:block;}
 
   /* ---------- thermal printer slot ---------- */
@@ -187,7 +187,7 @@
   }
   .paper{
     position:relative;
-    padding:11px 20px 14px;
+    padding:9px 20px 12px;
     background:
       /* warm ivory base the real crumpled thermal-paper photo multiplies onto */
       linear-gradient(180deg,#fffdf8 0%,#fdf9ef 50%,#fbf5e8 100%);
@@ -211,7 +211,7 @@
     background-size:240px 240px, 100% 100%;
     background-position:0 0, center;
     background-repeat:repeat, no-repeat;
-    filter:brightness(.88) contrast(1.5) saturate(.95);
+    filter:brightness(.85) contrast(1.72) saturate(.94);
     opacity:1;
     mix-blend-mode:multiply;
   }
@@ -234,17 +234,17 @@
   .r-store .star{font-style:normal;color:var(--gold-deep);}
   .r-title{margin:3px 0 0;text-align:center;font-size:22px;font-weight:800;letter-spacing:.05em;color:var(--ink);line-height:1.28;}
   .r-meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
-  .r-hr{height:1px;margin:5px 0;background:repeating-linear-gradient(90deg,rgba(70,52,34,.46) 0 4px,transparent 4px 8px);}
+  .r-hr{height:1px;margin:4px 0;background:repeating-linear-gradient(90deg,rgba(70,52,34,.46) 0 4px,transparent 4px 8px);}
 
   .r-items{list-style:none;margin:0;padding:0;}
-  .r-item{padding:5px 0 6px;}
+  .r-item{padding:4px 0 5px;}
   .r-item__row{display:flex;align-items:baseline;gap:6px;}
   .r-item__name{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;line-height:1.32;}
   .r-item__lead{flex:1 1 auto;border-bottom:1px dotted rgba(90,70,48,.5);transform:translateY(-4px);min-width:8px;}
   .r-item__price{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;line-height:1.32;}
-  .r-item__note{margin-top:2px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
+  .r-item__note{margin-top:1px;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
 
-  .r-total{position:relative;display:flex;align-items:baseline;justify-content:space-between;padding:1px 0 0;}
+  .r-total{position:relative;display:flex;align-items:baseline;justify-content:space-between;padding:2px 0 0;}
   .r-total__label{font-size:15px;font-weight:800;letter-spacing:.04em;line-height:1.3;color:var(--ink);}
   .r-total__label em{font-style:normal;font-size:9.6px;font-weight:600;letter-spacing:.18em;color:var(--muted);margin-left:5px;}
   .r-total__value{font-size:30px;font-weight:800;letter-spacing:.01em;color:var(--cranberry-deep);line-height:1.12;}
@@ -253,8 +253,8 @@
     position:absolute;right:68px;top:50%;
     width:60px;height:60px;border-radius:50%;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    border:2px solid rgba(158,47,56,.72);
-    color:rgba(158,47,56,.92);
+    border:2.5px solid rgba(178,34,52,.92);
+    color:rgba(178,34,52,.94);
     font-size:8.4px;font-weight:600;letter-spacing:.08em;line-height:1.05;
     pointer-events:none;
     opacity:0;transform:translateY(-50%) rotate(-11deg) scale(.5);
@@ -265,12 +265,12 @@
     animation:stampSlam .68s cubic-bezier(.22,1.3,.36,1) .18s both;
   }
   .paper.is-done .r-stamp.is-stamped{
-    animation:none;opacity:.9;transform:translateY(-50%) rotate(-11deg) scale(1);
+    animation:none;opacity:1;transform:translateY(-50%) rotate(-11deg) scale(1);
   }
   @keyframes stampSlam{
     0%{opacity:0;transform:translateY(-50%) rotate(-11deg) scale(.5);}
-    55%{opacity:.92;transform:translateY(-50%) rotate(-11deg) scale(1.07);}
-    100%{opacity:.9;transform:translateY(-50%) rotate(-11deg) scale(1);}
+    55%{opacity:1;transform:translateY(-50%) rotate(-11deg) scale(1.07);}
+    100%{opacity:1;transform:translateY(-50%) rotate(-11deg) scale(1);}
   }
 
   .r-pay{display:flex;justify-content:space-between;gap:8px;margin-top:3px;font-size:10.4px;font-weight:500;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
@@ -689,8 +689,10 @@
 
   function recipientText() {
     if (!guestName) return '';
+    /* 편한 말(t=c): never attach 께/님 — show the entered name as is */
+    if (cardType === 'c') return guestName;
     if (guestHonorific) return guestName + '께';
-    return cardType === 'c' ? guestName : guestName + ' 님께';
+    return guestName + ' 님께';
   }
 
   /* ---------------- short greetings (A / B / C) ---------------- */
@@ -726,9 +728,10 @@
     var toEl = document.getElementById('receiptTo');
     var greetEl = document.getElementById('receiptGreet');
     var signEl = document.getElementById('receiptSign');
-    if (toEl) toEl.textContent = guestName ? recipientText() : '소중한 분께';
+    var fallbackTo = cardType === 'c' ? '소중한 분' : '소중한 분께';
+    if (toEl) toEl.textContent = guestName ? recipientText() : fallbackTo;
     var gateToEl = document.getElementById('gateTo');
-    if (gateToEl) gateToEl.textContent = guestName ? recipientText() : '소중한 분께';
+    if (gateToEl) gateToEl.textContent = guestName ? recipientText() : fallbackTo;
     if (greetEl) {
       greetEl.textContent = '';
       for (var i = 0; i < data.lines.length; i++) {
@@ -864,6 +867,9 @@
   var frontC = document.getElementById('snowFront');
   var clipEl = document.getElementById('paperClip');
   var snowRaf = 0;
+  var SNOW_FRONT_COUNT = 24;
+  var SNOW_PAPER_ALPHA = [0.55, 0.75];
+  var SNOW_PAPER_SHADOW = 'rgba(20,40,32,0.18)';
 
   function buildSnowLayer(canvas, isFront) {
     if (!canvas) return null;
@@ -894,46 +900,40 @@
       L.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var density = Math.max(1, (L.w * L.h) / (390 * 660));
       var count;
-      if (L.isFront) count = reduceMotion ? 0 : Math.round(14 * density);
+      if (L.isFront) count = reduceMotion ? 0 : Math.round(SNOW_FRONT_COUNT * density);
       else count = reduceMotion ? 22 : Math.round(54 * density);
       L.flakes = [];
       for (var i = 0; i < count; i++) {
-        var r = 0.8 + Math.pow(Math.random(), 1.4) * 2.0;
-        var fx, fy;
-        if (L.isFront && i % 4 !== 0) {
-          /* most front flakes start along the dark edges / top band so they frame the receipt */
-          if (i % 3 === 0) { fx = Math.random() * L.w; fy = Math.random() * L.h * 0.14; }
-          else if (i % 3 === 1) { fx = Math.random() * L.w * 0.09; fy = Math.random() * L.h; }
-          else { fx = L.w - Math.random() * L.w * 0.09; fy = Math.random() * L.h; }
-        } else {
-          fx = Math.random() * L.w;
-          fy = Math.random() * L.h;
-        }
+        var r = L.isFront
+          ? 0.9 + Math.pow(Math.random(), 1.4) * 1.9
+          : 0.8 + Math.pow(Math.random(), 1.4) * 2.0;
+        /* front flakes fall across the whole screen so they also drift over the receipt paper */
+        var fx = Math.random() * L.w;
+        var fy = Math.random() * L.h;
         L.flakes.push({
           x: fx, y: fy, r: r,
           vy: 0.22 + r * 0.24 * (0.6 + Math.random() * 0.9),
           ph: Math.random() * Math.PI * 2,
           sw: 0.25 + Math.random() * 0.55,
-          a: (L.isFront ? 0.26 : 0.32) + Math.random() * 0.4
+          a: (L.isFront ? 0.34 : 0.32) + Math.random() * 0.4,
+          /* over the ivory receipt paper: gentle white flake with a thin dark halo so it stays visible */
+          ap: L.isFront ? (SNOW_PAPER_ALPHA[0] + Math.random() * (SNOW_PAPER_ALPHA[1] - SNOW_PAPER_ALPHA[0])) : 0
         });
       }
     }
   }
 
   function fadeZones() {
-    var zones = [];
-    if (clipEl) zones.push(clipEl.getBoundingClientRect());
+    var zones = { paper: null, controls: null, gate: null };
+    if (clipEl) zones.paper = clipEl.getBoundingClientRect();
     var ctl = document.getElementById('controls');
-    if (ctl) zones.push(ctl.getBoundingClientRect());
-    if (gateInner && body.classList.contains('is-idle')) zones.push(gateInner.getBoundingClientRect());
+    if (ctl) zones.controls = ctl.getBoundingClientRect();
+    if (gateInner && body.classList.contains('is-idle')) zones.gate = gateInner.getBoundingClientRect();
     return zones;
   }
-  function inAnyZone(zones, x, y, pad) {
-    for (var i = 0; i < zones.length; i++) {
-      var z = zones[i];
-      if (x >= z.left - pad && x <= z.right + pad && y >= z.top - pad && y <= z.bottom + pad) return true;
-    }
-    return false;
+  function inZone(z, x, y, pad) {
+    if (!z) return false;
+    return (x >= z.left - pad && x <= z.right + pad && y >= z.top - pad && y <= z.bottom + pad);
   }
 
   function drawSnow() {
@@ -945,18 +945,27 @@
       for (var i = 0; i < L.flakes.length; i++) {
         var f = L.flakes[i];
         /* front canvas is viewport-fixed and the rects are viewport-relative (even when the frame is scaled) */
-        var overUI = !!(L.isFront && inAnyZone(zones, f.x, f.y, f.r));
-        var alpha = overUI ? f.a * 0.14 : f.a;
+        var onPaper = !!(L.isFront && inZone(zones.paper, f.x, f.y, f.r));
+        var onUI = !!(L.isFront && !onPaper && (inZone(zones.controls, f.x, f.y, f.r) || inZone(zones.gate, f.x, f.y, f.r * 2)));
+        var alpha = onPaper ? f.ap : (onUI ? f.a * 0.34 : f.a);
+        var rr = f.r;
         L.ctx.beginPath();
         L.ctx.fillStyle = 'rgba(255,253,246,' + alpha.toFixed(3) + ')';
-        if (!overUI) {
+        if (onPaper) {
+          /* thin soft dark halo under the white flake : reads clearly on the ivory paper without hiding the text */
+          L.ctx.shadowColor = SNOW_PAPER_SHADOW;
+          L.ctx.shadowBlur = 1.4 + f.r * 2.1;
+          L.ctx.shadowOffsetY = 0.6;
+          rr = f.r * 1.34;
+        } else if (onUI) {
+          L.ctx.shadowBlur = 0;
+        } else {
           L.ctx.shadowColor = 'rgba(224,188,120,0.55)';
           L.ctx.shadowBlur = f.r * 2.4;
-        } else {
-          L.ctx.shadowBlur = 0;
         }
-        L.ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        L.ctx.arc(f.x, f.y, rr, 0, Math.PI * 2);
         L.ctx.fill();
+        L.ctx.shadowOffsetY = 0;
       }
       L.ctx.shadowBlur = 0;
     }
@@ -1205,7 +1214,8 @@
     fortunes: function () { return FORTUNES.slice(); },
     stampLocked: function () { return !!(stampEl && stampEl.classList.contains('is-stamped')); },
     music: function () { return { on: musicOn, userOff: musicUserOff, paused: bgm ? bgm.paused : null, time: bgm ? bgm.currentTime : 0, volume: bgm ? bgm.volume : 0, gestureBound: gestureBound }; },
-    snow: function () { return activeSnowLayers().map(function (L) { return { front: L.isFront, w: L.w, h: L.h, count: L.flakes.length }; }); }
+    snow: function () { return activeSnowLayers().map(function (L) { return { front: L.isFront, w: L.w, h: L.h, count: L.flakes.length }; }); },
+    snowStyle: function () { return { frontCount: SNOW_FRONT_COUNT, paperAlpha: SNOW_PAPER_ALPHA.slice(), paperShadow: SNOW_PAPER_SHADOW }; }
   };
 
   /* ---------------- intro gate : wait for '🎁 영수증 받기' (this tap also unlocks audio on iOS) ---------------- */
