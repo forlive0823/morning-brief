@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="2026 감사 영수증">
 <meta property="og:title" content="2026 감사 영수증 · 메리 크리스마스">
 <meta property="og:description" content="도착한 성탄 영수증을 눌러 열어 보세요.">
-<meta property="og:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt_v9.png">
+<meta property="og:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt_v10.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="2026 감사 영수증 · 메리 크리스마스 미리보기">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 감사 영수증 · 메리 크리스마스">
 <meta name="twitter:description" content="도착한 성탄 영수증을 눌러 열어 보세요.">
-<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt_v9.png">
+<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt_v10.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a6343d' stroke='%23e8c987' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23fbe9c6'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -185,6 +185,18 @@
     overflow:hidden;
     filter:drop-shadow(0 2px 2px rgba(20,10,4,.42)) drop-shadow(0 12px 16px rgba(16,8,2,.40)) drop-shadow(0 26px 26px rgba(16,8,2,.30));
   }
+  /* v10 : the receipt jolts for 0.18s exactly when the stamp lands (~72% of the 0.56s slam) */
+  .paper-clip.is-shaking{
+    animation:paperShake .18s linear both;
+  }
+  @keyframes paperShake{
+    0%{transform:translate(0,0);}
+    20%{transform:translate(-2.5px,1.5px);}
+    42%{transform:translate(2.5px,2px);}
+    62%{transform:translate(-1.8px,1.2px);}
+    82%{transform:translate(1.2px,0.5px);}
+    100%{transform:translate(0,0);}
+  }
   .paper{
     position:relative;
     padding:9px 20px 12px;
@@ -247,7 +259,8 @@
   .r-total__label em{font-style:normal;font-size:9.6px;font-weight:600;letter-spacing:.18em;color:var(--muted);margin-left:5px;}
   .r-total__value{font-size:30px;font-weight:800;letter-spacing:.01em;color:var(--cranberry-deep);line-height:1.12;}
   /* stamp ink: deep crimson double-ring seal — '결제 완료' slam (iOS WKWebView safe).
-     hidden while printing → JS flips it visible and animates transform ONLY (scale 1.85 → 1.0), then freezes it static.
+     hidden while printing → JS flips it visible and animates transform ONLY (0.56s: 2.1 hover → 0.95 slam → 1.03 recoil → 1.0),
+     while the receipt wrapper jolts for 0.18s at the landing frame; then both freeze static.
      no opacity transition, no blend, no filter, no will-change — those made the stamp vanish on iOS before. */
   .r-stamp{
     position:absolute;right:84px;top:calc(50% - 42px);
@@ -265,11 +278,14 @@
   }
   .r-stamp.is-stamping{
     visibility:visible;opacity:1;
-    animation:stampSlam .32s cubic-bezier(0.22,1.35,0.36,1) both;
+    animation:stampSlam .56s linear both;
   }
   @keyframes stampSlam{
-    from{transform:scale(1.85) rotate(-11deg);}
-    to{transform:scale(1) rotate(-11deg);}
+    0%{transform:scale(2.1) rotate(-11deg);}
+    45%{transform:scale(1.68) rotate(-11deg);}
+    72%{transform:scale(0.95) rotate(-11deg);}
+    86%{transform:scale(1.03) rotate(-11deg);}
+    100%{transform:scale(1.0) rotate(-11deg);}
   }
   .r-stamp::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.2px solid #b22234;pointer-events:none;}
   .r-stamp span{padding-left:.12em;}
@@ -765,17 +781,64 @@
   var stampEl = document.querySelector('.r-stamp');
   var stampSlamTimer = 0;
   var stampSettleTimer = 0;
-  var STAMP_DELAY_MS = 150;   /* slam lands ~150ms after the paper finishes rolling out */
-  var STAMP_SETTLE_MS = 540;  /* safety net : freeze static shortly after the 0.32s slam */
+  var paperShakeTimer = 0;
+  var paperShakeEndTimer = 0;
+  var STAMP_DELAY_MS = 220;    /* slam starts 220ms after the paper finishes rolling out (body.is-done) */
+  var STAMP_ANIM_MS = 560;     /* v10 : 0.56s stamp slam keyframes */
+  var PAPER_SHAKE_MS = 180;    /* 0.18s receipt micro-shake */
+  var STAMP_LAND_MS = Math.round(STAMP_ANIM_MS * 0.72);   /* ~403ms : the frame the stamp hits the paper */
+  var STAMP_SETTLE_MS = STAMP_ANIM_MS + 240;  /* safety net : freeze static shortly after the 0.56s slam */
 
   function clearTimers() {
     if (rollTimer) { window.clearTimeout(rollTimer); rollTimer = 0; }
   }
 
+  /* receipt wrapper (the clip, never the stamp) : hidden/shake state reset for a fresh print */
+  function resetPaperShake() {
+    if (paperShakeTimer) { window.clearTimeout(paperShakeTimer); paperShakeTimer = 0; }
+    if (paperShakeEndTimer) { window.clearTimeout(paperShakeEndTimer); paperShakeEndTimer = 0; }
+    if (!clip) return;
+    clip.classList.remove('is-shaking');
+    clip.style.animation = 'none';
+    clip.style.transform = 'none';
+  }
+
+  /* final fixed state of the receipt wrapper : animation none, no offset */
+  function settlePaperShake() {
+    if (paperShakeEndTimer) { window.clearTimeout(paperShakeEndTimer); paperShakeEndTimer = 0; }
+    if (!clip) return;
+    clip.classList.remove('is-shaking');
+    clip.style.animation = 'none';
+    clip.style.transform = 'none';
+  }
+
+  function shakePaper() {
+    paperShakeTimer = 0;
+    if (!clip) return;
+    if (reduceMotion) { settlePaperShake(); return; }
+    clip.classList.remove('is-shaking');
+    clip.style.animation = 'none';
+    clip.style.transform = 'none';
+    void clip.offsetWidth;
+    clip.style.animation = '';
+    clip.classList.add('is-shaking');
+    if (paperShakeEndTimer) window.clearTimeout(paperShakeEndTimer);
+    paperShakeEndTimer = window.setTimeout(function () {
+      paperShakeEndTimer = 0;
+      if (clip.classList.contains('is-shaking')) settlePaperShake();
+    }, PAPER_SHAKE_MS + 90);
+  }
+  if (clip) clip.addEventListener('animationend', function (ev) {
+    if (ev && ev.animationName && ev.animationName !== 'paperShake') return;
+    settlePaperShake();
+  });
+
   /* stamp hidden while (re)printing — never an opacity fade, only visibility */
   function resetStamp() {
     if (stampSlamTimer) { window.clearTimeout(stampSlamTimer); stampSlamTimer = 0; }
     if (stampSettleTimer) { window.clearTimeout(stampSettleTimer); stampSettleTimer = 0; }
+    if (paperShakeTimer) { window.clearTimeout(paperShakeTimer); paperShakeTimer = 0; }
+    resetPaperShake();
     if (!stampEl) return;
     stampEl.classList.remove('is-stamping');
     stampEl.style.animation = 'none';
@@ -799,7 +862,7 @@
     stampSlamTimer = 0;
     if (!stampEl) return;
     if (reduceMotion) { settleStamp(); return; }
-    /* show it (opacity stays 1 the whole time) then animate transform only : scale(1.85) → scale(1.0) */
+    /* show it (opacity stays 1 the whole time) then animate transform only : 0.56s keyframes (2.1 → 1.68 → 0.95 slam → 1.03 → 1.0) */
     stampEl.classList.remove('is-stamping');
     stampEl.style.animation = 'none';
     stampEl.style.visibility = 'visible';
@@ -808,6 +871,9 @@
     void stampEl.offsetWidth;
     stampEl.style.animation = '';
     stampEl.classList.add('is-stamping');
+    /* the receipt jolts for 0.18s at the landing frame (~403ms = 72% of the 0.56s slam) */
+    if (paperShakeTimer) window.clearTimeout(paperShakeTimer);
+    paperShakeTimer = window.setTimeout(shakePaper, STAMP_LAND_MS);
     if (stampSettleTimer) window.clearTimeout(stampSettleTimer);
     stampSettleTimer = window.setTimeout(function () {
       stampSettleTimer = 0;
@@ -864,7 +930,7 @@
     body.classList.remove('is-printing');
     body.classList.add('is-done');
     paper.classList.add('is-done');
-    /* the '결제 완료' stamp slams down ~150ms after the receipt lands */
+    /* the '결제 완료' stamp slams down 220ms after the receipt lands */
     if (stampSlamTimer) window.clearTimeout(stampSlamTimer);
     stampSlamTimer = window.setTimeout(slamStamp, STAMP_DELAY_MS);
   }
@@ -1036,12 +1102,31 @@
     '작은 기쁨을 자주 만나는 한 해,\n마음이 넉넉해지는 한 해 되시길 기원드립니다.',
     '2027년에도 변함없이 응원하겠습니다.\n편안한 연말 보내시길 기원드립니다.'
   ];
-  var fortuneBag = [], fortuneLast = -1, fortuneCloseTimer = 0;
+  /* v10 : 편한 말(?t=c) 전용 행운 문구 10개 — t=a / t=b / 기본값은 위 승인 문구(기원드립니다) 그대로 */
+  var FORTUNES_CASUAL = [
+    '성탄의 밤,\n마음에 따뜻한 기억만 남았으면 해',
+    '새해 첫걸음은 가볍게,\n앞으로 갈 길은 넓고 편하게 열릴 거야',
+    '올해 애쓴 시간들이 내년엔\n꼭 좋은 소식으로 돌아올 거야',
+    '날씨가 아무리 추워도\n마음만은 늘 따뜻한 겨울 보내',
+    '2027년엔 웃는 날이\n일 년 내내 이어질 거야',
+    '서두르지 않아도 괜찮아\n새해엔 좋은 일이 차분히 찾아올 거야',
+    '건강이 먼저고, 그다음이 행복이야\n둘 다 가득 챙기는 한 해 되길!',
+    '힘든 순간에도 기댈 곳이 있어\n든든한 한 해가 되었으면 해',
+    '작은 기쁨을 자주 만나는,\n마음이 넉넉해지는 한 해 되길!',
+    '2027년에도 변함없이 응원할게\n편안한 연말 보내!'
+  ];
+
+  function activeFortunes() { return cardType === 'c' ? FORTUNES_CASUAL : FORTUNES; }
+
+  var fortuneBag = [], fortuneLast = -1, fortuneCloseTimer = 0, fortuneBagCasual = null;
 
   function nextFortuneIndex() {
-    if (fortuneBag.length === 0) {
+    var list = activeFortunes();
+    var casual = (list === FORTUNES_CASUAL);
+    if (fortuneBag.length === 0 || fortuneBagCasual !== casual) {
+      fortuneBagCasual = casual;
       var idx = [];
-      for (var i = 0; i < FORTUNES.length; i++) idx.push(i);
+      for (var i = 0; i < list.length; i++) idx.push(i);
       for (var j = idx.length - 1; j > 0; j--) {
         var k = Math.floor(Math.random() * (j + 1));
         var tmp = idx[j]; idx[j] = idx[k]; idx[k] = tmp;
@@ -1057,9 +1142,10 @@
     var bd = document.getElementById('fortuneBackdrop');
     var t = document.getElementById('fortuneText');
     if (!q || !t) return;
+    var list = activeFortunes();
     var i = nextFortuneIndex();
     fortuneLast = i;
-    t.textContent = FORTUNES[i];
+    t.textContent = list[i];
     if (fortuneCloseTimer) { window.clearTimeout(fortuneCloseTimer); fortuneCloseTimer = 0; }
     q.hidden = false;
     if (bd) bd.hidden = false;
@@ -1240,7 +1326,9 @@
     printing: function () { return printing; },
     isDone: function () { return body.classList.contains('is-done'); },
     paperHeight: function () { return paper.offsetHeight; },
-    fortunes: function () { return FORTUNES.slice(); },
+    fortunes: function () { return activeFortunes().slice(); },
+    fortunesCasual: function () { return FORTUNES_CASUAL.slice(); },
+    fortunesBase: function () { return FORTUNES.slice(); },
     stampLocked: function () {
       if (!stampEl) return false;
       var cs = window.getComputedStyle(stampEl);
