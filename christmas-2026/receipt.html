@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2026 마음의 영수증 · MERRY CHRISTMAS</title>
-<meta name="description" content="2026 마음의 영수증 — 합계 0원, 거스름돈은 감사입니다.">
+<title>2026 감사 영수증 · MERRY CHRISTMAS</title>
+<meta name="description" content="2026 감사 영수증 — 합계 0원, 거스름돈은 감사입니다.">
 <meta name="theme-color" content="#123024">
 
 <!-- Open Graph (KakaoTalk preview) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="2026 마음의 영수증">
-<meta property="og:title" content="2026 마음의 영수증 · 메리 크리스마스">
+<meta property="og:site_name" content="2026 감사 영수증">
+<meta property="og:title" content="2026 감사 영수증 · 메리 크리스마스">
 <meta property="og:description" content="도착한 성탄 영수증을 눌러 열어 보세요.">
 <meta property="og:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026 마음의 영수증 · 메리 크리스마스 미리보기">
+<meta property="og:image:alt" content="2026 감사 영수증 · 메리 크리스마스 미리보기">
 <meta property="og:url" content="https://forlive0823.github.io/morning-brief/christmas-2026/receipt.html">
 <meta property="og:locale" content="ko_KR">
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2026 마음의 영수증 · 메리 크리스마스">
+<meta name="twitter:title" content="2026 감사 영수증 · 메리 크리스마스">
 <meta name="twitter:description" content="도착한 성탄 영수증을 눌러 열어 보세요.">
 <meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt.png">
 
@@ -159,10 +159,13 @@
   }
   .slot__led{
     position:absolute;right:32px;top:6px;width:6px;height:6px;border-radius:50%;
-    background:#f3cf7e;box-shadow:0 0 8px rgba(243,207,126,.9);
+    background:#5ee08c;box-shadow:0 0 8px rgba(94,224,140,.95);
     animation:led 2.2s ease-in-out infinite;
   }
-  @keyframes led{0%,100%{opacity:.35;}50%{opacity:1;}}
+  @keyframes led{0%,100%{opacity:.4;}50%{opacity:1;}}
+  /* gate tap: the green LED blinks quickly for 0.4s before the paper rolls out */
+  .slot.is-booting .slot__led{animation:ledBoot .2s ease-in-out 2;opacity:1;box-shadow:0 0 12px rgba(94,224,140,1), 0 0 24px rgba(94,224,140,.6);}
+  @keyframes ledBoot{0%,100%{opacity:.15;}50%{opacity:1;}}
   .slot-holly{
     position:absolute;top:-8px;width:36px;height:24px;z-index:8;pointer-events:none;
     filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));
@@ -230,7 +233,6 @@
   .r-store{display:block;text-align:center;font-size:10.6px;font-weight:700;letter-spacing:.22em;color:var(--cranberry);line-height:1.35;}
   .r-store .star{font-style:normal;color:var(--gold-deep);}
   .r-title{margin:3px 0 0;text-align:center;font-size:22px;font-weight:800;letter-spacing:.05em;color:var(--ink);line-height:1.28;}
-  .r-sub{margin:2px 0 0;text-align:center;font-size:10px;font-weight:600;letter-spacing:.24em;color:var(--gold-deep);line-height:1.35;white-space:nowrap;}
   .r-meta{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
   .r-hr{height:1px;margin:5px 0;background:repeating-linear-gradient(90deg,rgba(70,52,34,.46) 0 4px,transparent 4px 8px);}
 
@@ -277,6 +279,7 @@
   .r-to__tag{font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:600;margin-right:3px;}
   .r-greet{text-align:center;font-size:13.2px;font-weight:500;line-height:1.58;color:var(--ink-soft);letter-spacing:0;}
   .r-greet .ln{display:block;white-space:nowrap;}
+  .r-merry{margin:3px 0 0;text-align:center;font-size:14.4px;font-weight:800;letter-spacing:.06em;color:var(--cranberry);line-height:1.4;}
   .r-sign{margin-top:4px;text-align:center;font-size:13.4px;font-weight:700;letter-spacing:.13em;color:var(--ink);line-height:1.4;white-space:nowrap;}
 
   .r-barcode{margin-top:5px;text-align:center;}
@@ -402,13 +405,77 @@
   .fortune__close:hover{background:rgba(158,47,56,.14);}
   .fortune__close:focus-visible{outline:2px solid rgba(158,47,56,.6);outline-offset:2px;}
 
+  /* ---------- intro gate : wait for the '영수증 받기' tap (also unlocks audio on iOS) ---------- */
+  body.is-idle .printer{opacity:0;pointer-events:none;}
+  body.is-idle .skip{display:none;}
+  .gate{
+    position:absolute;inset:0;z-index:25;
+    display:flex;align-items:center;justify-content:center;
+    padding:0 20px;
+    background:
+      radial-gradient(120% 64% at 50% -4%, rgba(58,112,86,.66) 0%, rgba(24,56,43,.38) 42%, rgba(13,28,22,0) 74%),
+      radial-gradient(95% 46% at 50% 104%, rgba(110,66,30,.46) 0%, rgba(44,26,13,.2) 55%, rgba(12,10,8,0) 100%),
+      linear-gradient(176deg, rgba(18,50,37,.84) 0%, rgba(14,36,28,.86) 36%, rgba(17,26,20,.88) 64%, rgba(28,20,13,.9) 100%);
+    transition:opacity .3s ease, visibility .3s ease;
+  }
+  .gate.is-leaving{opacity:0;visibility:hidden;pointer-events:none;}
+  .gate[hidden]{display:none;}
+  .gate__inner{
+    position:relative;width:100%;max-width:312px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+    padding:26px 14px 24px;
+  }
+  .gate__slot{
+    position:relative;width:284px;height:22px;margin:0 auto 10px;border-radius:11px;
+    background:linear-gradient(180deg,#4b3e32 0%,#2a211a 54%,#150f0c 100%);
+    box-shadow:
+      0 16px 24px -12px rgba(0,0,0,.75),
+      inset 0 1px 0 rgba(255,226,162,.42),
+      inset 0 -2px 3px rgba(0,0,0,.6),
+      0 0 0 1px rgba(201,164,92,.36),
+      0 0 38px rgba(243,207,126,.18);
+  }
+  .gate__slot::before{
+    content:"";position:absolute;left:16px;right:60px;top:8px;height:5px;border-radius:3px;
+    background:linear-gradient(180deg,#050403 0%,#1d1712 100%);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.08);
+  }
+  .gate__slot .slot__led{right:28px;top:7px;width:7px;height:7px;}
+  .gate__slot .slot-star{top:-17px;font-size:14px;}
+  .gate__holly{position:absolute;top:-14px;width:44px;height:29px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));}
+  .gate__holly--l{left:-10px;}
+  .gate__holly--r{right:-8px;transform:scaleX(-1);}
+  .gate__to{
+    margin:8px 0 0;font-size:21px;font-weight:800;letter-spacing:.04em;line-height:1.3;
+    color:#ffe9bd;text-shadow:0 2px 14px rgba(0,0,0,.55);
+  }
+  .gate__msg{margin:0;font-size:14px;font-weight:600;letter-spacing:.01em;line-height:1.5;color:#f4e7cf;}
+  .gate__btn{
+    margin-top:16px;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:54px;padding:0 34px;border-radius:999px;
+    font-family:var(--sans);font-size:17.5px;font-weight:800;letter-spacing:.03em;
+    color:#6d1f27;
+    background:linear-gradient(180deg,#fff8e8 0%,#ffe7b6 100%);
+    border:1px solid rgba(201,164,92,.95);
+    box-shadow:0 16px 28px -12px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 0 rgba(243,207,126,.5);
+    animation:gatePulse 2.2s ease-out infinite;
+  }
+  .gate__btn:active{transform:scale(.97);}
+  .gate__btn:focus-visible{outline:2px solid rgba(255,244,220,.9);outline-offset:3px;}
+  @keyframes gatePulse{
+    0%{box-shadow:0 16px 28px -12px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 0 rgba(243,207,126,.45);}
+    70%{box-shadow:0 16px 28px -12px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 11px rgba(243,207,126,0);}
+    100%{box-shadow:0 16px 28px -12px rgba(0,0,0,.78), inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 0 rgba(243,207,126,0);}
+  }
+
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
     .slot__led{animation:none;}
   }
 </style>
 </head>
-<body>
+<body class="is-idle">
 
 <!-- full-viewport ambient backdrop (keeps the background seamless on tall phones) -->
 <div class="backdrop" aria-hidden="true">
@@ -418,6 +485,36 @@
 </div>
 
 <div class="frame" id="frame">
+
+  <!-- intro gate : dark green/gold snow scene, centered slot + warm line + '🎁 영수증 받기' -->
+  <div class="gate" id="gate">
+    <div class="gate__inner" id="gateInner">
+      <div class="gate__slot" aria-hidden="true">
+        <span class="slot__led"></span>
+        <span class="slot-star">✦</span>
+        <svg class="gate__holly gate__holly--l" viewBox="0 0 48 28">
+          <path d="M4 24 C10 12 22 6 34 5 C30 15 20 23 4 24 Z" fill="#2e6a4a"/>
+          <path d="M2 16 C10 8 22 4 32 4 C24 10 14 16 2 16 Z" fill="#25593e"/>
+          <path d="M8 21 C16 14 24 9 32 6" fill="none" stroke="#c9a45c" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="37" cy="14" r="3.2" fill="#b2353e"/>
+          <circle cx="34" cy="21" r="2.8" fill="#bd3c45"/>
+          <circle cx="40" cy="21" r="2.4" fill="#a12a34"/>
+        </svg>
+        <svg class="gate__holly gate__holly--r" viewBox="0 0 48 28">
+          <path d="M4 24 C10 12 22 6 34 5 C30 15 20 23 4 24 Z" fill="#2e6a4a"/>
+          <path d="M2 16 C10 8 22 4 32 4 C24 10 14 16 2 16 Z" fill="#25593e"/>
+          <path d="M8 21 C16 14 24 9 32 6" fill="none" stroke="#c9a45c" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="37" cy="14" r="3.2" fill="#b2353e"/>
+          <circle cx="34" cy="21" r="2.8" fill="#bd3c45"/>
+          <circle cx="40" cy="21" r="2.4" fill="#a12a34"/>
+        </svg>
+      </div>
+      <p class="gate__to" id="gateTo">소중한 분께</p>
+      <p class="gate__msg">도착한 크리스마스 영수증이 있어요</p>
+      <button class="gate__btn" id="btnOpen" type="button">🎁 영수증 받기</button>
+    </div>
+  </div>
+
   <div class="desk" id="desk">
 
     <div class="printer" id="printer">
@@ -443,7 +540,7 @@
       </div>
 
       <div class="paper-clip" id="paperClip">
-        <article class="paper" id="paper" aria-label="2026 마음의 영수증">
+        <article class="paper" id="paper" aria-label="2026 감사 영수증">
 
           <div class="r-head">
             <svg class="r-holly" viewBox="0 0 72 26" aria-hidden="true">
@@ -457,9 +554,8 @@
               <circle cx="28" cy="17" r="1" fill="#ffb3b8" opacity=".8"/>
               <circle cx="42" cy="17" r="1" fill="#ffb3b8" opacity=".7"/>
             </svg>
-            <span class="r-store"><span class="star">✦</span> &nbsp;SHIN &amp; YOU 마음상회&nbsp; <span class="star">✦</span></span>
-            <h1 class="r-title">2026 마음의 영수증</h1>
-            <p class="r-sub">MERRY CHRISTMAS · 2026</p>
+            <span class="r-store"><span class="star">✦</span> &nbsp;SHIN &amp; YOU 감사상회&nbsp; <span class="star">✦</span></span>
+            <h1 class="r-title">2026 감사 영수증</h1>
           </div>
 
           <div class="r-meta"><span id="receiptDate">2026.12.24 (목) 08:51</span><span>No. 1225-0001</span></div>
@@ -499,6 +595,7 @@
 
           <div class="r-to"><span class="r-to__tag">TO.</span><span id="receiptTo"></span></div>
           <div class="r-greet" id="receiptGreet"></div>
+          <div class="r-merry">Merry Christmas</div>
           <div class="r-sign" id="receiptSign"></div>
 
           <div class="r-barcode">
@@ -630,6 +727,8 @@
     var greetEl = document.getElementById('receiptGreet');
     var signEl = document.getElementById('receiptSign');
     if (toEl) toEl.textContent = guestName ? recipientText() : '소중한 분께';
+    var gateToEl = document.getElementById('gateTo');
+    if (gateToEl) gateToEl.textContent = guestName ? recipientText() : '소중한 분께';
     if (greetEl) {
       greetEl.textContent = '';
       for (var i = 0; i < data.lines.length; i++) {
@@ -642,7 +741,7 @@
     if (signEl) signEl.textContent = data.sign;
     if (guestName) {
       try {
-        document.title = recipientText() + ' · 2026 마음의 영수증';
+        document.title = recipientText() + ' · 2026 감사 영수증';
       } catch (e) {}
     }
   }
@@ -744,6 +843,7 @@
 
   function replay() {
     if (printing) return;
+    blinkLed();
     startPrint();
   }
 
@@ -825,6 +925,7 @@
     if (clipEl) zones.push(clipEl.getBoundingClientRect());
     var ctl = document.getElementById('controls');
     if (ctl) zones.push(ctl.getBoundingClientRect());
+    if (gateInner && body.classList.contains('is-idle')) zones.push(gateInner.getBoundingClientRect());
     return zones;
   }
   function inAnyZone(zones, x, y, pad) {
@@ -1107,26 +1208,49 @@
     snow: function () { return activeSnowLayers().map(function (L) { return { front: L.isFront, w: L.w, h: L.h, count: L.flakes.length }; }); }
   };
 
+  /* ---------------- intro gate : wait for '🎁 영수증 받기' (this tap also unlocks audio on iOS) ---------------- */
+  var gate = document.getElementById('gate');
+  var gateInner = document.getElementById('gateInner');
+  var btnOpen = document.getElementById('btnOpen');
+  var slotEl = document.querySelector('#printer .slot');
+  var opened = false;
+  var ledTimer = 0;
+
+  function blinkLed() {
+    if (!slotEl) return;
+    if (ledTimer) { window.clearTimeout(ledTimer); ledTimer = 0; }
+    slotEl.classList.remove('is-booting');
+    void slotEl.offsetWidth;
+    slotEl.classList.add('is-booting');
+    ledTimer = window.setTimeout(function () { slotEl.classList.remove('is-booting'); ledTimer = 0; }, 420);
+  }
+
+  function openReceipt() {
+    if (opened) return;
+    opened = true;
+    renderStampTime();
+    /* one user gesture: music plays immediately, LED blinks for 0.4s, then the receipt rolls out */
+    startMusic();
+    blinkLed();
+    body.classList.remove('is-idle');
+    if (gate) gate.classList.add('is-leaving');
+    window.setTimeout(function () {
+      if (gate) gate.hidden = true;
+      startPrint();
+    }, 380);
+  }
+  if (btnOpen) btnOpen.addEventListener('click', openReceipt);
+
   renderGreeting();
   renderStampTime();
   fitFrame();
   startSnow();
   setToggleUI(false);
 
-  /* start printing once fonts are ready (never wait more than 1.6s) */
-  var started = false;
-  function begin() {
-    if (started) return;
-    started = true;
-    renderStampTime();
-    startPrint();
-  }
+  /* printing now starts only from the gate button tap (never auto-plays) */
   try {
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { window.setTimeout(begin, 120); });
-    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { renderStampTime(); });
   } catch (e) {}
-  window.setTimeout(begin, 1600);
 })();
 </script>
 </body>
