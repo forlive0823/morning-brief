@@ -6,6 +6,25 @@
 <title>2026 마음의 영수증 · MERRY CHRISTMAS</title>
 <meta name="description" content="2026 마음의 영수증 — 합계 0원, 거스름돈은 감사입니다.">
 <meta name="theme-color" content="#123024">
+
+<!-- Open Graph (KakaoTalk preview) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 마음의 영수증">
+<meta property="og:title" content="2026 마음의 영수증 · 메리 크리스마스">
+<meta property="og:description" content="도착한 성탄 영수증을 눌러 열어 보세요.">
+<meta property="og:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 마음의 영수증 · 메리 크리스마스 미리보기">
+<meta property="og:url" content="https://forlive0823.github.io/morning-brief/christmas-2026/receipt.html">
+<meta property="og:locale" content="ko_KR">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 마음의 영수증 · 메리 크리스마스">
+<meta name="twitter:description" content="도착한 성탄 영수증을 눌러 열어 보세요.">
+<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/christmas-2026/assets/og_receipt.png">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a6343d' stroke='%23e8c987' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='32' fill='%23fbe9c6'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,28 +61,41 @@
   body.fortune-open{overflow:hidden;}
 
   /* ---------- 390 x 660 stage (centered, auto-fit on smaller screens) ---------- */
+  html{
+    background:#0b1913;
+  }
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:#0b1913;
+  }
+
+  /* ---------- full screen backdrop : deep forest green -> espresso night desk, bokeh, snow ---------- */
+  .backdrop{
+    position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:
+      radial-gradient(120% 60% at 50% -6%, rgba(58,112,86,.78) 0%, rgba(24,56,43,.42) 40%, rgba(13,28,22,0) 72%),
+      radial-gradient(95% 42% at 50% 104%, rgba(96,58,28,.55) 0%, rgba(44,26,13,.22) 55%, rgba(12,10,8,0) 100%),
+      linear-gradient(176deg, #123225 0%, #0e241c 34%, #111a14 62%, #1c140d 100%);
+  }
+  .backdrop::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.32' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.16 0 0 0 0 0.11 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+      radial-gradient(96% 78% at 50% 46%, rgba(0,0,0,0) 54%, rgba(4,10,7,.52) 100%);
+  }
   .frame{
     position:absolute;left:50%;top:50%;
     width:390px;height:660px;
     margin:-330px 0 0 -195px;
     transform-origin:center center;
     overflow:hidden;
-    background:#0f231b;
+    background:transparent;
   }
 
-  /* ---------- deep forest green -> espresso night desk, bokeh, snow ---------- */
   .desk{
     position:absolute;inset:0;overflow:hidden;
-    background:
-      radial-gradient(120% 60% at 50% -6%, rgba(58,112,86,.78) 0%, rgba(24,56,43,.42) 40%, rgba(13,28,22,0) 72%),
-      radial-gradient(95% 42% at 50% 104%, rgba(96,58,28,.55) 0%, rgba(44,26,13,.22) 55%, rgba(12,10,8,0) 100%),
-      linear-gradient(176deg, #123225 0%, #0e241c 34%, #111a14 62%, #1c140d 100%);
-  }
-  .desk::after{
-    content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.32' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.16 0 0 0 0 0.11 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
-      radial-gradient(96% 78% at 50% 46%, rgba(0,0,0,0) 54%, rgba(4,10,7,.52) 100%);
+    background:transparent;
   }
   .bokeh{position:absolute;inset:0;pointer-events:none;z-index:1;filter:blur(2px);}
   .bokeh--a{
@@ -98,7 +130,7 @@
   @keyframes bokehA{from{opacity:.68;}to{opacity:1;}}
   @keyframes bokehB{from{opacity:1;}to{opacity:.5;}}
 
-  .snow{position:absolute;left:0;top:0;width:390px;height:660px;z-index:2;pointer-events:none;display:block;}
+  .snow{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block;}
 
   /* ---------- thermal printer slot ---------- */
   .printer{position:absolute;left:23px;top:8px;width:344px;z-index:5;}
@@ -146,14 +178,20 @@
     position:relative;z-index:5;
     width:342px;margin:-8px auto 0;height:0;
     overflow:hidden;
-    filter:drop-shadow(0 16px 20px rgba(16,8,2,.5));
+    filter:drop-shadow(0 2px 2px rgba(20,10,4,.42)) drop-shadow(0 12px 16px rgba(16,8,2,.40)) drop-shadow(0 26px 26px rgba(16,8,2,.30));
   }
   .paper{
     position:relative;
     padding:11px 20px 14px;
     background:
+      /* soft diagonal crease : highlight + shadow */
+      linear-gradient(103deg, rgba(255,255,255,0) 20%, rgba(255,255,255,.56) 29.8%, rgba(146,114,66,.10) 31.2%, rgba(146,114,66,0) 33.4%),
+      linear-gradient(76deg, rgba(255,255,255,0) 63%, rgba(255,255,255,.50) 71.2%, rgba(146,114,66,.09) 72.6%, rgba(146,114,66,0) 75%),
+      /* gentle horizontal folds */
+      linear-gradient(180deg, rgba(255,255,255,0) 0 22.9%, rgba(136,102,56,.11) 23.35%, rgba(255,255,255,.62) 23.9%, rgba(255,255,255,0) 25.6%),
+      linear-gradient(180deg, rgba(255,255,255,0) 0 59.9%, rgba(136,102,56,.09) 60.35%, rgba(255,255,255,.55) 60.9%, rgba(255,255,255,0) 62.6%),
       linear-gradient(180deg,#fffefb 0%,#fdf9ef 46%,#f8f1e1 100%);
-    box-shadow:inset 0 0 22px rgba(180,140,70,.08);
+    box-shadow:inset 0 0 22px rgba(180,140,70,.09), inset 0 -7px 9px -7px rgba(118,82,34,.17);
     transform:translateY(-100%);
     will-change:transform;
     backface-visibility:hidden;
@@ -165,7 +203,11 @@
   .paper.is-shown{transform:translateY(0);transition:none;}
   .paper::before{
     content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image:
+      /* very fine paper grain */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      /* faint fibre streaks */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.022 0.62' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.56 0 0 0 0 0.44 0 0 0 0 0.28 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
     mix-blend-mode:multiply;
   }
   /* paper-coloured sawtooth bottom edge = torn thermal paper */
@@ -353,11 +395,15 @@
 </head>
 <body>
 
+<!-- full-viewport ambient backdrop (keeps the background seamless on tall phones) -->
+<div class="backdrop" aria-hidden="true">
+  <div class="bokeh bokeh--a"></div>
+  <div class="bokeh bokeh--b"></div>
+  <canvas class="snow" id="snow"></canvas>
+</div>
+
 <div class="frame" id="frame">
   <div class="desk" id="desk">
-    <div class="bokeh bokeh--a" aria-hidden="true"></div>
-    <div class="bokeh bokeh--b" aria-hidden="true"></div>
-    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
     <div class="printer" id="printer">
       <div class="slot" aria-hidden="true">
@@ -524,8 +570,11 @@
   var cardType = getType();
   var guestName = cleanName(qp('to'));
 
+  var guestHonorific = /님$/.test(guestName);
+
   function recipientText() {
     if (!guestName) return '';
+    if (guestHonorific) return guestName + '께';
     return cardType === 'c' ? guestName : guestName + ' 님께';
   }
 
@@ -563,7 +612,7 @@
     if (signEl) signEl.textContent = data.sign;
     if (guestName) {
       try {
-        document.title = (cardType === 'c' ? guestName : guestName + ' 님께') + ' · 2026 마음의 영수증';
+        document.title = recipientText() + ' · 2026 마음의 영수증';
       } catch (e) {}
     }
   }
@@ -898,6 +947,8 @@
 
   window.addEventListener('resize', function () {
     fitFrame();
+    resizeSnow();
+    if (!reduceMotion) drawSnow();
   });
 
   /* small read-only hook for verification */
