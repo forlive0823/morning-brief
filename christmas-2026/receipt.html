@@ -131,6 +131,8 @@
   @keyframes bokehB{from{opacity:1;}to{opacity:.5;}}
 
   .snow{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block;}
+  /* soft snow layer drifting in front of the scene (kept faint over the receipt paper so text stays crisp) */
+  .snow--front{position:fixed;left:0;top:0;width:100%;height:100%;z-index:12;pointer-events:none;display:block;}
 
   /* ---------- thermal printer slot ---------- */
   .printer{position:absolute;left:23px;top:8px;width:344px;z-index:5;}
@@ -206,8 +208,8 @@
     background-size:240px 240px, 100% 100%;
     background-position:0 0, center;
     background-repeat:repeat, no-repeat;
-    filter:brightness(1.115) contrast(1.04) saturate(.9);
-    opacity:.95;
+    filter:brightness(.88) contrast(1.5) saturate(.95);
+    opacity:1;
     mix-blend-mode:multiply;
   }
   /* paper-coloured sawtooth bottom edge = torn thermal paper */
@@ -219,6 +221,9 @@
   }
   /* printed ink sits in the paper : multiply over the crinkled texture */
   .paper > *{position:relative;z-index:1;mix-blend-mode:multiply;opacity:.95;}
+  /* the total row hosts the animated stamp: keep the row itself out of blending so the stamp layer never drops on iOS (WebKit) */
+  .paper > .r-total{mix-blend-mode:normal;opacity:1;}
+  .r-total__label,.r-total__value{mix-blend-mode:multiply;opacity:.95;}
 
   /* ---------- receipt header ---------- */
   .r-holly{display:block;width:54px;height:20px;margin:0 auto 2px;}
@@ -241,20 +246,29 @@
   .r-total__label{font-size:15px;font-weight:800;letter-spacing:.04em;line-height:1.3;color:var(--ink);}
   .r-total__label em{font-style:normal;font-size:9.6px;font-weight:600;letter-spacing:.18em;color:var(--muted);margin-left:5px;}
   .r-total__value{font-size:30px;font-weight:800;letter-spacing:.01em;color:var(--cranberry-deep);line-height:1.12;}
+  /* stamp ink: translucent cranberry (no mix-blend-mode here, so the animated layer is never dropped after the slam on iOS) */
   .r-stamp{
     position:absolute;right:68px;top:50%;
     width:60px;height:60px;border-radius:50%;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    border:2px solid rgba(158,47,56,.78);
-    color:var(--cranberry);
+    border:2px solid rgba(158,47,56,.72);
+    color:rgba(158,47,56,.92);
     font-size:8.4px;font-weight:600;letter-spacing:.08em;line-height:1.05;
-    mix-blend-mode:multiply;
+    pointer-events:none;
     opacity:0;transform:translateY(-50%) rotate(-11deg) scale(.5);
   }
   .r-stamp b{font-size:13px;font-weight:800;letter-spacing:.02em;}
+  /* slam once when the print finishes, hold the last frame; JS then swaps it to a plain static stamp */
   .paper.is-done .r-stamp{
-    opacity:.9;transform:translateY(-50%) rotate(-11deg) scale(1);
-    transition:opacity .5s ease .18s, transform .68s cubic-bezier(.22,1.3,.36,1) .18s;
+    animation:stampSlam .68s cubic-bezier(.22,1.3,.36,1) .18s both;
+  }
+  .paper.is-done .r-stamp.is-stamped{
+    animation:none;opacity:.9;transform:translateY(-50%) rotate(-11deg) scale(1);
+  }
+  @keyframes stampSlam{
+    0%{opacity:0;transform:translateY(-50%) rotate(-11deg) scale(.5);}
+    55%{opacity:.92;transform:translateY(-50%) rotate(-11deg) scale(1.07);}
+    100%{opacity:.9;transform:translateY(-50%) rotate(-11deg) scale(1);}
   }
 
   .r-pay{display:flex;justify-content:space-between;gap:8px;margin-top:3px;font-size:10.4px;font-weight:500;color:var(--muted);letter-spacing:.01em;line-height:1.4;}
@@ -448,7 +462,7 @@
             <p class="r-sub">MERRY CHRISTMAS · 2026</p>
           </div>
 
-          <div class="r-meta"><span>2026.12.24 (목) 08:51</span><span>No. 1225-0001</span></div>
+          <div class="r-meta"><span id="receiptDate">2026.12.24 (목) 08:51</span><span>No. 1225-0001</span></div>
 
           <div class="r-hr" aria-hidden="true"></div>
 
@@ -466,8 +480,8 @@
               <div class="r-item__note">1 × 선착순 아님 · 전원 당첨</div>
             </li>
             <li class="r-item">
-              <div class="r-item__row"><span class="r-item__name">언제든 안부 물을 사람</span><span class="r-item__lead" aria-hidden="true"></span><span class="r-item__price">상시 무료</span></div>
-              <div class="r-item__note">1 × 연중무휴 · 24시간 응답</div>
+              <div class="r-item__row"><span class="r-item__name">언제든 편하게 연락할 사람</span><span class="r-item__lead" aria-hidden="true"></span><span class="r-item__price">상시 무료</span></div>
+              <div class="r-item__note">1 × 연중무휴 · 늘 반갑게 응답</div>
             </li>
           </ul>
 
@@ -510,6 +524,9 @@
 
   </div>
 </div>
+
+<!-- gentle falling snow in front of the scene (window-card style) -->
+<canvas class="snow snow--front" id="snowFront" aria-hidden="true"></canvas>
 
 <!-- fortune one-liner overlay (hidden until tapped) -->
 <div class="fortune-backdrop" id="fortuneBackdrop" hidden></div>
@@ -595,6 +612,18 @@
     }
   };
 
+  /* receipt date · time = the moment the recipient opens the page (YYYY.MM.DD (요일) HH:MM) */
+  function renderStampTime() {
+    var el = document.getElementById('receiptDate');
+    if (!el) return;
+    try {
+      var d = new Date();
+      var days = ['일', '월', '화', '수', '목', '금', '토'];
+      function p2(n) { return (n < 10 ? '0' : '') + n; }
+      el.textContent = d.getFullYear() + '.' + p2(d.getMonth() + 1) + '.' + p2(d.getDate()) + ' (' + days[d.getDay()] + ') ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+    } catch (e) {}
+  }
+
   function renderGreeting() {
     var data = GREET[cardType] || GREET.a;
     var toEl = document.getElementById('receiptTo');
@@ -638,17 +667,35 @@
   var paper = document.getElementById('paper');
   var clip = document.getElementById('paperClip');
   var desk = document.getElementById('desk');
+  var stampEl = document.querySelector('.r-stamp');
   var ROLL_MS = 2400;
   var TEETH = 9;
   var rollTimer = 0;
+  var stampTimer = 0;
   var printing = false;
   var printRun = 0;
 
   function clearTimers() {
     if (rollTimer) { window.clearTimeout(rollTimer); rollTimer = 0; }
+    if (stampTimer) { window.clearTimeout(stampTimer); stampTimer = 0; }
   }
 
+  function resetStamp() {
+    if (stampTimer) { window.clearTimeout(stampTimer); stampTimer = 0; }
+    if (stampEl) stampEl.classList.remove('is-stamped');
+  }
+
+  /* after the slam, pin the stamp to a plain static element so it never depends on animation/transition/blend layers */
+  function lockStamp() {
+    if (stampTimer) { window.clearTimeout(stampTimer); stampTimer = 0; }
+    if (stampEl && paper.classList.contains('is-done')) stampEl.classList.add('is-stamped');
+  }
+  if (stampEl) stampEl.addEventListener('animationend', lockStamp);
+
   function startPrint() {
+    /* music starts together with the paper rolling out */
+    startMusic();
+    resetStamp();
     if (reduceMotion) {
       finishPrint();
       return;
@@ -690,6 +737,9 @@
     body.classList.remove('is-printing');
     body.classList.add('is-done');
     paper.classList.add('is-done');
+    /* slam = .18s delay + .68s; fallback lock in case animationend never fires */
+    if (stampEl) stampEl.classList.remove('is-stamped');
+    stampTimer = window.setTimeout(lockStamp, 1000);
   }
 
   function replay() {
@@ -709,56 +759,121 @@
   var btnReplay = document.getElementById('btnReplay');
   if (btnReplay) btnReplay.addEventListener('click', replay);
 
-  /* ---------------- gentle snow (canvas, behind the receipt) ---------------- */
+  /* ---------------- gentle falling snow (window-card style: backdrop layer + soft front layer) ---------------- */
   var snowC = document.getElementById('snow');
-  var sctx = snowC ? snowC.getContext('2d') : null;
-  var SW = 390, SH = 660, flakes = [], snowRaf = 0;
+  var frontC = document.getElementById('snowFront');
+  var clipEl = document.getElementById('paperClip');
+  var snowRaf = 0;
+
+  function buildSnowLayer(canvas, isFront) {
+    if (!canvas) return null;
+    var ctx = null;
+    try { ctx = canvas.getContext('2d'); } catch (e) {}
+    if (!ctx) return null;
+    return { canvas: canvas, ctx: ctx, isFront: !!isFront, w: 390, h: 660, flakes: [], pw: 0, ph: 0 };
+  }
+  var snowBack = buildSnowLayer(snowC, false);
+  var snowFront = buildSnowLayer(frontC, true);
+
+  function activeSnowLayers() {
+    var out = [];
+    if (snowBack) out.push(snowBack);
+    if (snowFront) out.push(snowFront);
+    return out;
+  }
+
   function resizeSnow() {
-    if (!snowC || !sctx) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    SW = snowC.clientWidth || 390;
-    SH = snowC.clientHeight || 660;
-    snowC.width = Math.round(SW * dpr);
-    snowC.height = Math.round(SH * dpr);
-    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = reduceMotion ? 16 : 34;
-    flakes = [];
-    for (var i = 0; i < count; i++) {
-      var r = 0.8 + Math.pow(Math.random(), 1.5) * 1.6;
-      flakes.push({
-        x: Math.random() * SW,
-        y: Math.random() * SH,
-        r: r,
-        vy: 0.14 + r * 0.16 * (0.6 + Math.random() * 0.9),
-        ph: Math.random() * Math.PI * 2,
-        sw: 0.2 + Math.random() * 0.4,
-        a: 0.22 + Math.random() * 0.4
-      });
+    var layers = activeSnowLayers();
+    for (var li = 0; li < layers.length; li++) {
+      var L = layers[li];
+      L.w = L.canvas.clientWidth || 390;
+      L.h = L.canvas.clientHeight || 660;
+      L.canvas.width = Math.round(L.w * dpr);
+      L.canvas.height = Math.round(L.h * dpr);
+      L.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var density = Math.max(1, (L.w * L.h) / (390 * 660));
+      var count;
+      if (L.isFront) count = reduceMotion ? 0 : Math.round(14 * density);
+      else count = reduceMotion ? 22 : Math.round(54 * density);
+      L.flakes = [];
+      for (var i = 0; i < count; i++) {
+        var r = 0.8 + Math.pow(Math.random(), 1.4) * 2.0;
+        var fx, fy;
+        if (L.isFront && i % 4 !== 0) {
+          /* most front flakes start along the dark edges / top band so they frame the receipt */
+          if (i % 3 === 0) { fx = Math.random() * L.w; fy = Math.random() * L.h * 0.14; }
+          else if (i % 3 === 1) { fx = Math.random() * L.w * 0.09; fy = Math.random() * L.h; }
+          else { fx = L.w - Math.random() * L.w * 0.09; fy = Math.random() * L.h; }
+        } else {
+          fx = Math.random() * L.w;
+          fy = Math.random() * L.h;
+        }
+        L.flakes.push({
+          x: fx, y: fy, r: r,
+          vy: 0.22 + r * 0.24 * (0.6 + Math.random() * 0.9),
+          ph: Math.random() * Math.PI * 2,
+          sw: 0.25 + Math.random() * 0.55,
+          a: (L.isFront ? 0.26 : 0.32) + Math.random() * 0.4
+        });
+      }
     }
   }
+
+  function fadeZones() {
+    var zones = [];
+    if (clipEl) zones.push(clipEl.getBoundingClientRect());
+    var ctl = document.getElementById('controls');
+    if (ctl) zones.push(ctl.getBoundingClientRect());
+    return zones;
+  }
+  function inAnyZone(zones, x, y, pad) {
+    for (var i = 0; i < zones.length; i++) {
+      var z = zones[i];
+      if (x >= z.left - pad && x <= z.right + pad && y >= z.top - pad && y <= z.bottom + pad) return true;
+    }
+    return false;
+  }
+
   function drawSnow() {
-    if (!sctx) return;
-    sctx.clearRect(0, 0, SW, SH);
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      sctx.beginPath();
-      sctx.fillStyle = 'rgba(255,246,226,' + f.a.toFixed(3) + ')';
-      sctx.shadowColor = 'rgba(255,224,160,0.5)';
-      sctx.shadowBlur = f.r * 2.2;
-      sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      sctx.fill();
+    var zones = fadeZones();
+    var layers = activeSnowLayers();
+    for (var li = 0; li < layers.length; li++) {
+      var L = layers[li];
+      L.ctx.clearRect(0, 0, L.w, L.h);
+      for (var i = 0; i < L.flakes.length; i++) {
+        var f = L.flakes[i];
+        /* front canvas is viewport-fixed and the rects are viewport-relative (even when the frame is scaled) */
+        var overUI = !!(L.isFront && inAnyZone(zones, f.x, f.y, f.r));
+        var alpha = overUI ? f.a * 0.14 : f.a;
+        L.ctx.beginPath();
+        L.ctx.fillStyle = 'rgba(255,253,246,' + alpha.toFixed(3) + ')';
+        if (!overUI) {
+          L.ctx.shadowColor = 'rgba(224,188,120,0.55)';
+          L.ctx.shadowBlur = f.r * 2.4;
+        } else {
+          L.ctx.shadowBlur = 0;
+        }
+        L.ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        L.ctx.fill();
+      }
+      L.ctx.shadowBlur = 0;
     }
-    sctx.shadowBlur = 0;
   }
+
   function tickSnow() {
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      f.ph += 0.006;
-      f.y += f.vy;
-      f.x += Math.sin(f.ph) * f.sw * 0.35;
-      if (f.y > SH + 8) { f.y = -8 - Math.random() * 24; f.x = Math.random() * SW; }
-      if (f.x < -8) f.x = SW + 6;
-      if (f.x > SW + 8) f.x = -6;
+    var layers = activeSnowLayers();
+    for (var li = 0; li < layers.length; li++) {
+      var L = layers[li];
+      for (var i = 0; i < L.flakes.length; i++) {
+        var f = L.flakes[i];
+        f.ph += 0.008;
+        f.y += f.vy;
+        f.x += Math.sin(f.ph) * f.sw * 0.4;
+        if (f.y > L.h + 8) { f.y = -8 - Math.random() * 24; f.x = Math.random() * L.w; }
+        if (f.x < -8) f.x = L.w + 6;
+        if (f.x > L.w + 8) f.x = -6;
+      }
     }
     drawSnow();
     snowRaf = window.requestAnimationFrame(tickSnow);
@@ -836,13 +951,15 @@
     if (btnFortune) { try { btnFortune.focus({ preventScroll: true }); } catch (e) {} }
   }
 
-  /* ---------------- Background music (fade in on first gesture, 0 -> 0.32) ---------------- */
+  /* ---------------- Background music (starts with the print; first gesture fallback if autoplay is blocked) ---------------- */
   var bgm = document.getElementById('bgm');
   var bgmToggle = document.getElementById('bgmToggle');
   var MUSIC_VOL = 0.32;
   var FADE_IN_MS = 1800;
   var musicOn = false;
+  var musicUserOff = false; /* user pressed the mute toggle: never auto-restart on later taps */
   var fadeTimer = 0;
+  var gestureBound = false;
 
   function setToggleUI(on) {
     if (!bgmToggle) return;
@@ -876,6 +993,7 @@
   function startMusic() {
     if (!bgm) return;
     if (musicOn) return;
+    if (musicUserOff) return;
     try {
       if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = 0; }
       bgm.volume = 0;
@@ -885,17 +1003,24 @@
       setToggleUI(true);
       if (p && typeof p.then === 'function') {
         p.then(function () {
-          if (musicOn) fadeVolume(0, MUSIC_VOL, FADE_IN_MS);
+          if (musicOn) {
+            fadeVolume(0, MUSIC_VOL, FADE_IN_MS);
+            detachGesture();
+          }
         }).catch(function () {
+          /* autoplay blocked (iOS/Safari): keep the gesture listeners so the first tap starts it */
           musicOn = false;
           setToggleUI(false);
+          bindGesture();
         });
       } else {
         fadeVolume(0, MUSIC_VOL, FADE_IN_MS);
+        detachGesture();
       }
     } catch (e) {
       musicOn = false;
       setToggleUI(false);
+      bindGesture();
     }
   }
 
@@ -905,8 +1030,11 @@
       if (fadeTimer) { window.clearInterval(fadeTimer); fadeTimer = 0; }
       try { bgm.pause(); } catch (e) {}
       musicOn = false;
+      musicUserOff = true;
       setToggleUI(false);
+      detachGesture();
     } else {
+      musicUserOff = false;
       try {
         var p = bgm.play();
         musicOn = true;
@@ -915,7 +1043,8 @@
         try { cur = bgm.volume; } catch (e) {}
         if (cur <= 0.01) fadeVolume(0, MUSIC_VOL, 500);
         if (p && typeof p.then === 'function') {
-          p.catch(function () { musicOn = false; setToggleUI(false); });
+          p.then(function () { if (musicOn) detachGesture(); })
+           .catch(function () { musicOn = false; setToggleUI(false); });
         }
       } catch (e) {
         musicOn = false;
@@ -936,15 +1065,30 @@
     if (ev.key === 'Escape' || ev.key === 'Esc') closeFortune();
   });
 
-  /* first gesture anywhere (except the music toggle) starts the music */
+  /* first gesture anywhere (except the music toggle) starts the music if autoplay was blocked */
+  function detachGesture() {
+    if (!gestureBound) return;
+    gestureBound = false;
+    window.removeEventListener('pointerdown', onFirstGesture, true);
+    window.removeEventListener('touchstart', onFirstGesture, true);
+    window.removeEventListener('click', onFirstGesture, true);
+    window.removeEventListener('keydown', onFirstGesture, true);
+  }
+  function bindGesture() {
+    if (gestureBound) return;
+    gestureBound = true;
+    window.addEventListener('pointerdown', onFirstGesture, true);
+    window.addEventListener('touchstart', onFirstGesture, true);
+    window.addEventListener('click', onFirstGesture, true);
+    window.addEventListener('keydown', onFirstGesture, true);
+  }
   function onFirstGesture(ev) {
     if (ev && ev.target && ev.target.closest && ev.target.closest('#bgmToggle')) return;
-    window.removeEventListener('pointerdown', onFirstGesture, true);
-    window.removeEventListener('keydown', onFirstGesture, true);
+    if (musicOn) return; /* detach only once playback is confirmed */
+    if (musicUserOff) { detachGesture(); return; }
     startMusic();
   }
-  window.addEventListener('pointerdown', onFirstGesture, true);
-  window.addEventListener('keydown', onFirstGesture, true);
+  bindGesture();
 
   window.addEventListener('resize', function () {
     fitFrame();
@@ -957,10 +1101,14 @@
     printing: function () { return printing; },
     isDone: function () { return body.classList.contains('is-done'); },
     paperHeight: function () { return paper.offsetHeight; },
-    fortunes: function () { return FORTUNES.slice(); }
+    fortunes: function () { return FORTUNES.slice(); },
+    stampLocked: function () { return !!(stampEl && stampEl.classList.contains('is-stamped')); },
+    music: function () { return { on: musicOn, userOff: musicUserOff, paused: bgm ? bgm.paused : null, time: bgm ? bgm.currentTime : 0, volume: bgm ? bgm.volume : 0, gestureBound: gestureBound }; },
+    snow: function () { return activeSnowLayers().map(function (L) { return { front: L.isFront, w: L.w, h: L.h, count: L.flakes.length }; }); }
   };
 
   renderGreeting();
+  renderStampTime();
   fitFrame();
   startSnow();
   setToggleUI(false);
@@ -970,6 +1118,7 @@
   function begin() {
     if (started) return;
     started = true;
+    renderStampTime();
     startPrint();
   }
   try {
