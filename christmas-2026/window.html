@@ -16,9 +16,9 @@
     --cranberry:#9e2f38;
     --cranberry-deep:#7f2530;
     --gold:#b48c40;
-    --ink:#24332d;
-    --ink-soft:#33443d;
-    --muted:#5e6c65;
+    --ink:#1f2d28;
+    --ink-soft:#2a3a33;
+    --muted:#56645d;
     --serif:'Noto Serif KR','Noto Serif CJK KR','Apple SD Gothic Neo',serif;
   }
   *,*::before,*::after{box-sizing:border-box;}
@@ -64,18 +64,23 @@
     border-radius:3px;
   }
 
+  /* frosted ivory vellum : café light glows through from behind */
   .letter-card{
     position:relative;
     width:304px;
     padding:11px 16px 11px;
     border-radius:14px;
-    border:1px solid rgba(180,140,64,.88);
+    border:1px solid rgba(226,196,132,.56);
     background:
-      radial-gradient(140% 100% at 20% 0%, #ffffff 0%, #fffdf8 46%, #fbf6ec 100%);
+      linear-gradient(168deg, rgba(255,249,238,.70) 0%, rgba(255,246,232,.60) 100%);
+    -webkit-backdrop-filter:blur(12px) saturate(1.08);
+    backdrop-filter:blur(12px) saturate(1.08);
     box-shadow:
-      0 18px 32px -16px rgba(18,10,4,.62),
-      0 5px 12px -8px rgba(18,10,4,.35),
-      inset 0 1px 0 rgba(255,255,255,.95);
+      0 18px 34px -16px rgba(18,10,4,.56),
+      0 4px 12px -6px rgba(18,10,4,.28),
+      0 0 0 1px rgba(255,255,255,.20),
+      inset 0 1px 0 rgba(255,255,255,.66),
+      inset 0 0 32px rgba(255,224,166,.22);
     text-align:center;
     opacity:1;
     transition:transform .9s cubic-bezier(.22,.8,.28,1), box-shadow .8s ease;
@@ -83,11 +88,11 @@
   }
   .letter-card::before{
     content:"";position:absolute;inset:4px;border-radius:10px;pointer-events:none;
-    border:1px solid rgba(180,140,64,.42);
+    border:1px solid rgba(226,196,132,.30);
   }
   .letter-card::after{
     content:"";position:absolute;inset:0;border-radius:13px;pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode:multiply;
   }
   .letter-card > *{position:relative;z-index:1;}
@@ -134,10 +139,11 @@
   body.is-cleared .letter-card{
     transform:scale(1.008);
     box-shadow:
-      0 22px 38px -16px rgba(18,10,4,.66),
-      0 6px 14px -8px rgba(18,10,4,.38),
-      0 0 0 1px rgba(255,255,255,.25),
-      inset 0 1px 0 rgba(255,255,255,.95);
+      0 22px 40px -16px rgba(18,10,4,.60),
+      0 6px 14px -8px rgba(18,10,4,.32),
+      0 0 0 1px rgba(255,255,255,.20),
+      inset 0 1px 0 rgba(255,255,255,.66),
+      inset 0 0 36px rgba(255,224,166,.26);
   }
 
   /* blurred frost layer (backdrop) – melts away with the frost */
@@ -281,16 +287,21 @@
     width:min(84vw,324px);
     padding:26px 22px 22px;
     border-radius:18px;
-    border:1px solid rgba(180,140,64,.75);
-    background:linear-gradient(170deg,#fffefb 0%,#fdf7ec 100%);
-    box-shadow:0 30px 60px -22px rgba(10,6,3,.7), 0 8px 20px -10px rgba(10,6,3,.35), inset 0 1px 0 rgba(255,255,255,.95);
+    border:1px solid rgba(214,178,104,.60);
+    background:linear-gradient(168deg, rgba(255,250,240,.72) 0%, rgba(252,244,228,.58) 100%);
+    -webkit-backdrop-filter:blur(14px) saturate(1.12);backdrop-filter:blur(14px) saturate(1.12);
+    box-shadow:
+      0 30px 60px -24px rgba(10,6,3,.62),
+      0 0 0 1px rgba(255,255,255,.28),
+      inset 0 1px 0 rgba(255,255,255,.72),
+      inset 0 0 36px rgba(255,226,168,.24);
     text-align:center;
     font-family:var(--serif);font-weight:500;font-size:15px;line-height:1.75;letter-spacing:.01em;
     color:var(--ink);
     opacity:0;transform:translate(-50%,-46%) scale(.96);
     transition:opacity .3s ease, transform .34s cubic-bezier(.22,.8,.3,1);
   }
-  .fortune__quote::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(180,140,64,.34);pointer-events:none;}
+  .fortune__quote::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(180,140,64,.30);pointer-events:none;}
   .fortune__quote[hidden],.fortune-backdrop[hidden]{display:none !important;}
   .fortune__quote.is-show{opacity:1;transform:translate(-50%,-50%) scale(1);}
   .fortune__mark{display:block;margin:0 auto 8px;color:var(--cranberry);font-size:11px;letter-spacing:.4em;text-indent:.4em;line-height:1;}
@@ -352,8 +363,8 @@
   <span class="fortune__text" id="fortuneText" aria-live="polite"></span>
 </div>
 
-<!-- background music (36s music box & piano, loops) -->
-<audio id="bgm" src="assets/xmas_music.mp3" loop preload="auto"></audio>
+<!-- background music (50s vintage jazz, loops) -->
+<audio id="bgm" src="assets/xmas_jazz_warm.mp3" loop preload="auto"></audio>
 
 <script>
 (function () {
@@ -850,7 +861,7 @@
 
   /* ---------------- Fortune one-liner ---------------- */
   var FORTUNES = [
-    '한 해의 마지막 밤,\n마음에 남은 것은 따뜻한 기억뿐이시길 바랍니다.',
+    '성탄의 밤,\n마음에 남은 것은 따뜻한 기억뿐이시길 바랍니다.',
     '새해 첫걸음은 가볍게,\n가실 길은 넓고 편하게 열려 있기를 바랍니다.',
     '올해 애쓰신 시간들이 내년에는\n반드시 좋은 소식으로 돌아올 것입니다.',
     '날씨가 추워도 마음만은\n늘 따뜻한 겨울 보내시길 바랍니다.',

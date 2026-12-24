@@ -16,9 +16,9 @@
     --cranberry:#9e2f38;
     --cranberry-deep:#7f2530;
     --gold:#b48c40;
-    --ink:#24332d;
-    --ink-soft:#33443d;
-    --muted:#5e6c65;
+    --ink:#1f2d28;
+    --ink-soft:#2a3932;
+    --muted:#56645d;
     --serif:'Noto Serif KR','Noto Serif CJK KR','Apple SD Gothic Neo',serif;
   }
   *,*::before,*::after{box-sizing:border-box;}
@@ -46,6 +46,19 @@
     transform-origin:center center;
     overflow:hidden;
     background:linear-gradient(180deg, #e5dcce 0%, #e9e0d7 60%, #e9e0d7 100%);
+  }
+  /* soft champagne light behind the letter so the frosted layer has something to diffuse */
+  .ambient{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(46% 30% at 18% 20%, rgba(255,250,238,.62) 0%, rgba(255,250,238,0) 100%),
+      radial-gradient(40% 26% at 86% 26%, rgba(255,236,200,.42) 0%, rgba(255,236,200,0) 100%),
+      radial-gradient(52% 32% at 24% 66%, rgba(255,232,192,.40) 0%, rgba(255,232,192,0) 100%),
+      radial-gradient(46% 30% at 82% 74%, rgba(255,244,224,.50) 0%, rgba(255,244,224,0) 100%),
+      radial-gradient(circle at 8% 46%, rgba(255,226,176,.42) 0, rgba(255,226,176,0) 16px),
+      radial-gradient(circle at 93% 43%, rgba(255,236,204,.46) 0, rgba(255,236,204,0) 18px),
+      radial-gradient(circle at 12% 83%, rgba(255,220,168,.36) 0, rgba(255,220,168,0) 14px),
+      radial-gradient(circle at 89% 86%, rgba(255,232,190,.38) 0, rgba(255,232,190,0) 15px);
   }
 
   /* ---------- the snowglobe (photo) : 390 x 520 ---------- */
@@ -108,18 +121,22 @@
   }
   .globe-name.is-on{opacity:1;}
 
-  /* ---------- letter card (rises once the snow settles) ---------- */
+  /* ---------- letter card (rises once the snow settles) : frosted parchment ---------- */
   .letter-card{
     position:absolute;left:27px;top:238px;width:336px;
     padding:14px 20px 14px;
-    border-radius:18px;
-    border:1px solid rgba(180,140,64,.88);
+    border-radius:20px;
+    border:1px solid rgba(196,163,102,.36);
     background:
-      radial-gradient(140% 100% at 20% 0%, #ffffff 0%, #fffdf8 46%, #fbf6ec 100%);
+      linear-gradient(172deg, rgba(255,252,246,.62) 0%, rgba(248,243,234,.48) 100%);
+    -webkit-backdrop-filter:blur(10px) saturate(1.05);
+    backdrop-filter:blur(10px) saturate(1.05);
     box-shadow:
-      0 24px 42px -22px rgba(74,50,26,.55),
-      0 8px 18px -12px rgba(74,50,26,.35),
-      inset 0 1px 0 rgba(255,255,255,.95);
+      0 16px 34px -26px rgba(120,92,60,.42),
+      0 0 26px 8px rgba(244,237,226,.52),
+      0 0 0 1px rgba(255,255,255,.22),
+      inset 0 1px 0 rgba(255,255,255,.70),
+      inset 0 0 38px rgba(255,244,220,.34);
     text-align:center;
     opacity:0;transform:translateY(28px) scale(.972);
     pointer-events:none;
@@ -127,10 +144,10 @@
     z-index:5;
   }
   body.is-open .letter-card{opacity:1;transform:none;pointer-events:auto;}
-  .letter-card::before{content:"";position:absolute;inset:5px;border-radius:13px;pointer-events:none;border:1px solid rgba(180,140,64,.42);}
+  .letter-card::before{content:"";position:absolute;inset:5px;border-radius:15px;pointer-events:none;border:1px solid rgba(196,163,102,.26);}
   .letter-card::after{
-    content:"";position:absolute;inset:0;border-radius:17px;pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    content:"";position:absolute;inset:0;border-radius:19px;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode:multiply;
   }
   .letter-card > *{position:relative;z-index:1;}
@@ -240,16 +257,21 @@
     width:min(84vw,324px);
     padding:26px 22px 22px;
     border-radius:18px;
-    border:1px solid rgba(180,140,64,.75);
-    background:linear-gradient(170deg,#fffefb 0%,#fdf7ec 100%);
-    box-shadow:0 30px 60px -22px rgba(70,44,30,.55), 0 8px 20px -10px rgba(70,44,30,.25), inset 0 1px 0 rgba(255,255,255,.95);
+    border:1px solid rgba(214,178,104,.60);
+    background:linear-gradient(168deg, rgba(255,250,240,.72) 0%, rgba(252,244,228,.58) 100%);
+    -webkit-backdrop-filter:blur(14px) saturate(1.12);backdrop-filter:blur(14px) saturate(1.12);
+    box-shadow:
+      0 30px 60px -24px rgba(70,44,30,.50),
+      0 0 0 1px rgba(255,255,255,.28),
+      inset 0 1px 0 rgba(255,255,255,.72),
+      inset 0 0 36px rgba(255,226,168,.24);
     text-align:center;
     font-family:var(--serif);font-weight:500;font-size:15px;line-height:1.75;letter-spacing:.01em;
     color:var(--ink);
     opacity:0;transform:translate(-50%,-46%) scale(.96);
     transition:opacity .3s ease, transform .34s cubic-bezier(.22,.8,.3,1);
   }
-  .fortune__quote::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(180,140,64,.34);pointer-events:none;}
+  .fortune__quote::before{content:"";position:absolute;inset:5px;border-radius:13px;border:1px solid rgba(180,140,64,.30);pointer-events:none;}
   .fortune__quote[hidden],.fortune-backdrop[hidden]{display:none !important;}
   .fortune__quote.is-show{opacity:1;transform:translate(-50%,-50%) scale(1);}
   .fortune__mark{display:block;margin:0 auto 8px;color:var(--cranberry);font-size:11px;letter-spacing:.4em;text-indent:.4em;line-height:1;}
@@ -274,6 +296,8 @@
 <body>
 
 <div class="frame" id="frame">
+
+  <div class="ambient" aria-hidden="true"></div>
 
   <div class="diorama-pos" id="dioramaPos">
     <div class="diorama" id="diorama" role="button" tabindex="0" aria-label="스노우볼을 흔들어 편지 열기">
@@ -309,8 +333,8 @@
   <span class="fortune__text" id="fortuneText" aria-live="polite"></span>
 </div>
 
-<!-- background music (36s music box & piano, loops) -->
-<audio id="bgm" src="assets/xmas_music.mp3" loop preload="auto"></audio>
+<!-- background music (50s vintage jazz, loops) -->
+<audio id="bgm" src="assets/xmas_jazz_warm.mp3" loop preload="auto"></audio>
 
 <script>
 (function () {
@@ -747,7 +771,7 @@
 
   /* ---------------- Fortune one-liner ---------------- */
   var FORTUNES = [
-    '한 해의 마지막 밤,\n마음에 남은 것은 따뜻한 기억뿐이시길 바랍니다.',
+    '성탄의 밤,\n마음에 남은 것은 따뜻한 기억뿐이시길 바랍니다.',
     '새해 첫걸음은 가볍게,\n가실 길은 넓고 편하게 열려 있기를 바랍니다.',
     '올해 애쓰신 시간들이 내년에는\n반드시 좋은 소식으로 돌아올 것입니다.',
     '날씨가 추워도 마음만은\n늘 따뜻한 겨울 보내시길 바랍니다.',
