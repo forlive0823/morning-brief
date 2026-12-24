@@ -817,6 +817,8 @@
     paperShakeTimer = 0;
     if (!clip) return;
     if (reduceMotion) { settlePaperShake(); return; }
+    /* v10.1 : one safe haptic tick on the exact frame the paper shake starts (Android only; silently ignored elsewhere) */
+    try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(55); } catch (e) {}
     clip.classList.remove('is-shaking');
     clip.style.animation = 'none';
     clip.style.transform = 'none';
