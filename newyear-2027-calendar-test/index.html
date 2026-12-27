@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<!--
+  진짜 옛날 일력 v2 · 인터랙티브 (2027 신년 고객용 카드)
+  · 뜯기 : 2026.12.31 장을 손가락으로 끌어 당기거나(아래·우하단 말린 모서리 → 왼쪽 아래로)
+           하단 버튼(↙ 12월 31일 장을 뜯어 2027년 첫 장 열기)을 탭 → 절취선을 따라 뜯겨 2027.1.1 장이 열림
+  · 소리 : 실제 종이 찢는 녹음(CC0, BigSoundBank #0018 「Torn Paper #1」@Joseph SARDIN, 1.185초 트림) tear_paper.mp3
+           재생 실패 시 같은 녹음(AudioContext 버퍼) → 그래도 안 되면 다층 Web Audio 합성으로 자동 대체
+  · 파라미터 : ?to=이름 (기본 TO. 소중한 분께) / ?t=c (편한 말) / ?state=after (검수용 완료 상태)
+  · 파일 : tear_paper.mp3 · tex_ink_blue.png · tex_ink_red.png · og_calendar_v2.png
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>2027년 첫 장을 뜯어 보세요 · 진짜 옛날 일력</title>
+<meta name="description" content="손가락으로 12월 31일 장을 뜯어 새해 첫날을 열어 보세요.">
+<meta name="theme-color" content="#e8dabf">
+
+<!-- Open Graph (KakaoTalk preview) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="진짜 옛날 일력 · 2027">
+<meta property="og:title" content="2027년 첫 장을 뜯어 보세요">
+<meta property="og:description" content="손가락으로 12월 31일 장을 뜯어 새해 첫날을 열어 보세요.">
+<meta property="og:image" content="https://forlive0823.github.io/morning-brief/newyear-2027-calendar-test/og_calendar_v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="진짜 옛날 일력 2026년 12월 31일 장 — 2027년 첫 장을 뜯어 보세요">
+<meta property="og:url" content="https://forlive0823.github.io/morning-brief/newyear-2027-calendar-test/">
+<meta property="og:locale" content="ko_KR">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027년 첫 장을 뜯어 보세요">
+<meta name="twitter:description" content="손가락으로 12월 31일 장을 뜯어 새해 첫날을 열어 보세요.">
+<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/newyear-2027-calendar-test/og_calendar_v2.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%93%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;0,900;1,700;1,800&family=Noto+Sans+KR:wght@500;600;700;800;900&family=Noto+Serif+KR:wght@600;700;800;900&family=Nanum+Pen+Script&display=swap">
+<style>
+  :root{
+    --pad-l:40px; --pad-t:74px; --pad-w:310px; --pad-h:470px;
+
+    --paper:#faf6ea;
+    --paper-deep:#f2ebd8;
+    --tape:#8ad0bc;
+    --tape-ink:#166f4a;
+    --memo-line:rgba(92,84,70,.56);
+    --pen:#223850;
+  }
+  /* 상태별 잉크 팔레트: 뜯기 전(12/31, 목) = 딥 블루 / 뜯은 후(1/1, 금·신정) = 일력 빨강
+     — 뜯기는 복제 시트도 같은 팔레트를 쓰도록 시트 자체에 둡니다 */
+  .sheet--dec, .torn-piece{
+    --ink:#1f5aa8;
+    --ink-deep:#143c78;
+    --ink-soft:rgba(31,90,168,.62);
+    --num-a:#3c80cf;
+    --num-b:#1a4b97;
+    --tex:url("tex_ink_blue.png");
+    --ghost:#cf3b3b;
+  }
+  .sheet--jan{
+    --ink:#d12525;
+    --ink-deep:#a81a1a;
+    --ink-soft:rgba(209,37,37,.66);
+    --num-a:#e53b31;
+    --num-b:#c32020;
+    --tex:url("tex_ink_red.png");
+    --ghost:transparent;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;background:#221a10;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;}
+  body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+
+  /* ── 화면에 맞춰 390×660 일력판을 가운데 정렬·비율 유지 ── */
+  .viewport{
+    position:fixed;left:0;top:0;right:0;bottom:0;height:100vh;height:100dvh;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:radial-gradient(120% 92% at 50% 44%, #2b2115 0%, #221a10 60%, #17110a 100%);
+    padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+    touch-action:none;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+  }
+  #safeProbe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+  .stage{
+    position:relative;width:390px;height:660px;flex:none;overflow:hidden;
+    font-family:'Noto Sans KR',sans-serif;color:#1f5aa8;
+    isolation:isolate;
+    transform:scale(var(--s,1));transform-origin:center center;
+    touch-action:none;
+  }
+
+  /* ═══════════════ 벽면 ═══════════════ */
+  .wall{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(125% 88% at 10% -8%, rgba(255,251,238,.95) 0%, rgba(255,251,238,0) 56%),
+      linear-gradient(162deg, #f0e6d1 0%, #e8dabf 46%, #dbcaa9 100%);
+  }
+  .wall-stripes{
+    position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background:
+      repeating-linear-gradient(90deg, rgba(150,124,88,.07) 0 1px, rgba(150,124,88,0) 1px 13px),
+      repeating-linear-gradient(0deg, rgba(150,124,88,.035) 0 1px, rgba(150,124,88,0) 1px 13px);
+  }
+  .tex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .wall-tex{mix-blend-mode:multiply;opacity:.42;}
+  .wall-light{
+    position:absolute;inset:-12%;pointer-events:none;mix-blend-mode:screen;
+    background:
+      linear-gradient(114deg, rgba(255,247,226,0) 26%, rgba(255,247,226,.42) 44%, rgba(255,247,226,.06) 60%, rgba(255,247,226,0) 70%),
+      radial-gradient(60% 42% at 82% 104%, rgba(255,240,210,.35) 0%, rgba(255,240,210,0) 70%);
+  }
+  .wall-vig{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(118% 96% at 50% 42%, rgba(70,46,16,0) 56%, rgba(70,46,16,.32) 100%),
+      linear-gradient(180deg, rgba(255,245,225,.10) 0%, rgba(255,245,225,0) 16%);
+  }
+
+  /* ═══════════════ 못 · 쇠사슬 ═══════════════ */
+  .hang{position:absolute;inset:0;width:390px;height:660px;z-index:20;pointer-events:none;overflow:visible;}
+  .link{fill:none;stroke:#8b8780;stroke-width:.95;}
+  .link--b{stroke:#bdb9ae;stroke-width:1.05;}
+  .link--hl{stroke:#f4f1e8;stroke-width:.45;}
+
+  /* ═══════════════ 일력 패드 ═══════════════ */
+  .pad{
+    position:absolute;left:var(--pad-l);top:var(--pad-t);width:var(--pad-w);height:var(--pad-h);
+    z-index:5;
+  }
+  .pad-shadow{
+    position:absolute;left:-4px;top:2px;right:-4px;bottom:-4px;z-index:0;
+    background:linear-gradient(180deg, rgba(86,62,30,.34), rgba(86,62,30,.4));
+    filter:blur(12px);transform:translate(11px,16px);
+    border-radius:6px;
+  }
+  .pad-glow{ /* 오른쪽 위에서 비치는 빛으로 벽에 생기는 부드러운 밝은 테 */
+    position:absolute;left:-16px;top:-12px;right:-26px;bottom:-18px;z-index:0;
+    background:radial-gradient(60% 50% at 20% 20%, rgba(255,250,235,.5) 0%, rgba(255,250,235,0) 70%);
+    filter:blur(8px);pointer-events:none;
+  }
+
+  .stack{position:absolute;inset:0;border-radius:2px 2px 4px 4px;}
+  .stack--3{transform:translate(6px,6px);background:linear-gradient(180deg,#c8b999,#a99674);
+            box-shadow:6px 10px 16px rgba(84,60,28,.30), 1px 2px 3px rgba(84,60,28,.25);}
+  .stack--2{transform:translate(4px,4px);background:linear-gradient(180deg,#e6dcc4,#d0c2a2);}
+  .stack--1{transform:translate(2px,2px);background:linear-gradient(180deg,#f4eedd,#e4d9bf);}
+  /* 종이 묶음 옆면(오른쪽·아래) 결 */
+  .stack--2::after,.stack--1::after,.stack--3::after{
+    content:"";position:absolute;right:0;top:3px;bottom:3px;width:1.2px;
+    background:repeating-linear-gradient(180deg, rgba(120,98,62,.35) 0 1px, rgba(255,255,255,.18) 1px 2.6px);
+  }
+
+  /* ── 일력 장 공통 ── */
+  .sheet{
+    position:absolute;inset:0;border-radius:2px 2px 4px 4px;overflow:hidden;
+    background:
+      radial-gradient(120% 66% at 18% 0%, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 54%),
+      linear-gradient(178deg, #fcf9f0 0%, #f9f5e7 52%, #f4eedc 100%);
+    box-shadow:
+      inset -1.2px 0 1.4px rgba(120,92,50,.20),
+      inset 1px 1px 0 rgba(255,255,255,.62),
+      1px 2px 3px rgba(80,56,24,.22);
+    z-index:2;
+  }
+  .sheet::before{ /* 가로 섬유결 */
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:
+      repeating-linear-gradient(0deg, rgba(140,110,66,.035) 0 1px, rgba(140,110,66,0) 1px 3px),
+      repeating-linear-gradient(90deg, rgba(140,110,66,.022) 0 1px, rgba(140,110,66,0) 1px 5px);
+  }
+  .grain{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;opacity:.5;pointer-events:none;}
+
+  /* 절취선 (뜯기 전) */
+  .perf{
+    position:absolute;left:0;right:0;top:30px;height:1px;z-index:4;
+    background:repeating-linear-gradient(90deg, rgba(84,96,98,.50) 0 2.2px, rgba(84,96,98,0) 2.2px 5.2px);
+  }
+  .perf::before,.perf::after{
+    content:"";position:absolute;top:-1.2px;width:3.4px;height:3.4px;border-radius:50%;
+    background:radial-gradient(circle at 50% 45%, rgba(86,80,66,.46) 0%, rgba(86,80,66,.22) 55%, rgba(86,80,66,0) 100%);
+  }
+  .perf::before{left:5px;}
+  .perf::after{right:5px;}
+
+  /* 상단 3단 정보줄 */
+  .info{
+    position:absolute;left:16px;right:16px;top:42px;height:86px;
+    display:flex;justify-content:space-between;align-items:flex-start;
+  }
+  .badge{
+    width:58px;height:50px;margin-top:5px;flex:none;
+    border:2px solid var(--ink);border-radius:7px;overflow:hidden;
+    background:rgba(255,253,246,.86);
+    display:flex;flex-direction:column;
+  }
+  .badge-num{
+    flex:1;display:flex;align-items:center;justify-content:center;
+    font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:28px;line-height:1;
+    color:var(--ink);padding-top:0;
+  }
+  .badge-num[data-len="2"]{font-size:24px;letter-spacing:.01em;}
+  .badge-num--ko{font-size:22.5px;padding-top:0;}
+  .badge-band{
+    height:16px;flex:none;background:var(--ink);color:#fffdf6;
+    font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:8.2px;line-height:16px;
+    letter-spacing:.2em;text-indent:.2em;text-align:center;
+  }
+
+  /* 가운데 미니 달력 */
+  .minical{
+    width:116px;flex:none;padding:3px 4px 3.5px;
+    border:1.2px solid var(--ink);border-radius:2.6px;
+    background:rgba(255,253,246,.55);
+  }
+  .mc-title{display:flex;justify-content:center;align-items:baseline;gap:3px;height:10px;line-height:1;margin-bottom:2.2px;}
+  .mc-year{font:600 5.8px/1 'Noto Sans KR',sans-serif;letter-spacing:.01em;color:var(--ink);}
+  .mc-month{font:900 8.8px/1 'Noto Sans KR',sans-serif;color:var(--ink);}
+  .mc-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+  .mc-dow{
+    font:700 6.1px/1 'Noto Sans KR',sans-serif;color:var(--ink);text-align:center;
+    padding-bottom:1.8px;border-bottom:.8px solid var(--ink-soft);margin-bottom:1.2px;
+  }
+  .mc-d{
+    height:9.3px;display:flex;align-items:center;justify-content:center;
+    font:600 6.3px/1 'Noto Sans KR',sans-serif;color:var(--ink);
+  }
+  .mc-d[data-cir="1"] b{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:8.3px;height:8.3px;border-radius:50%;
+    background:var(--ink);color:#fffdf6;font-weight:700;font-size:6px;
+  }
+
+  /* 음력 · 간지 줄 */
+  .lunar{position:absolute;left:0;right:0;top:131px;text-align:center;}
+  .lunar-hanja{
+    font-family:'Noto Serif KR',serif;font-weight:700;font-size:13.8px;line-height:1.15;
+    color:var(--ink);letter-spacing:.015em;white-space:nowrap;
+  }
+  .lunar-hanja .num{font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:12.6px;letter-spacing:0;}
+  .lunar-hanja .daybox{
+    display:inline-block;border:1px solid var(--ink);border-radius:2.4px;
+    padding:0 1.4px 0 1.8px;margin-left:2px;font-size:11.2px;line-height:1.08;
+    transform:translateY(-1px);
+  }
+  .lunar-ko{
+    margin-top:3px;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:7.3px;line-height:1.1;
+    letter-spacing:.16em;text-indent:.16em;color:var(--ink);opacity:.86;
+  }
+
+  /* 거대한 클래식 숫자 */
+  .daywrap{
+    position:absolute;left:0;right:0;top:163px;height:184px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ghost{
+    position:absolute;left:50%;top:calc(50% - 22px);
+    font-family:'Playfair Display',serif;font-weight:900;line-height:1;
+    font-size:268px;color:var(--ghost);
+    transform:translate(-34%,-50%) rotate(-1.5deg);
+    filter:blur(.45px);opacity:.105;mix-blend-mode:multiply;
+    letter-spacing:0;white-space:nowrap;
+  }
+  .daynum{
+    position:relative;
+    font-family:'Playfair Display',serif;font-weight:900;line-height:1;
+    white-space:nowrap;letter-spacing:-.012em;
+    background-image:var(--tex), linear-gradient(178deg, var(--num-a) 0%, var(--num-b) 100%);
+    background-size:210px 210px, 100% 100%;
+    background-blend-mode:multiply, normal;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 .8px 0 rgba(255,255,255,.55)) drop-shadow(0 1.6px 1.6px rgba(70,50,25,.18));
+  }
+  .daynum--31{font-size:300px;transform:translateY(-54px);}
+  .daynum--1{font-size:300px;transform:translateY(-42px);}
+
+  /* MEMO 줄칸 */
+  .memo{position:absolute;left:20px;right:20px;top:347px;}
+  .memo-label{
+    display:inline-block;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:10.6px;line-height:1;
+    letter-spacing:.035em;color:#2a2926;padding-bottom:1.1px;border-bottom:1.7px solid #2a2926;
+  }
+  .memo-lines{margin-top:8px;}
+  .memo-row{
+    height:15.1px;border-bottom:1px solid var(--memo-line);
+    display:flex;align-items:flex-end;padding:0 5px 1.4px;
+  }
+  .memo-row--sign{justify-content:flex-end;}
+  .memo-text{
+    font-family:'Nanum Pen Script',cursive;font-size:15.6px;line-height:13.8px;
+    color:var(--pen);white-space:nowrap;letter-spacing:0;
+  }
+
+  /* ── 뜯기 전: 우하단 모서리 말림 + 뒷장 빨간 1 JAN 귀퉁이 ── */
+  .corner-next{
+    position:absolute;right:0;bottom:0;width:58px;height:58px;z-index:3;
+    clip-path:path('M58 0 Q24 26 0 58 L58 58 Z');
+    background:linear-gradient(168deg,#fdfaf2 0%,#f8f2e2 60%,#efe6d0 100%);
+  }
+  .cn-badge{
+    position:absolute;right:1px;bottom:1px;width:43px;height:40px;
+    border:1.6px solid #d12525;border-radius:5px;background:#fffdf6;overflow:hidden;
+    display:flex;flex-direction:column;transform:rotate(-3deg);
+  }
+  .cn-num{
+    flex:1;display:flex;align-items:center;justify-content:center;
+    font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:21px;line-height:1;color:#d12525;
+  }
+  .cn-band{
+    height:12px;flex:none;background:#d12525;color:#fffdf6;
+    font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:6.1px;line-height:12px;
+    letter-spacing:.18em;text-indent:.18em;text-align:center;
+  }
+  .cn-shadow{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(135deg, rgba(64,40,14,0) 44%, rgba(64,40,14,.34) 50%, rgba(64,40,14,.14) 62%, rgba(64,40,14,0) 80%);
+  }
+  .corner-fold{
+    position:absolute;right:0;bottom:0;width:58px;height:58px;z-index:5;
+    filter:drop-shadow(-2.4px 3px 3.4px rgba(70,44,14,.45));
+  }
+  .corner-fold i{
+    position:absolute;inset:0;display:block;
+    clip-path:path('M0 0 H58 Q24 26 0 58 Z');
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,0) 30%),
+      linear-gradient(135deg, rgba(110,80,45,0) 40%, rgba(110,80,45,.30) 49%, rgba(255,255,255,.42) 51%, rgba(255,255,255,0) 62%),
+      linear-gradient(318deg, #fffdf7 0%, #f7f0df 34%, #ebe1c8 68%, #d6c7a6 100%);
+  }
+
+  /* ── 뜯은 후: 상단 절취선 아래 뜯긴 종이 찌꺼기 ── */
+  .fringe{
+    position:absolute;left:0;top:24px;width:var(--pad-w);height:26px;z-index:8;pointer-events:none;
+    filter:drop-shadow(0 2.2px 1.4px rgba(86,62,30,.34));
+    display:none;
+  }
+  .fringe svg{display:block;width:100%;height:100%;overflow:visible;}
+  .fbit{position:absolute;z-index:7;pointer-events:none;display:none;}
+
+  /* ═══════════════ 상단 초록 무늬 종이테이프 ═══════════════ */
+  .tape{
+    position:absolute;left:-3px;top:0;width:316px;height:29px;z-index:10;
+    background-color:#8ad0bc;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.44) 0 1px, rgba(255,255,255,0) 1px 4.2px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.44) 0 1px, rgba(255,255,255,0) 1px 4.2px),
+      repeating-linear-gradient(45deg, rgba(14,96,72,.13) 0 1.4px, rgba(14,96,72,0) 1.4px 8.4px),
+      linear-gradient(180deg, #9cdac7 0%, #88cfba 52%, #79c2ab 100%);
+    box-shadow:0 1px 2px rgba(40,28,12,.25), inset 0 1px 0 rgba(255,255,255,.36);
+  }
+  .tape-title{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:800;font-size:17.4px;
+    letter-spacing:.035em;color:var(--tape-ink);padding-bottom:2px;padding-left:2px;
+    text-shadow:0 .6px 0 rgba(255,255,255,.38), 0 -.5px 0 rgba(8,54,36,.28);
+  }
+  .hole{
+    position:absolute;top:9px;width:10.4px;height:10.4px;border-radius:50%;z-index:11;
+    background:radial-gradient(circle at 50% 44%, #231a10 0%, #392d20 52%, #6d5f4c 88%, #a3927b 100%);
+    box-shadow:0 0 0 1px rgba(36,88,70,.42), inset 0 1.2px 1.6px rgba(0,0,0,.72), 0 .8px 0 rgba(255,255,255,.34);
+  }
+  .hole--l{left:21.4px;}
+  .hole--r{right:21.4px;}
+  .tape-shade{
+    position:absolute;left:0;right:0;top:27px;height:6px;z-index:9;pointer-events:none;
+    background:linear-gradient(180deg, rgba(64,52,32,.20) 0%, rgba(64,52,32,.07) 45%, rgba(64,52,32,0) 100%);
+  }
+
+  /* ═══════════════ 하단 안내 pill (버튼) ═══════════════ */
+  .pill{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    display:none;align-items:center;gap:7px;white-space:nowrap;
+    height:32px;padding:0 17px 0 15px;border-radius:999px;z-index:30;
+    font-family:'Noto Sans KR',sans-serif;font-weight:600;font-size:11.4px;letter-spacing:.005em;
+    color:#fbf3e2;
+    background:linear-gradient(180deg,#27405a 0%,#1a2c41 100%);
+    border:1px solid rgba(255,236,202,.30);
+    box-shadow:0 8px 16px -6px rgba(30,20,6,.5), inset 0 1px 0 rgba(255,240,214,.18);
+    -webkit-appearance:none;appearance:none;cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pill:active{transform:translateX(-50%) scale(.965);}
+  .pill:focus-visible{outline:2px solid #ffe9bd;outline-offset:2px;}
+  .pill .ar{font-size:13px;line-height:1;letter-spacing:0;transform:translateY(-.5px);}
+  .pill--after{padding:0 19px 0 16px;letter-spacing:.06em;}
+
+  /* ═══════════════ 상태 전환 ═══════════════ */
+  .sheet--jan{display:none;z-index:1;}
+  body[data-state="before"] .pill--before{display:flex;}
+  body[data-state="after"] .sheet--dec{display:none;}
+  body[data-state="after"] .sheet--jan{display:block;}
+  body[data-state="after"] .tape-shade{display:none;}
+  body[data-state="after"] .fringe{display:block;}
+  body[data-state="after"] .fbit{display:block;}
+  body[data-state="after"].is-settled .pill--after{display:flex;animation:pillIn .34s ease-out both;}
+  @keyframes pillIn{from{opacity:0;transform:translateX(-50%) translateY(6px);}to{opacity:1;transform:translateX(-50%);}}
+
+  /* ── 뜯기 인터랙션 레이어 ── */
+  .tear-wrap{
+    position:absolute;inset:0;z-index:3;display:none;pointer-events:none;
+    transform-origin:100% 30px;will-change:transform;
+  }
+  .torn-piece{position:absolute;inset:0;transform-origin:50% 0%;pointer-events:none;will-change:transform,clip-path;}
+  .sheet--dec{transform-origin:50% 0%;}
+  body[data-state="tearing"] .tear-wrap,
+  body.is-falling .tear-wrap{display:block;}
+  body[data-state="tearing"] .sheet--jan,
+  body[data-state="tearing"] .fringe{display:block;}
+  body[data-state="tearing"] .tape-shade{display:none;}
+  body[data-state="tearing"] .pill{display:none;}
+  body[data-state="tearing"] .sheet--dec > .grain{display:none;}   /* 매 프레임 클리핑 성능: 정지 시 복원 */
+  body[data-state="tearing"] .corner-fold,
+  body[data-state="tearing"] .corner-next{display:none;}           /* 잡아 당기면 말린 모서리가 펴짐 */
+  .fringe{will-change:clip-path;}
+
+  /* ── 다시 뜯기 리셋 크로스페이드 ── */
+  body[data-state="resetting"] .sheet--dec{display:block;}
+  body[data-state="resetting"] .sheet--jan{display:block;}
+  body[data-state="resetting"] .fringe{display:block;}
+  body[data-state="resetting"] .fbit{display:block;}
+  body[data-state="resetting"] .tape-shade{display:none;}
+  body[data-state="resetting"] .pill{display:none;}
+
+  /* ── 만년필 필기 등장 ── */
+  .pen-ch{opacity:0;transition:opacity .115s linear;}
+  .pen-ch.is-on{opacity:1;}
+</style>
+</head>
+<body data-state="before">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 벽면 플라스터(벽지) 질감 -->
+    <filter id="wallNoise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.31  0 0 0 0 0.18  0.9 0 0 0 -0.32"/>
+    </filter>
+    <!-- 갱지(종이) 그레인 -->
+    <filter id="paperGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.46  0 0 0 0 0.36  0 0 0 0 0.21  0.78 0 0 0 -0.34"/>
+    </filter>
+    <filter id="blur1"><feGaussianBlur stdDeviation="1.1"/></filter>
+    <filter id="blur2"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <radialGradient id="nailGrad" cx="36%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#dcdbd5"/>
+      <stop offset=".62" stop-color="#a3a19a"/><stop offset=".9" stop-color="#6c6a63"/>
+      <stop offset="1" stop-color="#504e49"/>
+    </radialGradient>
+    <linearGradient id="fringeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfbf4"/><stop offset=".55" stop-color="#f4eedd"/><stop offset="1" stop-color="#e5dbc2"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="viewport" id="viewport">
+  <div id="safeProbe" aria-hidden="true"></div>
+<main class="stage" id="stage" aria-label="2026년 마지막 일력 뜯기 새해 카드 v2 — 레트로 일력">
+  <!-- 벽 -->
+  <div class="wall"></div>
+  <div class="wall-stripes"></div>
+  <svg class="tex wall-tex" aria-hidden="true"><rect width="100%" height="100%" filter="url(#wallNoise)"/></svg>
+  <div class="wall-light"></div>
+  <div class="wall-vig"></div>
+
+  <!-- 일력 패드 -->
+  <div class="pad">
+    <div class="pad-glow"></div>
+    <div class="pad-shadow"></div>
+    <div class="stack stack--3"></div>
+    <div class="stack stack--2"></div>
+    <div class="stack stack--1"></div>
+
+    <!-- ─────────── 뜯기 전: 2026. 12. 31 목요일 (병오년) ─────────── -->
+    <section class="sheet sheet--dec" aria-label="2026년 12월 31일 목요일">
+      <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paperGrain)"/></svg>
+      <div class="perf"></div>
+
+      <div class="info">
+        <div class="badge badge--month">
+          <span class="badge-num" data-len="2">12</span>
+          <span class="badge-band">DEC</span>
+        </div>
+        <div class="minical" data-y="2026" data-m="12" data-ganji="丙午" data-target="31">
+          <div class="mc-title"><span class="mc-year"></span><span class="mc-month"></span></div>
+          <div class="mc-grid"></div>
+        </div>
+        <div class="badge badge--dow">
+          <span class="badge-num badge-num--ko">목</span>
+          <span class="badge-band">THU</span>
+        </div>
+      </div>
+
+      <div class="lunar">
+        <div class="lunar-hanja">陰大 <span class="num">11</span>月 <span class="num">23</span>日 己卯 <span class="daybox">日</span></div>
+        <div class="lunar-ko">병오년 음력 11월 23일 · 기묘일</div>
+      </div>
+
+      <div class="daywrap">
+        <span class="ghost" aria-hidden="true">1</span>
+        <span class="daynum daynum--31">31</span>
+      </div>
+
+      <div class="memo">
+        <div class="memo-label">MEMO</div>
+        <div class="memo-lines">
+          <div class="memo-row"><span class="memo-text">TO. <span class="to-name">최윤정고객님</span></span></div>
+          <div class="memo-row"></div>
+          <div class="memo-row"></div>
+          <div class="memo-row"></div>
+          <div class="memo-row"></div>
+          <div class="memo-row"></div>
+        </div>
+      </div>
+
+      <!-- 말려 올라간 모서리 아래로 비치는 2027 첫 장(빨간 1 JAN) -->
+      <div class="corner-next" aria-hidden="true">
+        <div class="cn-badge"><span class="cn-num">1</span><span class="cn-band">JAN</span></div>
+        <div class="cn-shadow"></div>
+      </div>
+      <div class="corner-fold" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- ─────────── 뜯은 후: 2027. 1. 1 금요일 · 신정 (정미년 신정) ─────────── -->
+    <section class="sheet sheet--jan" aria-label="2027년 1월 1일 금요일 신정">
+      <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paperGrain)"/></svg>
+
+      <div class="info">
+        <div class="badge badge--month">
+          <span class="badge-num">1</span>
+          <span class="badge-band">JAN</span>
+        </div>
+        <div class="minical" data-y="2027" data-m="1" data-ganji="丁未" data-target="1">
+          <div class="mc-title"><span class="mc-year"></span><span class="mc-month"></span></div>
+          <div class="mc-grid"></div>
+        </div>
+        <div class="badge badge--dow">
+          <span class="badge-num badge-num--ko">금</span>
+          <span class="badge-band">FRI</span>
+        </div>
+      </div>
+
+      <div class="lunar">
+        <div class="lunar-hanja">陰大 <span class="num">11</span>月 <span class="num">24</span>日 庚辰 <span class="daybox">日</span></div>
+        <div class="lunar-ko">병오년 음력 11월 24일 · 경진일</div>
+      </div>
+
+      <div class="daywrap">
+        <span class="daynum daynum--1">1</span>
+      </div>
+
+      <div class="memo">
+        <div class="memo-label">MEMO</div>
+        <div class="memo-lines">
+          <div class="memo-row"><span class="memo-text">TO. <span class="to-name">최윤정고객님</span></span></div>
+          <div class="memo-row"><span class="memo-text">2026년의 마지막 장을 함께 넘겨 주셔서 감사했습니다.</span></div>
+          <div class="memo-row"><span class="memo-text">새해 첫날부터 좋은 일만 가득하시길 바랍니다.</span></div>
+          <div class="memo-row memo-row--sign"><span class="memo-text">— 신철규 드림 —</span></div>
+          <div class="memo-row"></div>
+          <div class="memo-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (뜯기는 순간의 복제 시트 .tear-wrap 은 스크립트가 여기에 넣음) -->
+
+    <!-- 뜯긴 종이 찌꺼기 (뜯은 후) -->
+    <div class="fringe" aria-hidden="true"><svg viewBox="0 0 310 26" preserveAspectRatio="none"></svg></div>
+    <svg class="fbit" style="left:5px;top:41px;width:9px;height:5px" viewBox="0 0 9 5" aria-hidden="true"><path d="M.5 .8 L8.2 1.6 L5.6 4.6 L.9 3.2 Z" fill="#f6f0df" stroke="rgba(120,96,60,.35)" stroke-width=".5"/></svg>
+    <svg class="fbit" style="left:286px;top:38px;width:7px;height:4px" viewBox="0 0 7 4" aria-hidden="true"><path d="M.4 .6 L6.6 .9 L4.4 3.4 L.7 2.2 Z" fill="#efe7d2" stroke="rgba(120,96,60,.32)" stroke-width=".5"/></svg>
+
+    <!-- 상단 초록 무늬 테이프 -->
+    <div class="tape-shade" aria-hidden="true"></div>
+    <div class="tape" id="tape">
+      <span class="tape-title">CALENDAR</span>
+      <i class="hole hole--l"></i>
+      <i class="hole hole--r"></i>
+    </div>
+  </div>
+
+  <!-- 못 · 쇠사슬 -->
+  <svg class="hang" viewBox="0 0 390 660" aria-hidden="true">
+    <g id="chainShadow" filter="url(#blur1)" opacity=".30"></g>
+    <g id="chainLinks"></g>
+    <g id="nailGroup">
+      <ellipse cx="198" cy="23.4" rx="5.2" ry="4.4" fill="rgba(70,50,24,.42)" filter="url(#blur2)"/>
+      <circle cx="195" cy="19.6" r="4.6" fill="url(#nailGrad)" stroke="#79766e" stroke-width=".5"/>
+      <circle cx="195" cy="19.6" r="1.45" fill="#4c4a45"/>
+      <circle cx="193.6" cy="18.2" r="1.05" fill="rgba(255,255,255,.85)"/>
+      <circle cx="195" cy="25.4" r="2.35" fill="none" stroke="#918e85" stroke-width="1.15"/>
+      <path d="M193.4,22.6 Q193.2,24.4 195,26.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".55"/>
+    </g>
+  </svg>
+
+  <!-- 안내 pill (버튼) -->
+  <button type="button" class="pill pill--before" id="btnTear"><span class="ar" aria-hidden="true">↙</span><span>12월 31일 장을 뜯어 2027년 첫 장 열기</span></button>
+  <button type="button" class="pill pill--after" id="btnReset"><span class="ar" aria-hidden="true">↺</span><span>다시 뜯기</span></button>
+  <p class="sr-only" id="srStatus" role="status" aria-live="polite"></p>
+</main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var q = new URLSearchParams(location.search);
+  var body = document.body;
+  var stage = document.getElementById('stage');
+  var pad = stage.querySelector('.pad');
+  var decSheet = stage.querySelector('.sheet--dec');
+  var janSheet = stage.querySelector('.sheet--jan');
+  var fringe = stage.querySelector('.fringe');
+  var btnTear = document.getElementById('btnTear');
+  var btnReset = document.getElementById('btnReset');
+  var srStatus = document.getElementById('srStatus');
+  var PADW = 310, PADH = 470, PERF = 30;
+
+  /* ═════════ 0) 파라미터: ?to=이름 / ?t=c / ?state=after ═════════ */
+  var CASUAL = q.get('t') === 'c';
+  var rawTo = q.get('to');
+  var toName = (rawTo == null) ? '소중한 분께'
+             : String(rawTo).replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 24);
+  if (!toName) toName = '소중한 분께';
+  decSheet.querySelector('.to-name').textContent = toName;   /* textContent = XSS 안전 */
+
+  var GREET = CASUAL ? [
+      '2026년 마지막 장도 함께 넘겨서 고마워.',
+      '2027년 첫날부터 좋은 일만 가득하길 바라.',
+      '— 신철규 —'
+    ] : [
+      '2026년의 마지막 장을 함께 넘겨 주셔서 감사했습니다.',
+      '새해 첫날부터 좋은 일만 가득하시길 바랍니다.',
+      '— 신철규 드림 —'
+    ];
+  (function(){
+    var rows = janSheet.querySelectorAll('.memo-row');
+    rows[0].querySelector('.to-name').textContent = toName;
+    for (var i = 0; i < 3; i++){
+      var span = rows[i + 1].querySelector('.memo-text');
+      span.textContent = '';
+      for (var k = 0; k < GREET[i].length; k++){
+        var c = document.createElement('span');
+        c.className = 'pen-ch';
+        c.textContent = GREET[i][k];
+        span.appendChild(c);
+      }
+    }
+  })();
+
+  function rng(seed){
+    var s = seed >>> 0;
+    return function(){
+      s = (s + 0x6D2B79F5) | 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* ═════════ 1) 미니 달력 (실제 2026.12 / 2027.1 — Date로 요일·일수 계산, 6주 고정) ═════════ */
+  var DOW = ['일','월','화','수','목','금','토'];
+  document.querySelectorAll('.minical').forEach(function(mc){
+    var y = +mc.dataset.y, m = +mc.dataset.m, target = +mc.dataset.target;
+    mc.querySelector('.mc-year').textContent = y + ' / ' + mc.dataset.ganji;
+    mc.querySelector('.mc-month').textContent = m + ' 月';
+    var grid = mc.querySelector('.mc-grid');
+    grid.innerHTML = '';
+    DOW.forEach(function(d){
+      var c = document.createElement('div'); c.className = 'mc-dow'; c.textContent = d; grid.appendChild(c);
+    });
+    var first = new Date(y, m - 1, 1).getDay();
+    var days = new Date(y, m, 0).getDate();
+    var cells = 42;
+    for (var i = 0; i < cells; i++){
+      var c = document.createElement('div'); c.className = 'mc-d';
+      var dnum = i - first + 1;
+      if (dnum >= 1 && dnum <= days){
+        var b = document.createElement('b'); b.textContent = String(dnum); c.appendChild(b);
+        var col = i % 7;
+        if (col === 0) c.dataset.cir = '1';               // 일요일 = 동그라미
+        if (dnum === target) c.dataset.cir = '1';         // 해당 날짜(12/31·1/1) = 동그라미
+      }
+      grid.appendChild(c);
+    }
+  });
+
+  /* ═════════ 2) 테이프 아래 절취면 톱니 (초록 테이프 밑단) ═════════ */
+  (function(){
+    var tape = document.getElementById('tape');
+    var r = rng(424242), pts = ['0% 0%', '100% 0%'];
+    var n = 26, y0 = 88;
+    for (var i = 1; i <= n; i++){
+      var x = 100 - (100 * i / n);
+      var y = (i === n) ? 92 : y0 + r() * 12;
+      pts.push(x.toFixed(2) + '% ' + y.toFixed(1) + '%');
+    }
+    tape.style.clipPath = 'polygon(' + pts.join(',') + ')';
+  })();
+
+  /* ═════════ 3) 뜯긴 종이 찌꺼기(거친 톱니 테두리) — 뜯은 후 ═════════ */
+  (function(){
+    var svg = document.querySelector('.fringe svg');
+    var W = 310, H = 26;
+    var r = rng(987654);
+    var d = 'M0,0 H' + W + ' V2.2';
+    var x = W, edge = [[W, 2.2]];
+    var pts = [];
+    while (x > 0){
+      var step = 2.4 + r() * 3.4;
+      var nx = Math.max(0, x - step);
+      var deep = 1.8 + Math.pow(r(), 1.9) * 11.2;
+      var mx = nx + (x - nx) * (0.28 + r() * 0.44);
+      pts.push('L' + x.toFixed(1) + ',' + (2.2 + r() * 2.0).toFixed(1));
+      pts.push('L' + mx.toFixed(1) + ',' + (2.2 + deep).toFixed(1));
+      x = nx;
+    }
+    d += pts.join(' ') + ' L0,2.2 Z';
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', 'url(#fringeGrad)');
+    path.setAttribute('stroke', 'rgba(122,98,62,.34)');
+    path.setAttribute('stroke-width', '0.5');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(path);
+    // 종이 섬유 몇 가닥
+    for (var k = 0; k < 9; k++){
+      var fx = 8 + r() * (W - 16);
+      var fy = 14 + r() * 8;
+      var f = document.createElementNS(NS, 'path');
+      f.setAttribute('d', 'M' + fx.toFixed(1) + ',' + fy.toFixed(1) + ' q' + (r()*4-2).toFixed(1) + ',' + (2+r()*3).toFixed(1) + ' ' + (r()*5-2.5).toFixed(1) + ',' + (4+r()*4).toFixed(1));
+      f.setAttribute('fill', 'none');
+      f.setAttribute('stroke', 'rgba(246,240,224,.95)');
+      f.setAttribute('stroke-width', (0.5 + r()*0.5).toFixed(2));
+      f.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(f);
+    }
+  })();
+
+  /* ═════════ 4) 못 → 종이테이프 구멍 2개로 내려오는 쇠사슬 (화면 배율과 무관하게 계산) ═════════ */
+  (function(){
+    var sr = stage.getBoundingClientRect();
+    var k = (sr.width / 390) || 1;                 /* stage transform:scale(--s) 보정 */
+    var links = document.getElementById('chainLinks');
+    var shadow = document.getElementById('chainShadow');
+    var holes = [...document.querySelectorAll('.hole')].map(function(h){
+      var b = h.getBoundingClientRect();
+      return { x: (b.left - sr.left) / k + b.width / k / 2, y: (b.top - sr.top) / k + b.height / k / 2 };
+    });
+    var start = { x: 195, y: 26.2 };
+    function addLine(target, cls, isShadow){
+      holes.forEach(function(h){
+        var dx = h.x - start.x, dy = h.y - start.y;
+        var len = Math.hypot(dx, dy);
+        var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+        var n = Math.max(6, Math.round(len / 3.85));
+        for (var i = 0; i <= n; i++){
+          var t = i / n;
+          var cx = start.x + dx * t;
+          var cy = start.y + dy * t + Math.sin(Math.PI * t) * 1.6;   // 아주 약한 처짐
+          var e = document.createElementNS(NS, 'ellipse');
+          e.setAttribute('cx', cx.toFixed(2));
+          e.setAttribute('cy', cy.toFixed(2));
+          e.setAttribute('rx', i % 2 ? 2.55 : 2.75);
+          e.setAttribute('ry', i % 2 ? 1.15 : 1.4);
+          e.setAttribute('transform', 'rotate(' + (ang + (i % 2 ? 74 : 8)).toFixed(1) + ' ' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ')');
+          if (isShadow){
+            e.setAttribute('fill', 'none');
+            e.setAttribute('stroke', '#3f2f18');
+            e.setAttribute('stroke-width', isShadow ? 1.5 : 1);
+          } else {
+            e.setAttribute('class', i % 2 ? (cls + ' link--b') : cls);
+          }
+          target.appendChild(e);
+        }
+      });
+    }
+    addLine(links, 'link', false);
+    addLine(shadow, '', true);
+  })();
+
+  /* ═════════ 5) 뜯기 레이어: 12월 시트 복제본 + 절취선 톱니 좌표 ═════════ */
+  var tearWrap = document.createElement('div');
+  tearWrap.className = 'tear-wrap';
+  tearWrap.setAttribute('aria-hidden', 'true');
+  var tornPiece = decSheet.cloneNode(true);
+  tornPiece.classList.remove('sheet--dec');
+  tornPiece.classList.add('sheet', 'torn-piece');
+  tornPiece.setAttribute('aria-hidden', 'true');
+  var grainClone = tornPiece.querySelector('.grain');
+  if (grainClone) grainClone.parentNode.removeChild(grainClone);   /* 무거운 SVG 필터는 복제 시트에서 제거 */
+  tearWrap.appendChild(tornPiece);
+  pad.insertBefore(tearWrap, fringe);
+
+  /* 절취선(y=30)을 따라 자연스럽게 울퉁불퉁한 찢김선 (결정적) */
+  var wob = [];
+  (function(){
+    var r = rng(20261231), v = 0;
+    for (var x = 0; x <= PADW; x++){
+      v = v * 0.70 + (r() - 0.5) * 1.6;
+      if (v > 2.5) v = 2.5; if (v < -2.5) v = -2.5;
+      wob.push(v);
+    }
+    wob[PADW] = 0;
+  })();
+  function tearY(x){
+    var xi = Math.max(0, Math.min(PADW - 1, x)), i0 = Math.floor(xi), f = xi - i0;
+    return PERF + wob[i0] * (1 - f) + wob[i0 + 1] * f;
+  }
+  function cutXs(tearX){
+    var xs = [];
+    for (var x = PADW; x > tearX + 0.01; x -= 8.5) xs.push(x);
+    xs.push(Math.max(0, tearX));
+    return xs;
+  }
+  function polyAttached(tearX){
+    var xs = cutXs(tearX);
+    var pts = ['0px 0px', PADW + 'px 0px'];
+    for (var i = 0; i < xs.length; i++) pts.push(xs[i].toFixed(1) + 'px ' + tearY(xs[i]).toFixed(1) + 'px');
+    pts.push(tearX.toFixed(1) + 'px ' + PADH + 'px');
+    pts.push('0px ' + PADH + 'px');
+    return 'polygon(' + pts.join(',') + ')';
+  }
+  function polyTorn(tearX){
+    var xs = cutXs(tearX);
+    var pts = [];
+    for (var i = 0; i < xs.length; i++) pts.push(xs[i].toFixed(1) + 'px ' + tearY(xs[i]).toFixed(1) + 'px');
+    pts.push(tearX.toFixed(1) + 'px ' + PADH + 'px');
+    pts.push(PADW + 'px ' + PADH + 'px');
+    return 'polygon(' + pts.join(',') + ')';
+  }
+
+  /* ═════════ 6) 화면 맞춤 스케일 ═════════ */
+  var probe = document.getElementById('safeProbe');
+  function fit(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (window.visualViewport){ vw = window.visualViewport.width; vh = window.visualViewport.height; }
+    var inset = (probe.offsetHeight || 0);
+    var s = Math.min(vw / 390, (vh - inset) / 660, 1.25);
+    s = Math.max(0.4, s);
+    stage.style.setProperty('--s', s.toFixed(4));
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 120); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+
+  /* ═════════ 7) 소리: 실제 녹음(MP3) 1순위 → 같은 녹음(AudioContext 버퍼) → 다층 물리 합성 ═════════ */
+  var audioEl = new Audio('./tear_paper.mp3');
+  audioEl.id = 'tearAudio';
+  audioEl.preload = 'auto';
+  audioEl.setAttribute('playsinline', '');
+  audioEl.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9px;top:-9px;';
+  body.appendChild(audioEl);
+  var audioBroken = false, unlocked = false, AC = null, mp3Buf = null, mp3Decoding = false, tearRequested = false;
+  window.__calAudio = { last: 'none', unlocked: false, ctx: '' };
+  audioEl.addEventListener('error', function(){ audioBroken = true; });
+
+  function getAC(){
+    if (AC) return AC;
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    try { AC = new C(); } catch (e) { AC = null; }
+    return AC;
+  }
+  function ensureDecoded(){
+    if (mp3Buf || mp3Decoding) return;
+    var ac = getAC(); if (!ac) return;
+    mp3Decoding = true;
+    fetch('./tear_paper.mp3')
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+      .then(function(ab){ return new Promise(function(res, rej){ ac.decodeAudioData(ab, res, rej); }); })
+      .then(function(buf){ mp3Buf = buf; })
+      .catch(function(){ mp3Decoding = false; });
+  }
+  /* 첫 터치(unlock) — iPhone Safari·카카오톡 인앱 브라우저 모두에서 오디오 잠금 해제 */
+  function unlockAudio(){
+    var ac = getAC();
+    if (ac){
+      try { if (ac.state !== 'running') ac.resume(); } catch (e) {}
+      try {
+        window.__calAudio.ctx = ac.state;
+        if (!unlocked){
+          var b = ac.createBuffer(1, 1, ac.sampleRate || 22050);
+          var s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0);
+        }
+      } catch (e) {}
+    }
+    if (!unlocked){
+      unlocked = true;
+      window.__calAudio.unlocked = true;
+      /* iOS는 실제 재생 한 번을 제스처 안에서 통과시켜야 이후 재생이 풀림 — 음소거로 조용히 통과 */
+      if (!audioBroken){
+        try {
+          audioEl.muted = true;
+          var p = audioEl.play();
+          /* 같은 제스처에서 바로 뜯기가 시작되면(버튼 탭) 이 무음 통과 재생을 되돌리지 않음 */
+          var done = function(){
+            if (!tearRequested){ try { audioEl.pause(); audioEl.currentTime = 0; audioEl.muted = false; } catch (e) {} }
+            ensureDecoded();
+          };
+          var fail = function(){ if (!tearRequested){ try { audioEl.muted = false; } catch (e) {} } ensureDecoded(); };
+          if (p && p.then) p.then(done).catch(fail);
+          else done();
+        } catch (e) { try { audioEl.muted = false; } catch (e2) {} ensureDecoded(); }
+      } else { ensureDecoded(); }
+    }
+  }
+
+  /* — 다층 물리 합성 폴백: ①걸림 '탁' ②절취선 '틱틱틱-' ③섬유 '찌지직-' ④'짜악!' ⑤낙하 '파삭' — */
+  var noiseBuf = null, synthActive = [];
+  function getNoise(ac){
+    if (noiseBuf) return noiseBuf;
+    var len = Math.floor(ac.sampleRate * 2.0);
+    var b = ac.createBuffer(1, len, ac.sampleRate);
+    var d = b.getChannelData(0), seed = 891721;
+    for (var i = 0; i < len; i++){
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      d[i] = (seed / 4294967296) * 2 - 1;
+    }
+    noiseBuf = b; return b;
+  }
+  function stopSynth(){
+    synthActive.forEach(function(n){ try { n.stop(); } catch (e) {} });
+    synthActive = [];
+  }
+  function playSynth(){
+    var ac = getAC();
+    if (!ac){ window.__calAudio.last = 'none'; return; }
+    window.__calAudio.last = 'synth';
+    try { if (ac.state !== 'running') ac.resume(); } catch (e) {}
+    var t0 = ac.currentTime + 0.02;
+    var nb = getNoise(ac);
+    function noise(t, dur, off){
+      var s = ac.createBufferSource(); s.buffer = nb; s.loop = true;
+      s.start(t, off || 0, dur + 0.06); s.stop(t + dur + 0.05);
+      synthActive.push(s); return s;
+    }
+    function env(t, peak, a, d){
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+      return g;
+    }
+    function bq(type, f, qv){
+      var n = ac.createBiquadFilter(); n.type = type; n.frequency.value = f; if (qv != null) n.Q.value = qv; return n;
+    }
+
+    /* ① 첫 모서리 걸림 '탁' */
+    (function(){
+      var t = t0 + 0.002;
+      var n = noise(t, 0.09, 0.11), f = bq('bandpass', 520, 1.1), g = env(t, 0.5, 0.004, 0.055);
+      n.connect(f); f.connect(g); g.connect(ac.destination);
+      var o = ac.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.06);
+      var og = env(t, 0.26, 0.004, 0.07);
+      o.connect(og); og.connect(ac.destination); o.start(t); o.stop(t + 0.12); synthActive.push(o);
+    })();
+
+    /* ② 절취선 톱니 구멍이 하나씩 끊어지는 '틱틱틱-' (0.06s → 0.96s, 점점 촘촘·강하게) */
+    (function(){
+      var seed = 424242;
+      function rd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+      var t = 0.06, end = 0.96;
+      while (t < end){
+        var u = (t - 0.06) / (end - 0.06);
+        var dur = 0.008 + rd() * 0.009, tt = t0 + t;
+        var n = noise(tt, dur + 0.012, rd() * 1.5);
+        var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600 + rd() * 900;
+        var bp = bq('bandpass', 4200 + rd() * 2400, 2.4 + rd() * 1.6);
+        var g = ac.createGain();
+        var peak = (0.05 + 0.22 * u * u) * (0.55 + rd() * 0.75);
+        g.gain.setValueAtTime(0.0001, tt);
+        g.gain.exponentialRampToValueAtTime(peak, tt + 0.0018);
+        g.gain.exponentialRampToValueAtTime(0.0001, tt + dur);
+        n.connect(hp); hp.connect(bp); bp.connect(g); g.connect(ac.destination);
+        t += (0.032 - 0.018 * u) * (0.72 + rd() * 0.56);
+      }
+    })();
+
+    /* ③ 중반 얇은 갱지 섬유가 갈라지는 '찌지직-' (0.05s → 1.02s) */
+    (function(){
+      var T = 0.97, t = t0 + 0.05;
+      var n = noise(t, T + 0.08, 0.3);
+      var bp = bq('bandpass', 950, 0.8);
+      bp.frequency.setValueAtTime(950, t); bp.frequency.exponentialRampToValueAtTime(2900, t + T * 0.92);
+      var tg = ac.createGain(); tg.gain.value = 0.72;
+      var lfo = ac.createOscillator(); lfo.type = 'triangle';
+      lfo.frequency.setValueAtTime(23, t); lfo.frequency.linearRampToValueAtTime(41, t + T);
+      var lg = ac.createGain(); lg.gain.value = 0.22;
+      lfo.connect(lg); lg.connect(tg.gain); lfo.start(t); lfo.stop(t + T + 0.1); synthActive.push(lfo);
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.10, t + 0.18);
+      g.gain.exponentialRampToValueAtTime(0.30, t + T * 0.62);
+      g.gain.exponentialRampToValueAtTime(0.52, t + T * 0.97);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + T + 0.05);
+      n.connect(bp); bp.connect(tg); tg.connect(g); g.connect(ac.destination);
+      /* 고역 공기 '찌—' 레이어 */
+      var n2 = noise(t, T + 0.05, 0.9);
+      var hp = ac.createBiquadFilter(); hp.type = 'highpass';
+      hp.frequency.setValueAtTime(2400, t); hp.frequency.linearRampToValueAtTime(5200, t + T);
+      var g2 = ac.createGain();
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.exponentialRampToValueAtTime(0.05, t + 0.3);
+      g2.gain.exponentialRampToValueAtTime(0.16, t + T * 0.96);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + T + 0.04);
+      n2.connect(hp); hp.connect(g2); g2.connect(ac.destination);
+    })();
+
+    /* ④ 마지막 뜯김 '짜악!' */
+    (function(){
+      var t = t0 + 0.99;
+      var n = noise(t, 0.22, 1.2), bp = bq('bandpass', 1900, 0.55), g = env(t, 0.62, 0.012, 0.11);
+      n.connect(bp); bp.connect(g); g.connect(ac.destination);
+      var n2 = noise(t, 0.16, 0.5), hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3400;
+      var g2 = env(t, 0.30, 0.008, 0.085);
+      n2.connect(hp); hp.connect(g2); g2.connect(ac.destination);
+    })();
+
+    /* ⑤ 허공에 떨어지며 나는 종이 팔랑거림 '파삭' */
+    (function(){
+      var t = t0 + 1.05;
+      var n = noise(t, 0.62, 0.4), lp = bq('lowpass', 1700, 0.6);
+      var g = ac.createGain(); g.gain.setValueAtTime(0.0001, t);
+      var bumps = [0.00, 0.15, 0.31], amps = [0.13, 0.085, 0.05];
+      for (var i = 0; i < bumps.length; i++){
+        var b = t + bumps[i];
+        g.gain.exponentialRampToValueAtTime(amps[i], b + 0.035);
+        g.gain.exponentialRampToValueAtTime(0.012, b + 0.13);
+      }
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
+      n.connect(lp); lp.connect(g); g.connect(ac.destination);
+      var n2 = noise(t, 0.5, 1.1), hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+      var g2 = env(t, 0.035, 0.05, 0.42);
+      n2.connect(hp); hp.connect(g2); g2.connect(ac.destination);
+    })();
+  }
+
+  function playMp3Buffer(){
+    var ac = getAC();
+    if (!ac || !mp3Buf){ playSynth(); return false; }
+    try {
+      if (ac.state !== 'running') ac.resume();
+      var src = ac.createBufferSource(); src.buffer = mp3Buf;
+      var g = ac.createGain(); g.gain.value = 0.95;
+      src.connect(g); g.connect(ac.destination);
+      src.start(0);
+      synthActive.push(src);
+      window.__calAudio.last = 'mp3-buffer';
+      return true;
+    } catch (e) { playSynth(); return false; }
+  }
+  function playTearSound(){
+    tearRequested = true;
+    stopSynth();
+    var fell = false;
+    function fallback(){
+      if (fell) return; fell = true;
+      if (mp3Buf){ if (!playMp3Buffer()) { /* playSynth inside */ } }
+      else { playSynth(); if (!mp3Decoding) ensureDecoded(); }
+    }
+    if (!audioBroken){
+      try {
+        audioEl.muted = false;
+        audioEl.pause(); audioEl.currentTime = 0;
+        var p = audioEl.play();
+        if (p && p.catch){
+          window.__calAudio.last = 'mp3-pending';
+          p.then(function(){ window.__calAudio.last = 'mp3'; }).catch(function(){ fallback(); });
+          return;
+        }
+        window.__calAudio.last = 'mp3';
+        return;
+      } catch (e) {}
+    }
+    fallback();
+  }
+  function stopSound(){
+    try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
+    stopSynth();
+  }
+  function vibrate(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+
+  /* ═════════ 8) 만년필 필기 등장 ═════════ */
+  var chs = [].slice.call(janSheet.querySelectorAll('.pen-ch'));
+  var writeTimers = [];
+  function clearWriting(){
+    writeTimers.forEach(clearTimeout); writeTimers = [];
+    chs.forEach(function(c){ c.classList.remove('is-on'); c.style.transition = ''; });
+  }
+  function showWritingInstant(){
+    clearWriting();
+    chs.forEach(function(c){ c.style.transition = 'none'; c.classList.add('is-on'); });
+    requestAnimationFrame(function(){ chs.forEach(function(c){ c.style.transition = ''; }); });
+  }
+  function startWriting(){
+    clearWriting();
+    var delay = 140;
+    chs.forEach(function(c){
+      var ch = c.textContent;
+      (function(ch, d){ writeTimers.push(setTimeout(function(){ c.classList.add('is-on'); }, d)); })(ch, delay);
+      delay += (ch === ' ' ? 18 : 31) + (ch === '—' || ch === '.' ? 110 : 0);
+    });
+  }
+
+  /* ═════════ 9) 뜯기 인터랙션 ═════════ */
+  var THRESH = 132;        /* 이만큼(px) 당기면 놓는 순간 뜯김 */
+  var RELEASE_Q = 0.4;     /* 놓을 때 이 진행률 이상이면 완주 */
+  var animating = false;
+  var drag = null;
+
+  function clearInline(){
+    decSheet.style.clipPath = ''; decSheet.style.transform = '';
+    tornPiece.style.clipPath = ''; tornPiece.style.transform = ''; tornPiece.style.opacity = '';
+    tearWrap.style.transform = ''; tearWrap.style.filter = '';
+    fringe.style.clipPath = '';
+  }
+  function resetVisual(){
+    clearInline();
+    body.classList.remove('is-falling', 'is-settled', 'is-pulling');
+    body.dataset.state = 'before';
+  }
+
+  /* 끌어 당긴 양(q)과 손가락 이동(dx,dy)을 화면에 반영 */
+  function paint(qv, dx, dy){
+    qv = Math.max(0, Math.min(1, qv));
+    var tearX = PADW * (1 - qv);
+    var tilt = Math.max(0, Math.min(2.4, (-dx) * 0.012 + qv * 0.7));
+    if (qv <= 0.004){
+      decSheet.style.clipPath = '';
+      tornPiece.style.clipPath = '';
+      fringe.style.clipPath = '';
+      decSheet.style.transform = tilt > 0.01 ? 'rotate(' + tilt.toFixed(2) + 'deg)' : '';
+      tornPiece.style.transform = tilt > 0.01 ? 'rotate(' + tilt.toFixed(2) + 'deg)' : '';
+      return;
+    }
+    if (body.dataset.state !== 'tearing') body.dataset.state = 'tearing';
+    var peel = Math.min(13, qv * 5.2 + Math.abs(dx) * 0.028);
+    decSheet.style.transform = 'rotate(' + tilt.toFixed(2) + 'deg)';
+    decSheet.style.clipPath = polyAttached(tearX);
+    tornPiece.style.transform = 'rotate(' + tilt.toFixed(2) + 'deg)';
+    tornPiece.style.clipPath = polyTorn(tearX);
+    tearWrap.style.transform = 'translate(' + (dx * 0.22 - 1.5 * qv).toFixed(1) + 'px,' + (dy * 0.26 + 2.5 * qv).toFixed(1) + 'px) rotate(' + peel.toFixed(2) + 'deg)';
+    tearWrap.style.filter = 'drop-shadow(' + (-3 - qv * 2).toFixed(1) + 'px ' + (7 + qv * 7).toFixed(1) + 'px ' + (6 + qv * 4).toFixed(1) + 'px rgba(60,40,14,' + (0.24 + qv * 0.2).toFixed(2) + '))';
+    tearWrap.dataset.peel = peel.toFixed(2);
+    fringe.style.clipPath = 'inset(-6px 0px -6px ' + tearX.toFixed(1) + 'px)';
+  }
+
+  function springBack(d){
+    var t0 = performance.now(), D = 280, q0 = d.q, dx0 = d.dx, dy0 = d.dy;
+    function step(now){
+      var u = Math.min(1, (now - t0) / D);
+      var k = Math.pow(1 - u, 3);
+      paint(q0 * k, dx0 * k, dy0 * k);
+      if (u < 1) requestAnimationFrame(step);
+      else resetVisual();
+    }
+    requestAnimationFrame(step);
+  }
+
+  function tearOff(q0, dx0, dy0){
+    if (animating) return;
+    if (body.dataset.state === 'after' || body.dataset.state === 'resetting') return;
+    animating = true;
+    clearWriting();
+    body.classList.remove('is-settled', 'is-falling', 'is-pulling');
+    body.dataset.state = 'tearing';
+    srStatus.textContent = '12월 31일 장을 뜯는 중입니다.';
+    vibrate(35);
+    playTearSound();
+
+    var T_RIP = 1050, T_FALL = 820;
+    var t0 = performance.now();
+    var qStart = Math.max(0, Math.min(0.995, q0 || 0));
+
+    function rip(now){
+      var u = Math.min(1, (now - t0) / T_RIP);
+      var e;
+      if (u < 0.07){
+        e = 0.02 * (u / 0.07);                       /* 살짝 걸리다가 */
+      } else {
+        var w = (u - 0.07) / 0.93;
+        e = 0.02 + 0.98 * Math.pow(w, 1.16);         /* 점점 빠르게 찌익 */
+        e += 0.016 * Math.sin(w * 54) * (1 - w) * (w > 0.02 ? 1 : 0);  /* 절취선 톱니가 하나씩 끊기는 미세 걸림 */
+      }
+      var p = Math.max(0, Math.min(1, qStart + (1 - qStart) * e));
+      var decay = (1 - u) * (1 - u);
+      paint(p, dx0 * decay, dy0 * decay);
+      if (u < 1) requestAnimationFrame(rip);
+      else detach();
+    }
+    requestAnimationFrame(rip);
+
+    function detach(){
+      var peelStart = parseFloat(tearWrap.dataset.peel || '5.2') || 5.2;
+      body.dataset.state = 'after';                  /* 1월 장 + 톱니 찌꺼기 드러남, 12월 원본 시트는 숨김 */
+      body.classList.add('is-falling');              /* 떨어지는 조각은 계속 표시 */
+      var tf0 = performance.now();
+      function fall(now){
+        var t = Math.min(1, (now - tf0) / T_FALL);
+        var e = Math.pow(t, 1.85);                   /* 중력처럼 점점 빠르게 */
+        var y = 600 * Math.pow(t, 1.9);
+        var x = -64 * e + 9 * Math.sin(e * Math.PI); /* 살짝 왼쪽으로 휘며 */
+        var rot = peelStart + 12.5 * e;              /* 회전하며 낙하 */
+        var sc = 1 - 0.02 * e;
+        tearWrap.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+        tearWrap.style.filter = 'drop-shadow(-4px 10px 10px rgba(50,32,10,' + (0.34 * (1 - e * 0.5)).toFixed(2) + '))';
+        tornPiece.style.opacity = (t < 0.84 ? 1 : Math.max(0, 1 - (t - 0.84) / 0.16)).toFixed(2);
+        if (t < 1) requestAnimationFrame(fall);
+        else {
+          animating = false;
+          body.classList.remove('is-falling');
+          clearInline();
+          body.classList.add('is-settled');
+          startWriting();
+          srStatus.textContent = '2027년 1월 1일 첫 장이 열렸습니다.';
+        }
+      }
+      requestAnimationFrame(fall);
+    }
+  }
+
+  function resetCard(){
+    if (animating) return;
+    if (body.dataset.state !== 'after') return;
+    stopSound();
+    clearWriting();
+    body.classList.remove('is-settled', 'is-falling');
+    clearInline();
+    body.dataset.state = 'resetting';
+    body.classList.remove('is-settled');
+    var T = 320;
+    var fbits = [].slice.call(stage.querySelectorAll('.fbit'));
+    if (!janSheet.animate){
+      body.dataset.state = 'before';
+      srStatus.textContent = '12월 31일 장으로 돌아왔습니다.';
+      return;
+    }
+    var anims = [
+      janSheet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T, easing: 'ease-out', fill: 'forwards' }),
+      fringe.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T, easing: 'ease-out', fill: 'forwards' }),
+      decSheet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T, easing: 'ease-out', fill: 'forwards' })
+    ];
+    fbits.forEach(function(b){ anims.push(b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: T, easing: 'ease-out', fill: 'forwards' })); });
+    setTimeout(function(){
+      anims.forEach(function(a){ try { a.cancel(); } catch (e) {} });
+      body.dataset.state = 'before';
+      srStatus.textContent = '12월 31일 장으로 돌아왔습니다.';
+    }, T + 30);
+  }
+
+  /* ── 포인터 드래그 ── */
+  function onDown(e){
+    if (e.target && e.target.closest && e.target.closest('.pill')) return;   /* 버튼은 그냥 클릭 */
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (animating || drag) return;
+    if (body.dataset.state === 'after' || body.dataset.state === 'resetting') return;
+    var rect = stage.getBoundingClientRect();
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, dy: 0, q: 0, s: (rect.width / 390) || 1 };
+    body.classList.add('is-pulling');
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    if (e.cancelable) e.preventDefault();
+  }
+  function onMove(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    if (e.cancelable) e.preventDefault();
+    var dx = (e.clientX - drag.x0) / drag.s, dy = (e.clientY - drag.y0) / drag.s;
+    dx = Math.max(-240, Math.min(150, dx));
+    dy = Math.max(-150, Math.min(240, dy));
+    drag.dx = dx; drag.dy = dy;
+    var proj = dx * (-0.5) + dy * 0.866;          /* 왼쪽 아래로 당기는 힘 */
+    var qv = Math.max(0, Math.min(1, proj / THRESH));
+    drag.q = qv;
+    if (qv <= 0.004 && body.dataset.state === 'tearing') body.dataset.state = 'before';
+    body.classList.toggle('is-pulling', qv >= 0.02);
+    paint(qv, dx, dy);
+  }
+  function endDrag(e){
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var d = drag; drag = null;
+    try { stage.releasePointerCapture(d.id); } catch (err) {}
+    body.classList.remove('is-pulling');
+    if (e && e.type === 'pointercancel'){ springBack(d); return; }
+    if (d.q >= RELEASE_Q) tearOff(d.q, d.dx, d.dy);
+    else springBack(d);
+  }
+
+  stage.addEventListener('pointerdown', onDown);
+  stage.addEventListener('pointermove', onMove);
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  btnTear.addEventListener('click', function(e){
+    e.preventDefault();
+    if (animating) return;
+    if (body.dataset.state !== 'before') return;
+    tearOff(0, 0, 0);
+  });
+  btnReset.addEventListener('click', function(e){
+    e.preventDefault();
+    resetCard();
+  });
+
+  /* ── 스크롤·확대·길게 누르기 방지 + 첫 제스처에서 오디오 잠금 해제 ── */
+  document.addEventListener('touchmove', function(e){ if (e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function(t){
+    window.addEventListener(t, unlockAudio, { passive: true, capture: true });
+  });
+
+  /* ── 초기 상태 ── */
+  if (q.get('state') === 'after'){
+    body.dataset.state = 'after';
+    body.classList.add('is-settled');
+    showWritingInstant();
+  } else {
+    body.dataset.state = 'before';
+  }
+})();
+</script>
+</body>
+</html>
