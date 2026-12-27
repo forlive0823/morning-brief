@@ -2304,6 +2304,12 @@
   }
   function closeYear(){
     if (sheetOpen) closeStickerSheet();
+    if (body.dataset.state === 'after' && !body.classList.contains('is-static') && !body.classList.contains('is-actions')){
+      /* 시차 연출 도중에 부록을 열었다 닫아도 완성 상태로 복구 */
+      clearPayoffTimers(); stopGold();
+      body.classList.add('is-lit', 'is-stamped', 'is-actions');
+      showWritingInstant();
+    }
     yearView.hidden = true;
     document.documentElement.classList.remove('year-open');
     body.classList.remove('year-open');
