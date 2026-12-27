@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!--
-  진짜 옛날 일력 v3.4 · 인터랙티브 (2027 신년 고객용 카드)
+  진짜 옛날 일력 v3.5 · 인터랙티브 (2027 신년 고객용 카드)
   · 1단계 : 2026.12.31 목요일 일력 + ?to= 수신인 이름 + 하단 pill「↙ 12월 31일 장을 뜯어 2027년 첫 장 열기」(일력 직접 탭도 실행)
-  · 2단계 : v3.4 — 100% 순수 HTML 곡선 책장 넘김 (1.45s · easeInOutCubic) + 실제 종이 소리 tear_paper.mp3(volume 0.72)
-            탭 직후 2 requestAnimationFrame 웜업(약 60~100ms) 뒤 첫 페인트 시점을 t0 로 고정 → 첫 프레임 누락 0%.
+  · 2단계 : v3.5 — 100% 순수 HTML 곡선 책장 넘김 (1.32s · easeInOutCubic) + 실제 종이 소리 tear_paper.mp3(volume 0.72 · playbackRate 1.22775/1.32 = 0.930)
+            탭 직후 2 requestAnimationFrame 웜업 뒤 첫 페인트 시점을 t0 로 고정 → 그 첫 프레임(t0)에 정확히 play() 시작, 넘김이 끝나는 순간 소리도 함께 끝(1:1 싱크).
             우하단 모서리에서 좌상단 절취선 방향으로 곡선 접힘선이 쓸고 지나가며 종이 뒷면(따뜻한 미색) + 말림 음영이 함께 이동,
             그 아래로 100% 선명한 실제 HTML 「2027.01.01 금요일」 시트가 실시간으로 드러남.
             넘김이 끝난 직후를 t=0.00s 로 두고 엄격 순차 연출(겹침 0%, 모두 linear, 세로 이동 0px · clip-path 좌→우):
@@ -12,7 +12,7 @@
               1.00→1.50s TO. 줄(0.50s) · 1.56→2.46s 2줄 · 2.52→3.42s 3줄 · 3.48→4.38s 4줄(각 0.90s) · 4.44→4.92s 서명(0.48s)
               5.10s 하단 버튼 「📅 2027년 한눈에 달력 보기」 + 「↺ 다시 뜯기」 등장
   · 3단계 : 부록 뒷면 「2027년 한눈에 달력」 — 12개월(3열×4행), 공식 공휴일·대체공휴일(빨간날), 3일 이상 연휴 연살구 음영,
-            황금연휴 10번·연차 꿀팁, 생활 체크 달, 날짜 탭 → 다꾸 스티커 5종(🎂 생일 · ✈️ 휴가 · 💍 기념일 · 🏥 건강 · ⭐ 약속)
+            2027 연차 꿀팁, 생활 체크 달, 날짜 탭 → 다꾸 스티커 5종(🎂 생일 · ✈️ 휴가 · 💍 기념일 · 🏥 건강 · ⭐ 약속)
             + 한 줄 메모(10자) 바텀시트(localStorage 자동 저장), 내 기념일 모아보기, 1080×1600 PNG 저장/공유
   · v3.1 수정 : 상단 쇠사슬·못 뒤 연분홍 띠 제거 — .pad-glow 등 상단 blur 필터 0개 (그라디언트 감쇠 · box-shadow 로 대체)
   · 공휴일 데이터 : 우주항공청 2027년 월력요항 기준 — 실질 공휴일 72일 / 대체공휴일 7일 / 주 5일 휴일 119일 / 3일 이상 연휴 10번
@@ -25,6 +25,11 @@
             ④ 숫자 폰트 통일 = 거대한 메인 31·1 만 Playfair 유지, 그 외 모든 숫자 Noto Sans KR (400~900 · tabular-nums, 웹·PNG)
             ⑤ 기념일 스티커 = 달력 칸은 선명한 카테고리 컬러 원형 링(1.8px)+파스텔 틴트(이모지 겹침 제거), 이모지는 하단 목록에서 크게(웹·PNG)
             ⑥ 인삿말 줄 정중앙 정렬 ⑦ 도장 = 丁未 삭제 · 빨간 인주 단색(#b82924) 선화 복주머니 福 + 2027 (SVG, 인주 질감)
+  · v3.5 수정 : ① 책장 넘김 1.32s ↔ tear_paper.mp3 playbackRate 0.930 · t0 첫 프레임에 재생 시작(시작·종료 50ms 이내)
+            ② 기념일 스티커 = 스티커 있는 날은 날짜 숫자 대신 큰 스티커 이모지 + 은은한 파스텔 원형 틴트(웹 13px · PNG 22~24px)
+            ③ 부록 상단 「附錄 · 진짜 옛날 일력 뒷면」 문구 삭제 ④ 「2027 연차 꿀팁」
+            ⑤ 상단 요약 숫자 4개 = 클릭하면 해당 날짜만 강조(scale 1.06) · 나머지 흐림(0.22) · 다시 탭하면 해제(웹 전용, PNG 는 항상 전체)
+            ⑥ 일력 시트·부록 시트·12개월 카드(웹·PNG) 바탕 = 따뜻한 순백 #FFFEFA ⑦ CALENDAR · 2027 명패 = 기울기 0deg 수평 빈티지 아이보리 이중선(웹·PNG)
   · 파일 : tear_paper.mp3 · tex_ink_blue.png · tex_ink_red.png · og_calendar_v3.png
 -->
 <html lang="ko">
@@ -183,8 +188,8 @@
   .stack{position:absolute;inset:0;border-radius:2px 2px 4px 4px;}
   .stack--3{transform:translate(6px,6px);background:linear-gradient(180deg,#c8b999,#a99674);
             box-shadow:6px 10px 16px rgba(84,60,28,.30), 1px 2px 3px rgba(84,60,28,.25);}
-  .stack--2{transform:translate(4px,4px);background:linear-gradient(180deg,#e6dcc4,#d0c2a2);}
-  .stack--1{transform:translate(2px,2px);background:linear-gradient(180deg,#f4eedd,#e4d9bf);}
+  .stack--2{transform:translate(4px,4px);background:linear-gradient(180deg,#efe8d8,#dcd0b5);}
+  .stack--1{transform:translate(2px,2px);background:linear-gradient(180deg,#fffdf8,#f3ecdb);}
   /* 종이 묶음 옆면(오른쪽·아래) 결 */
   .stack--2::after,.stack--1::after,.stack--3::after{
     content:"";position:absolute;right:0;top:3px;bottom:3px;width:1.2px;
@@ -194,9 +199,10 @@
   /* ── 일력 장 공통 ── */
   .sheet{
     position:absolute;inset:0;border-radius:2px 2px 4px 4px;overflow:hidden;
+    /* v3.5: 따뜻한 순백 #FFFEFA — 바깥 베이지 벽지(#e8dabf 계열)와 확 구분되어 일력이 앞으로 입체감 있게 떠오름 */
     background:
-      radial-gradient(120% 66% at 18% 0%, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 54%),
-      linear-gradient(178deg, #fcf9f0 0%, #f9f5e7 52%, #f4eedc 100%);
+      radial-gradient(120% 66% at 18% 0%, rgba(255,255,255,.86) 0%, rgba(255,255,255,0) 54%),
+      linear-gradient(178deg, #fffefa 0%, #fffefa 62%, #fdfbf4 100%);
     box-shadow:
       inset -1.2px 0 1.4px rgba(120,92,50,.20),
       inset 1px 1px 0 rgba(255,255,255,.62),
@@ -338,7 +344,7 @@
   .corner-next{
     position:absolute;right:0;bottom:0;width:58px;height:58px;z-index:3;
     clip-path:path('M58 0 Q24 26 0 58 L58 58 Z');
-    background:linear-gradient(168deg,#fdfaf2 0%,#f8f2e2 60%,#efe6d0 100%);
+    background:linear-gradient(168deg,#fffefa 0%,#fdfbf4 60%,#f7f2e5 100%);
   }
   .cn-badge{
     position:absolute;right:1px;bottom:1px;width:43px;height:40px;
@@ -560,8 +566,8 @@
     position:relative; width:100%; max-width:440px; margin:0 auto;
     padding:40px 12px 18px; border-radius:5px 5px 7px 7px;
     background:
-      radial-gradient(120% 50% at 20% 0%, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 55%),
-      linear-gradient(178deg,#fcf9f0 0%,#f9f4e4 55%,#f3ecd9 100%);
+      radial-gradient(120% 50% at 20% 0%, rgba(255,255,255,.86) 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(178deg,#fffefa 0%,#fffefa 66%,#fdfbf5 100%);
     box-shadow:0 14px 30px -12px rgba(70,46,16,.45), 0 2px 4px rgba(70,46,16,.2), inset 0 1px 0 rgba(255,255,255,.7);
   }
   .yv-sheet::before{
@@ -570,8 +576,8 @@
       repeating-linear-gradient(0deg, rgba(140,110,66,.035) 0 1px, rgba(140,110,66,0) 1px 3px),
       repeating-linear-gradient(90deg, rgba(140,110,66,.022) 0 1px, rgba(140,110,66,0) 1px 5px);
   }
-  .yv-tape{ /* v3.4: 빈티지 크림 아이보리(#faf4e6) + 얇은 붉은 이중선 테두리(#b82924) — CALENDAR #1e3a5f · 2027 #b82924 */
-    position:absolute; left:50%; top:5px; transform:translateX(-50%) rotate(-1.2deg);
+  .yv-tape{ /* v3.5: 기울기 0deg 수평 · 빈티지 아이보리(#faf4e6) 명패 + 얇은 붉은 이중선(#b82924) — CALENDAR #1e3a5f · 2027 #b82924 */
+    position:absolute; left:50%; top:5px; transform:translateX(-50%);
     height:27px; padding:0 20px; display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap;
     background-color:#faf4e6;
     background-image:linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(214,186,134,.10) 100%);
@@ -585,15 +591,22 @@
   .yv-tape .t-sep{font-size:13px; margin:0 -1px;}
   .yv-tape .t-yr{font-size:13.8px; letter-spacing:.03em;}
   .yv-head{position:relative; text-align:center;}
-  .yv-kicker{font-family:'Noto Serif KR',serif; font-weight:700; font-size:9.4px; letter-spacing:.24em; text-indent:.24em; color:#8a6a3c;}
-  .yv-title{margin:5px 0 0; font-family:'Noto Serif KR',serif; font-weight:900; font-size:24px; line-height:1.14; letter-spacing:-.01em; color:#1c2f4f;}
+  .yv-title{margin:13px 0 0; font-family:'Noto Serif KR',serif; font-weight:900; font-size:24px; line-height:1.14; letter-spacing:-.01em; color:#1c2f4f;}
   .yv-title .yv-y{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:27px; color:#c6251f; letter-spacing:-.02em; margin-right:4px; font-variant-numeric:lining-nums tabular-nums;}
   .yv-sub{margin:6px 0 0; font-size:9.5px; font-weight:600; color:#7b6a52; letter-spacing:.01em;}
   .yv-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:11px;}
-  .yv-stats > div{border:1px solid rgba(31,90,168,.28); border-radius:4px; padding:5px 2px 4px; background:rgba(255,253,246,.62);}
+  .yv-stats > button{display:block; width:100%; border:1px solid rgba(31,90,168,.28); border-radius:4px; padding:5px 2px 4px; background:rgba(255,253,246,.62);
+    font-family:'Noto Sans KR',sans-serif; color:inherit; cursor:pointer; -webkit-appearance:none; appearance:none; touch-action:manipulation;
+    transition:transform .12s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;}
+  .yv-stats > button:active{transform:scale(.95);}
+  .yv-stats > button:focus-visible{outline:2px solid #1f5aa8; outline-offset:1px;}
+  .yv-stats > button[aria-pressed="true"]{border-color:#b82924; background:#fff3d6; box-shadow:0 0 0 1.3px #b82924, 0 3px 8px -3px rgba(120,60,10,.4);}
   .yv-stats b{display:block; font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:17.5px; line-height:1; color:#1f5aa8; font-variant-numeric:lining-nums tabular-nums;}
-  .yv-stats div:nth-child(2) b, .yv-stats div:nth-child(4) b{color:#c6251f;}
+  .yv-stats > button:nth-child(2) b, .yv-stats > button:nth-child(4) b{color:#c6251f;}
   .yv-stats span{display:block; margin-top:2.5px; font-size:8.1px; font-weight:700; color:#5a4c38; letter-spacing:-.02em; white-space:nowrap;}
+  .yv-fnote{margin:8px 0 0; text-align:center;}
+  .yv-fnote[hidden]{display:none;}
+  .yv-fnote span{display:inline-block; padding:3px 11px; border-radius:999px; font-size:8.8px; font-weight:700; color:#7a4a12; letter-spacing:-.01em; background:#fff3d6; border:1px solid rgba(184,41,36,.36);}
   .yv-tips{margin-top:11px; border:1px solid rgba(150,116,62,.32); border-radius:5px; background:rgba(255,250,236,.74); overflow:hidden;}
   .yv-tips-head{display:flex; align-items:center; justify-content:center; padding:5px 8px 4px; background:linear-gradient(180deg, rgba(214,168,84,.24), rgba(214,168,84,.08)); border-bottom:1px dashed rgba(150,116,62,.4);}
   .yv-chip{font-size:10.2px; font-weight:800; color:#7a4a12; letter-spacing:.01em;}
@@ -607,7 +620,7 @@
   .yv-grid{display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:1fr; gap:7px; margin-top:8px; align-items:stretch;}
   .mcard{
     position:relative; border:1px solid rgba(120,96,60,.3); border-radius:4px; padding:5px 4px 4px;
-    background:rgba(255,253,247,.74);
+    background:#fffefa;
     box-shadow:0 1px 1px rgba(80,56,24,.08), inset 0 1px 0 rgba(255,255,255,.8);
     min-width:0;
   }
@@ -632,6 +645,13 @@
   .d.is-hol, .d.is-sub{color:#c6251f; font-weight:800;}
   .d.is-sub::after{content:"代"; position:absolute; top:-.4px; right:0; font-size:4.7px; font-weight:700; line-height:1; color:#c6251f; opacity:.88;}
   .d.is-long{background:linear-gradient(180deg, rgba(250,196,138,.6) 0%, rgba(248,182,118,.48) 100%); box-shadow:0 .5px 0 rgba(190,110,50,.22);}
+  /* v3.5: 상단 요약 숫자 4개 클릭 → 해당 날짜만 선명 강조(scale 1.06 + 하이라이트 링) · 나머지 날짜 흐림(0.22) */
+  .yv-grid .d{transition:opacity .18s ease, transform .16s ease, background .16s ease, box-shadow .16s ease;}
+  .yv-grid.is-filtering .d.is-dim{opacity:.22;}
+  .yv-grid.is-filtering .d.is-hl{opacity:1; transform:scale(1.06); z-index:4; color:#7a1a10 !important;
+    background:linear-gradient(180deg,#ffe999 0%,#ffd463 100%);
+    box-shadow:0 0 0 1.5px #b82924, 0 2px 5px -1px rgba(140,70,10,.45);}
+  .yv-grid.is-filtering .d.is-hl .dnum{font-weight:900;}
   .d:active{transform:scale(.9);}
   .d:focus-visible{outline:1.5px solid #1f5aa8; outline-offset:0;}
   .d .cl{position:absolute; left:-1.5px; top:-1.5px; width:calc(100% + 3px); height:calc(100% + 3px); overflow:visible; pointer-events:none; opacity:0;}
@@ -682,17 +702,20 @@
      v3.1 추가분 — 다꾸 스티커 5종 · 한 줄 메모 바텀시트 · 내 기념일 모아보기
      ═══════════════════════════════════════════════════════════════ */
 
-  /* ── 달력 날짜 칸: v3.4 — 반투명 이모지 오버레이 제거!
-        선명한 카테고리 컬러 원형 링(1.8px solid) + 부드러운 파스텔 틴트 배경 위에 날짜 숫자(Noto Sans KR bold)가 100% 또렷 ── */
+  /* ── 달력 날짜 칸: v3.5 — 스티커가 있는 날은 날짜 숫자 대신 큰 스티커 이모지(13px) + 은은한 파스텔 원형 틴트 ── */
   .mc-days{align-items:stretch;}
   .d{height:auto;min-height:13.8px;}
   .d .dnum{position:relative;display:block;line-height:1;z-index:2;font-variant-numeric:lining-nums tabular-nums;}
-  .d.has-stk .dnum{font-weight:800;}
-  .d .stk-b{position:absolute;left:50%;top:50%;width:14.8px;height:14.8px;margin:-7.4px 0 0 -7.4px;z-index:1;
+  .d.has-stk .dnum{display:none;}
+  .d .stk-b{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;z-index:1;
     display:block;border-radius:50%;
-    background:var(--sk-bg,#fde2e5);border:1.8px solid var(--sk-ring,#e05a6d);
-    opacity:1;pointer-events:none;box-sizing:border-box;
-    box-shadow:0 .5px 1.2px rgba(80,56,24,.18), 0 0 3.5px -1px var(--sk-ring,#e05a6d);}
+    background:var(--sk-bg,#fde2e5);border:1.2px solid var(--sk-ring,#e05a6d);
+    opacity:.97;pointer-events:none;box-sizing:border-box;
+    box-shadow:0 .5px 1.2px rgba(80,56,24,.16);}
+  .d .stk-e{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:none;
+    font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;
+    font-size:13px;line-height:1;font-weight:400;pointer-events:none;}
+  .d.has-stk .stk-e{display:block;}
   .d.has-note::before{content:"";position:absolute;top:1.6px;right:1.8px;width:3.8px;height:3.8px;border-radius:50%;
     background:#d99a2b;box-shadow:0 0 0 .7px rgba(255,255,255,.85);z-index:3;}
   .d.has-stk.pop .stk-b{animation:stkPop .34s cubic-bezier(.2,1.5,.4,1) both;}
@@ -1020,18 +1043,18 @@
   <div class="yv-sheet">
     <div class="yv-tape" aria-hidden="true"><span class="t-cal">CALENDAR</span><span class="t-sep">·</span><span class="t-yr">2027</span></div>
     <header class="yv-head">
-      <div class="yv-kicker">附錄 · 진짜 옛날 일력 뒷면</div>
       <h1 class="yv-title"><span class="yv-y">2027</span> 한눈에 달력</h1>
       <p class="yv-sub">丁未年 · 1월 1일 금요일 ~ 12월 31일 금요일 · 365일</p>
-      <div class="yv-stats" aria-label="2027년 공휴일 요약">
-        <div><b>72</b><span>실질 공휴일</span></div>
-        <div><b>7</b><span>대체공휴일</span></div>
-        <div><b>119</b><span>주 5일 휴일</span></div>
-        <div><b>10</b><span>3일 이상 연휴</span></div>
+      <div class="yv-stats" aria-label="2027년 공휴일 요약 — 누르면 달력에서 해당 날짜를 강조">
+        <button type="button" class="yv-stat" data-filter="real" data-n="72" aria-pressed="false"><b>72</b><span>실질 공휴일</span></button>
+        <button type="button" class="yv-stat" data-filter="sub" data-n="7" aria-pressed="false"><b>7</b><span>대체공휴일</span></button>
+        <button type="button" class="yv-stat" data-filter="week" data-n="119" aria-pressed="false"><b>119</b><span>주 5일 휴일</span></button>
+        <button type="button" class="yv-stat" data-filter="long" data-n="10" aria-pressed="false"><b>10</b><span>3일 이상 연휴</span></button>
       </div>
+      <p class="yv-fnote" id="filterNote" role="status" aria-live="polite" hidden><span></span></p>
     </header>
     <div class="yv-tips">
-      <div class="yv-tips-head"><span class="yv-chip">황금연휴 10번 · 연차 꿀팁</span></div>
+      <div class="yv-tips-head"><span class="yv-chip">2027 연차 꿀팁</span></div>
       <ul>
         <li><span><b class="tw">5/4(화)</b> 1일 연차</span><span class="tr"><i>→</i>5/1~5 · 5일</span></li>
         <li><span><b class="tw">5/14(금)</b> 1일 연차</span><span class="tr"><i>→</i>5/13~16 · 4일</span></li>
@@ -1293,6 +1316,11 @@
   if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
 
   /* ═════════ 7) 폴백 소리: 실제 녹음(MP3) 1순위 → 같은 녹음(AudioContext 버퍼) → 다층 물리 합성 ═════════ */
+  /* v3.5: 책장 넘김 ↔ 종이 소리 1:1 싱크
+     tear_paper.mp3 실측 1.22775s · 넘김 1.32s → playbackRate = 1.22775 / 1.32 = 0.930113… (소리 길이 1.32s) */
+  var TEAR_NATIVE_S = 1.22775;
+  var TURN_MS = 1320;
+  var TEAR_RATE = TEAR_NATIVE_S / (TURN_MS / 1000);
   var audioEl = new Audio('./tear_paper.mp3');
   audioEl.id = 'tearAudio';
   audioEl.preload = 'auto';
@@ -1301,8 +1329,21 @@
   audioEl.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9px;top:-9px;';
   body.appendChild(audioEl);
   var audioBroken = false, unlocked = false, AC = null, mp3Buf = null, mp3Decoding = false, tearRequested = false;
-  window.__calAudio = { last: 'none', unlocked: false, ctx: '' };
+  window.__calAudio = { last: 'none', unlocked: false, ctx: '', startedAt: 0, endedAt: 0, t0: 0, rate: 0, nativeDur: 0, turnMs: TURN_MS };
   audioEl.addEventListener('error', function(){ audioBroken = true; });
+  audioEl.addEventListener('ended', function(){ window.__calAudio.endedAt = performance.now(); });
+  function tearRateNow(){
+    var dur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : TEAR_NATIVE_S;
+    return dur / (TURN_MS / 1000);
+  }
+  function applyTearRate(){
+    try {
+      var rate = tearRateNow();
+      audioEl.playbackRate = rate;
+      window.__calAudio.rate = +rate.toFixed(6);
+      window.__calAudio.nativeDur = +(isFinite(audioEl.duration) ? audioEl.duration : TEAR_NATIVE_S).toFixed(5);
+    } catch (e) {}
+  }
 
   function getAC(){
     if (AC) return AC;
@@ -1481,6 +1522,7 @@
     try {
       if (ac.state !== 'running') ac.resume();
       var src = ac.createBufferSource(); src.buffer = mp3Buf;
+      try { src.playbackRate.value = mp3Buf.duration / (TURN_MS / 1000); } catch (e) {}
       var g = ac.createGain(); g.gain.value = 0.72;
       src.connect(g); g.connect(ac.destination);
       src.start(0);
@@ -1492,6 +1534,10 @@
   function playTearSound(){
     tearRequested = true;
     stopSynth();
+    applyTearRate();
+    window.__calAudio.t0 = turnState.t0;
+    window.__calAudio.startedAt = 0;
+    window.__calAudio.endedAt = 0;
     var fell = false;
     function fallback(){
       if (fell) return; fell = true;
@@ -1505,14 +1551,29 @@
         var p = audioEl.play();
         if (p && p.catch){
           window.__calAudio.last = 'mp3-pending';
-          p.then(function(){ window.__calAudio.last = 'mp3'; }).catch(function(){ fallback(); });
+          p.then(function(){ window.__calAudio.last = 'mp3'; window.__calAudio.startedAt = performance.now(); }).catch(function(){ fallback(); });
           return;
         }
-        window.__calAudio.last = 'mp3';
+        window.__calAudio.last = 'mp3'; window.__calAudio.startedAt = performance.now();
         return;
       } catch (e) {}
     }
     fallback();
+  }
+  function primeAudioInGesture(){
+    /* v3.5: 탭 제스처 안에서 iOS 오디오 잠금 해제(play → pause · currentTime 0) + playbackRate 적용 + AudioContext resume.
+       실제 종이 소리는 넘김 첫 프레임(t0)에 playTearSound() 로 정확히 시작한다. */
+    try { audioEl.muted = false; } catch (e) {}
+    applyTearRate();
+    try {
+      audioEl.currentTime = 0;
+      var p0 = audioEl.play();
+      audioEl.pause();
+      audioEl.currentTime = 0;
+      if (p0 && p0.catch) p0.catch(function(){});
+    } catch (e) {}
+    var ac = getAC();
+    if (ac){ try { if (ac.state !== 'running') ac.resume(); } catch (e) {} }
   }
   function stopSound(){
     try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
@@ -1683,8 +1744,8 @@
   var gradShade = document.getElementById('curlShadeGrad');
   var gradEdge = document.getElementById('curlEdgeGrad');
 
-  var TURN_MS = 1450;                        /* v3.4: 책장 넘김 0.96s → 1.45s (부드러운 cubic ease-in-out) */
   var TURN_WARM_FRAMES = 2;                  /* v3.4: 탭 직후 2 rAF 웜업(~60~100ms) 뒤 첫 페인트 시점을 t0 로 고정 → 첫 프레임 누락 0% */
+  /* TURN_MS = 1320 (v3.5) — 오디오 상수와 함께 위에서 정의 */
   var CURL_N = 30;                           /* 접힘선 곡선 샘플 수 */
   var CURL_BOW = 20;                         /* 접힘선 가운데가 앞서 나가는 곡률(px) */
   var CURL_SHADE_D = 34;                     /* 드러난 1/1 시트 위 접힘 그림자 깊이(px) */
@@ -1819,6 +1880,7 @@
     turnState.phase = 'done';
     turnState.p = 1;
     turnState.s = S_END;
+    turnState.endAt = performance.now();
     animating = false;
     decSheet.style.clipPath = '';
     decSheet.style.webkitClipPath = '';
@@ -1836,10 +1898,10 @@
     clearPayoffTimers(); clearWriting(); stopSpark();
     srStatus.textContent = '12월 31일 장을 뜯는 중입니다.';
     vibrate(30);
-    playTearSound();                               /* 실제 종이 뜯김 소리 tear_paper.mp3 (volume 0.72) */
+    primeAudioInGesture();                         /* v3.5: 제스처 안에서 오디오 잠금 해제·재생 속도 준비 (실제 play 는 t0 첫 프레임) */
     body.dataset.state = 'tearing';
     turnState.active = true; turnState.phase = 'warmup'; turnState.p = 0; turnState.s = S_START; turnState.frames = 0;
-    turnState.warmFrames = 0; turnState.warmMs = 0; turnState.t0 = 0;
+    turnState.warmFrames = 0; turnState.warmMs = 0; turnState.t0 = 0; turnState.endAt = 0;
     turnState.tapAt = performance.now();
     drawCurl(S_START);
     /* v3.4: 첫 탭에서 브라우저 페인트가 바쁘면 넘김이 중간 없이 바로 1로 건너뛰던 문제
@@ -1853,6 +1915,7 @@
         turnState.t0 = performance.now();
         turnState.warmMs = Math.round(turnState.t0 - turnState.tapAt);
         turnState.phase = 'turn';
+        playTearSound();                           /* v3.5: 넘김 첫 프레임(t0)과 같은 순간에 종이 소리 시작 · 1.32s 뒤 넘김과 함께 끝 */
         turnState.raf = requestAnimationFrame(curlTick);
       });
     });
@@ -2060,16 +2123,18 @@
     var b = cellByKey[key]; if (!b) return;
     var a = annivs[key];
     b.classList.remove('has-stk', 'has-note');
-    var oldB = b.querySelector('.stk-b'); if (oldB && oldB.parentNode) oldB.parentNode.removeChild(oldB);
+    [].forEach.call(b.querySelectorAll('.stk-b, .stk-e'), function(n){ if (n.parentNode) n.parentNode.removeChild(n); });
     b.style.removeProperty('--sk-bg'); b.style.removeProperty('--sk-ring');
     b.setAttribute('aria-pressed', a ? 'true' : 'false');
+    b.setAttribute('aria-label', (b.dataset.baseLabel || '') + (a && a.s ? ' · ' + STICKERS[a.s].label : (a && a.m ? ' · 메모 ' + a.m : '')));
     if (a && a.s){
       var st = STICKERS[a.s];
       b.classList.add('has-stk');
       b.style.setProperty('--sk-bg', st.bg); b.style.setProperty('--sk-ring', st.ring);
-      /* v3.4: 반투명 이모지 오버레이 제거 — 선명한 컬러 링 + 파스텔 틴트 원 위에 숫자만 또렷하게 (이모지는 하단 목록에서 크게) */
+      /* v3.5: 날짜 숫자(.dnum) 숨김 — 칸 정중앙에 큰 스티커 이모지(13px) + 은은한 파스텔 원형 틴트 */
       var badge = document.createElement('span'); badge.className = 'stk-b'; badge.setAttribute('aria-hidden', 'true');
-      b.appendChild(badge);
+      var emo = document.createElement('span'); emo.className = 'stk-e'; emo.setAttribute('aria-hidden', 'true'); emo.textContent = st.emoji;
+      b.appendChild(badge); b.appendChild(emo);
     } else if (a && a.m){
       b.classList.add('has-note');
     }
@@ -2201,7 +2266,11 @@
         if (YLONGSET[key]) b.classList.add('is-long');
         var dkey = dateKey(m, d);
         b.dataset.key = dkey;
-        b.setAttribute('aria-label', '2027년 ' + m + '월 ' + d + '일 ' + DOW_S[col] + '요일' + (YHOL[key] ? ' ' + YHOL[key] : ''));
+        /* v3.5 필터 태그: S=일요일 · T=토요일 · H=YHOL(공휴일) · B=YSUB(대체) · L=YLONGSET(3일 이상 연휴) */
+        b.dataset.tags = (col === 0 ? 'S' : '') + (col === 6 ? 'T' : '') + (YHOL[key] ? 'H' : '') + (YSUB[key] ? 'B' : '') + (YLONGSET[key] ? 'L' : '');
+        var baseLabel = '2027년 ' + m + '월 ' + d + '일 ' + DOW_S[col] + '요일' + (YHOL[key] ? ' ' + YHOL[key] : '');
+        b.dataset.baseLabel = baseLabel;
+        b.setAttribute('aria-label', baseLabel);
         b.setAttribute('aria-pressed', annivs[dkey] ? 'true' : 'false');
         var num = document.createElement('span'); num.className = 'dnum'; num.textContent = String(d);
         b.appendChild(num);
@@ -2219,10 +2288,71 @@
     yearGrid.appendChild(frag);
     Object.keys(cellByKey).forEach(paintCell);
     updateAnnivUI();
+    computeFilterCounts();
   }
+
+  /* ═════════ v3.5: 상단 요약 숫자 4개 → 달력 날짜 강조 필터 (웹 전용 · PNG 는 항상 전체)
+       72 실질 공휴일 = 일요일(S) + YHOL(H) · 7 대체공휴일 = YSUB(B)
+       119 주 5일 휴일 = 토요일(T) + 일요일(S) + YHOL(H) · 10 3일 이상 연휴 = YLONGSET(L) 31일 ═════════ */
+  var FILTERS = {
+    real: { label: '실질 공휴일', unit: '일', match: function(t){ return t.indexOf('S') >= 0 || t.indexOf('H') >= 0; } },
+    sub:  { label: '대체공휴일', unit: '일', match: function(t){ return t.indexOf('B') >= 0; } },
+    week: { label: '주 5일 휴일', unit: '일', match: function(t){ return t.indexOf('S') >= 0 || t.indexOf('T') >= 0 || t.indexOf('H') >= 0; } },
+    long: { label: '3일 이상 연휴', unit: '번', match: function(t){ return t.indexOf('L') >= 0; } }
+  };
+  var filterState = { key: '', count: 0, days: 0 };
+  var filterNoteEl = document.getElementById('filterNote');
+  var filterBtns = [].slice.call(document.querySelectorAll('.yv-stats .yv-stat'));
+  var filterCounts = {};
+  function computeFilterCounts(){
+    filterCounts = {};
+    var cells = yearGrid.querySelectorAll('.d[data-tags]');
+    Object.keys(FILTERS).forEach(function(k){
+      var n = 0;
+      [].forEach.call(cells, function(c){ if (FILTERS[k].match(c.dataset.tags)) n++; });
+      filterCounts[k] = n;
+    });
+    window.__ny2027FilterCounts = filterCounts;
+  }
+  function applyFilter(key){
+    if (key && !FILTERS[key]) key = '';
+    if (filterState.key === key) key = '';          /* 같은 카드 다시 탭 → 해제 */
+    buildYear();
+    filterState.key = key;
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.filter === key ? 'true' : 'false'); });
+    if (!key){
+      yearGrid.classList.remove('is-filtering');
+      [].forEach.call(yearGrid.querySelectorAll('.d.is-hl, .d.is-dim'), function(c){ c.classList.remove('is-hl', 'is-dim'); });
+      filterState.count = 0; filterState.days = 0;
+      filterNoteEl.hidden = true; filterNoteEl.querySelector('span').textContent = '';
+      return;
+    }
+    var f = FILTERS[key];
+    yearGrid.classList.add('is-filtering');
+    var days = 0;
+    [].forEach.call(yearGrid.querySelectorAll('.d[data-tags]'), function(c){
+      var on = f.match(c.dataset.tags);
+      c.classList.toggle('is-hl', on);
+      c.classList.toggle('is-dim', !on);
+      if (on) days++;
+    });
+    var btn = filterBtns.filter(function(b){ return b.dataset.filter === key; })[0];
+    var n = btn ? btn.dataset.n : String(days);
+    filterState.count = +n; filterState.days = days;
+    filterNoteEl.querySelector('span').textContent = f.label + ' ' + n + f.unit + (key === 'long' ? '(' + days + '일)' : '') + ' 강조 중 · 다시 눌러 해제';
+    filterNoteEl.hidden = false;
+  }
+  filterBtns.forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      applyFilter(b.dataset.filter);
+      try { if (navigator.vibrate) navigator.vibrate(6); } catch (err) {}
+    });
+  });
 
   function openYear(){
     buildYear();
+    applyFilter('');
     clearPayoffTimers();
     document.documentElement.classList.add('year-open');
     body.classList.add('year-open');
@@ -2295,12 +2425,11 @@
     vg.addColorStop(0, 'rgba(80,54,22,0)'); vg.addColorStop(1, 'rgba(80,54,22,.16)');
     c.fillStyle = vg; c.fillRect(0, 0, W, H);
 
-    /* 2) 빈티지 아이보리 테이프 — v3.4: 크림 아이보리(#faf4e6) + 얇은 붉은 이중선(#b82924) 테두리,
+    /* 2) 빈티지 아이보리 명패 — v3.5: 기울기 0deg 수평 · 크림 아이보리(#faf4e6) + 얇은 붉은 이중선(#b82924) 테두리,
        CALENDAR #1e3a5f(Playfair italic 900) · 2027 #b82924(Noto Sans KR 900) — 웹 .yv-tape 와 동일 */
     (function(){
       var tw = 430, th = 58, tx = (W - tw) / 2, ty = 32;
       c.save();
-      c.translate(W / 2, ty + th / 2); c.rotate(-0.018); c.translate(-W / 2, -(ty + th / 2));
       c.fillStyle = '#faf4e6'; roundRect(c, tx, ty, tw, th, 3); c.fill();
       var bgGrad = c.createLinearGradient(0, ty, 0, ty + th);
       bgGrad.addColorStop(0, 'rgba(255,255,255,.42)'); bgGrad.addColorStop(1, 'rgba(214,186,134,.12)');
@@ -2365,7 +2494,7 @@
       var mcol = (m - 1) % 3, mrow = Math.floor((m - 1) / 3);
       var cx0 = GX + mcol * (cw + GGAP), cy0 = GY + mrow * (ch + GGAP);
       roundRect(c, cx0, cy0, cw, ch, 8);
-      c.fillStyle = 'rgba(255,253,247,.78)'; c.fill();
+      c.fillStyle = '#FFFEFA'; c.fill();      /* v3.5: 12개월 카드 바탕 = 따뜻한 순백 #FFFEFA */
       c.lineWidth = 1.5; c.strokeStyle = 'rgba(120,96,60,.34)'; c.stroke();
       c.textAlign = 'left'; c.fillStyle = '#1f3556'; c.font = '900 30px "Noto Sans KR", sans-serif';
       c.fillText(String(m), cx0 + 14, cy0 + 38);
@@ -2397,20 +2526,23 @@
         var compact = memos.length > 0;
         var numColor = (cc === 0 || isHol || isSub) ? '#c6251f' : (cc === 6 ? '#1f5aa8' : '#3b3326');
         var numFont = (isHol || isSub || cc === 0 ? '800 ' : '600 ') + '19px "Noto Sans KR", sans-serif';
-        /* v3.4: 반투명 이모지 오버레이 제거 — 선명한 카테고리 컬러 원형 링(1.8px×2.77≈4px) + 부드러운 파스텔 틴트 배경 위에
-           날짜 숫자(Noto Sans KR bold)가 100% 또렷 (이모지는 하단 '내 기념일' 목록에서 크게) */
+        /* v3.5: 스티커 있는 날 = 숫자 대신 큰 스티커 이모지(24px · 메모 있을 때 22px) + 은은한 파스텔 원형 배경 */
         if (hasStk){
           var st = STICKERS[av.s];
-          var cbr = compact ? 12.4 : 14.2;
+          var cbr = compact ? 12.6 : 15.4;
           c.save();
           c.beginPath(); c.arc(ddx, ddy, cbr, 0, 6.2832);
           c.fillStyle = st.bg; c.globalAlpha = 1; c.fill();
-          c.lineWidth = compact ? 3.0 : 3.6; c.strokeStyle = st.ring; c.stroke();
+          c.lineWidth = compact ? 2.4 : 3.0; c.strokeStyle = st.ring; c.stroke();
           c.restore();
+          c.fillStyle = '#000'; c.font = (compact ? 22 : 24) + 'px ' + EMOJI_FONT;
+          c.textBaseline = 'middle'; c.textAlign = 'center';
+          c.fillText(st.emoji, ddx, ddy + 1.2);
+        } else {
+          c.fillStyle = numColor; c.font = numFont;
+          c.textBaseline = 'middle'; c.textAlign = 'center';
+          c.fillText(String(d), ddx, ddy + 1);
         }
-        c.fillStyle = numColor; c.font = numFont;
-        c.textBaseline = 'middle'; c.textAlign = 'center';
-        c.fillText(String(d), ddx, ddy + 1);
         if (isSub){
           c.font = '700 10px "Noto Sans KR", sans-serif'; c.fillStyle = '#c6251f';
           c.textAlign = 'right'; c.fillText('代', ddx + cw7 / 2 - 1, ddy - rowH / 2 + 6);
@@ -2495,7 +2627,7 @@
       '900 80px "Noto Sans KR"', '900 32px "Noto Sans KR"', '900 30px "Noto Sans KR"', '900 27px "Noto Sans KR"', '900 22px "Noto Sans KR"',
       '800 20px "Noto Sans KR"', '600 20px "Noto Sans KR"', '700 18px "Noto Sans KR"', '800 17px "Noto Sans KR"',
       '700 21px "Noto Sans KR"', '700 15px "Noto Sans KR"', '700 14px "Noto Sans KR"', '600 15px "Noto Sans KR"', '600 13px "Noto Sans KR"', '700 10px "Noto Sans KR"',
-      '22px "Noto Color Emoji"'
+      '22px "Noto Color Emoji"', '24px "Noto Color Emoji"'
     ];
     return Promise.all(specs.map(function(s){
       try { return document.fonts.load(s, '2027 한눈에 달력 丁未年 代 공휴일 🎂✈️💍🏥⭐️📝'); } catch (e) { return null; }
@@ -2549,7 +2681,7 @@
     closeYear: closeYear,
     buildCanvas: buildYearCanvas,
     savePNG: saveYearPNG,
-    vstate: function(){ return { active: turnState.active, phase: turnState.phase, p: +turnState.p.toFixed(3), s: +turnState.s.toFixed(1), frames: turnState.frames, warmFrames: turnState.warmFrames, warmMs: turnState.warmMs, turnMs: TURN_MS, audio: window.__calAudio.last, state: body.dataset.state }; },
+    vstate: function(){ return { active: turnState.active, phase: turnState.phase, p: +turnState.p.toFixed(3), s: +turnState.s.toFixed(1), frames: turnState.frames, warmFrames: turnState.warmFrames, warmMs: turnState.warmMs, turnMs: TURN_MS, audio: window.__calAudio.last, state: body.dataset.state, t0: turnState.t0, endAt: turnState.endAt || 0 }; },
     spark: function(){ return { count: sparkParts.length, total: SPARK_N, cx: SPARK_CX, cy: SPARK_CY, ms: SPARK_MS, running: !!sparkRAF, canvasOn: sparkCanvas.classList.contains('is-on') }; },
     curl: function(){ return turnState; },
     annivs: function(){ return JSON.parse(JSON.stringify(annivs)); },
@@ -2557,7 +2689,9 @@
     closeSheet: closeStickerSheet,
     seq: SEQ,
     payoffT0: function(){ return window.__ny2027PayoffT0 || 0; },
-    circles: function(){ return Object.keys(annivs); }   /* v3.x 호환 */
+    circles: function(){ return Object.keys(annivs); },   /* v3.x 호환 */
+    setFilter: applyFilter,
+    filterState: function(){ return { key: filterState.key, count: filterState.count, days: filterState.days, counts: filterCounts }; }
   };
 
   /* ── 초기 상태 ── */
