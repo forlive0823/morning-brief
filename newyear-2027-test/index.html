@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<!--
+  2027 첫 해 띄우기 · v2 시안 (2027.01.01 신정 고객용 인터랙티브 카드 · 애국가 해돋이 색감·광채)
+  · 파라미터 : ?to=이름  (예: ?to=최윤정고객님 → TO. 최윤정고객님, 없으면 TO. 소중한 분께)
+  ·           ?t=c     (친구·가족용 편한 말 톤 자동 전환)
+  ·           ?progress=0.48 (검수용: 지정한 해돋이 지점에서 정지)
+  · 흐름 : 새벽(0) → 화면을 위로 밀어 해돋이(0→1) → 아침 완료 + 소원 풍등 띄우기
+  · 파일 : og_sunrise_v2.png (1200×630 카카오톡 미리보기)
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 새해 첫 해 · 신철규 드림</title>
+<meta name="description" content="어둠을 밀어 올리면 새해 첫 해가 뜹니다. 손가락으로 해를 밀어 올려 새해 인사를 확인해 보세요.">
+<meta name="theme-color" content="#0B1F42">
+
+<!-- Open Graph (KakaoTalk preview) — Phase 3 배포 시 절대 URL로 교체 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 새해 첫 해">
+<meta property="og:title" content="2027 새해 첫 해 · 신철규 드림">
+<meta property="og:description" content="해를 위로 밀어 올려 새해 첫 인사 확인하기 →">
+<meta property="og:url" content="https://forlive0823.github.io/morning-brief/newyear-2027-test/">
+<meta property="og:image" content="https://forlive0823.github.io/morning-brief/newyear-2027-test/og_sunrise_v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 새해 첫 해 · 신철규 드림 미리보기">
+<meta property="og:locale" content="ko_KR">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 새해 첫 해 · 신철규 드림">
+<meta name="twitter:description" content="해를 위로 밀어 올려 새해 첫 인사 확인하기 →">
+<meta name="twitter:image" content="https://forlive0823.github.io/morning-brief/newyear-2027-test/og_sunrise_v2.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230b1f42'/%3E%3Cstop offset='.55' stop-color='%23265d9e'/%3E%3Cstop offset='.86' stop-color='%23ff7b24'/%3E%3Cstop offset='1' stop-color='%23ffe066'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='44' r='12' fill='%23fffdf2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap">
+<style>
+  :root{
+    --cream:#F4F8FF;
+    --champagne:#E3EEFB;
+    --gold:#FFD37E;
+    --ink:#0F2744;
+    --ink-soft:rgba(16,38,64,.94);
+    --ink-kicker:#123A66;
+    --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;
+    --serif:'Noto Serif KR','Noto Serif CJK KR','AppleMyungjo',serif;
+    --horizon:60vh;
+    --sun-top:260px;
+    --lift-gap:100px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    background:#0B1F42;
+    color:var(--cream);
+    font-family:var(--sans);
+    font-variant-numeric:lining-nums tabular-nums;
+    word-break:keep-all;
+    line-break:strict;
+    overflow-wrap:break-word;
+    overflow:hidden;
+    overscroll-behavior:none;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+  [hidden]{display:none !important;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;}
+
+  /* ---------- full-bleed living sky canvas ---------- */
+  .scene{
+    position:fixed; inset:0; overflow:hidden; z-index:0;
+    touch-action:none; user-select:none; -webkit-user-select:none;
+    cursor:grab; -webkit-tap-highlight-color:transparent;
+  }
+  .scene.grabbing{cursor:grabbing;}
+  #sky{position:absolute; inset:0; display:block; width:100%; height:100%;}
+
+  /* ---------- 1) 새벽 헤더 ---------- */
+  .intro{
+    position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top, 0px) + 38px);
+    padding:0 20px; text-align:center; pointer-events:none; z-index:3;
+    will-change:opacity;
+  }
+  .intro__date{
+    margin:0 0 15px; font-weight:600; font-size:11px; letter-spacing:.44em; padding-left:.44em;
+    color:#EBCB86; text-shadow:0 0 20px rgba(233,199,126,.38);
+  }
+  .intro__to{
+    margin:0 0 11px; font-family:var(--serif); font-weight:600; font-size:15px;
+    color:#F8EFDB; letter-spacing:.02em; line-height:1.3;
+  }
+  .intro__to .to{
+    font-family:var(--sans); font-weight:600; font-size:.68em; letter-spacing:.26em;
+    color:#D9B56C; margin-right:3px; vertical-align:1.5px;
+  }
+  .intro__msg{
+    margin:0; font-size:12.5px; font-weight:400; line-height:1.62;
+    color:rgba(233,229,246,.88); letter-spacing:.005em;
+    text-shadow:0 1px 14px rgba(2,6,18,.45);
+  }
+
+  /* ---------- 1) 해를 밀어 올리라는 안내 pill ---------- */
+  .lift{
+    position:absolute; left:50%; top:calc(var(--horizon) - var(--lift-gap));
+    transform:translate(-50%,-50%); z-index:4;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:9px 17px 9px 12px; border-radius:999px;
+    background:rgba(10,24,52,.56); border:1px solid rgba(240,214,150,.46);
+    color:#F8EEDB; font-size:12px; font-weight:500; letter-spacing:.02em; white-space:nowrap;
+    box-shadow:0 8px 26px rgba(0,0,0,.30), inset 0 0 0 1px rgba(255,255,255,.04), 0 0 26px rgba(240,170,110,.18);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    will-change:opacity; cursor:pointer;
+  }
+  .lift:focus-visible{outline:2px solid #F3D58F; outline-offset:3px;}
+  .lift__arrow{width:20px; height:20px; display:grid; place-items:center; flex:0 0 auto;}
+  .lift__arrow svg{width:19px; height:19px; display:block; animation:arrowBob 1.5s ease-in-out infinite;}
+  @keyframes arrowBob{
+    0%,100%{transform:translateY(3px); opacity:.5;}
+    50%{transform:translateY(-3px); opacity:1;}
+  }
+
+  /* ---------- 3) 아침 완료 타이포그래피 (박스 없음, 하늘 위 여백에) ---------- */
+  .complete{
+    position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top, 0px) + 34px);
+    height:calc(var(--sun-top) - env(safe-area-inset-top, 0px) - 34px);
+    display:flex; align-items:center; justify-content:center;
+    padding:0 20px; text-align:center; pointer-events:none; z-index:3;
+    color:var(--ink); will-change:opacity;
+  }
+  .complete__inner{
+    transform-origin:50% 50%; max-width:560px; width:100%;
+  }
+  .complete__kicker{
+    margin:0 0 10px; font-family:var(--sans); font-weight:700;
+    font-size:clamp(9.5px, 2.75vw, 12.5px); letter-spacing:.34em; padding-left:.34em;
+    color:var(--ink-kicker); text-shadow:0 1px 0 rgba(255,255,255,.42);
+  }
+  .complete__title{
+    margin:0; font-family:var(--serif); font-weight:900;
+    font-size:clamp(24px, 8vw, 46px); line-height:1.32; letter-spacing:-.01em;
+    color:#0F2744;
+    text-shadow:0 1px 0 rgba(255,255,255,.38), 0 6px 26px rgba(255,250,235,.34);
+  }
+  .complete__title span{display:block;}
+  .complete__rule{
+    width:38px; height:1px; margin:14px auto 13px;
+    background:linear-gradient(90deg, rgba(15,39,68,0), rgba(15,39,68,.72), rgba(15,39,68,0));
+  }
+  .complete__greet{
+    margin:0; font-family:var(--sans); font-weight:500;
+    font-size:clamp(9.6px, 2.95vw, 16px); line-height:1.8; letter-spacing:-.005em;
+    color:var(--ink-soft); text-shadow:0 1px 0 rgba(255,255,255,.30);
+  }
+  .complete__greet span{display:block;}
+  .complete__sign{
+    margin:12px 0 0; font-family:var(--serif); font-weight:700;
+    font-size:clamp(11px, 3.1vw, 15px); letter-spacing:.16em; padding-left:.16em;
+    color:#1B3E68; text-shadow:0 1px 0 rgba(255,255,255,.30);
+  }
+
+  /* ---------- 3) 풍등 덕담 한 줄 ---------- */
+  .wishline{
+    position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom, 0px) + 132px);
+    transform:translateY(8px); width:max-content; max-width:calc(100% - 30px); margin:0 auto;
+    padding:8px 15px; border-radius:999px;
+    background:rgba(11,21,44,.66); border:1px solid rgba(255,236,200,.26);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    color:#FFF7E8; font-size:clamp(10.8px, 2.95vw, 13px); font-weight:500;
+    letter-spacing:.005em; line-height:1.48; text-align:center;
+    opacity:0; transition:opacity .55s ease, transform .55s ease;
+    pointer-events:none; z-index:4; will-change:opacity, transform;
+  }
+  .wishline.show{opacity:1; transform:translateY(0);}
+
+  /* ---------- 3) 풍등 소원 바 (모달 없음) ---------- */
+  .wishbar{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:0 14px calc(env(safe-area-inset-bottom, 0px) + 14px);
+    display:flex; flex-direction:column; gap:8px; z-index:5;
+    opacity:0; transform:translateY(10px); pointer-events:none; will-change:opacity, transform;
+  }
+  .wishbar__chips{display:flex; justify-content:center; gap:6px; flex-wrap:nowrap;}
+  .chip{
+    flex:0 0 auto; padding:7px 11px; border-radius:999px;
+    background:rgba(14,26,52,.52); border:1px solid rgba(255,236,200,.36);
+    color:#FFF4DF; font-size:11.5px; font-weight:600; letter-spacing:.02em;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    box-shadow:0 2px 10px rgba(6,14,32,.22);
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+  }
+  .chip:active{transform:scale(.93); background:rgba(255,220,150,.30);}
+  .chip:focus-visible, .wishbar__send:focus-visible, .again:focus-visible{outline:2px solid #FFE2A0; outline-offset:2px;}
+  .wishbar__form{display:flex; gap:8px; align-items:stretch; width:100%; max-width:420px; margin:0 auto;}
+  .wishbar__input{
+    flex:1 1 auto; min-width:0; height:40px; padding:0 15px; border-radius:999px;
+    border:1px solid rgba(255,236,200,.34); background:rgba(12,24,48,.52);
+    color:#FFF7E8; font:inherit; font-size:12.5px; outline:none;
+    -webkit-appearance:none; appearance:none;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  }
+  .wishbar__input::placeholder{color:rgba(255,244,225,.64);}
+  .wishbar__input:focus{border-color:rgba(255,226,160,.80); background:rgba(12,24,48,.66);}
+  .wishbar__send{
+    flex:0 0 auto; height:40px; padding:0 17px; border-radius:999px;
+    background:linear-gradient(180deg,#FFE3A6,#F4BC63); color:#402108;
+    font-weight:800; font-size:12.5px; letter-spacing:.02em;
+    box-shadow:0 4px 14px rgba(120,60,10,.28);
+    transition:transform .15s ease;
+  }
+  .wishbar__send:active{transform:scale(.95);}
+
+  /* ---------- 재실행 (아주 작게) ---------- */
+  .again{
+    position:absolute; top:calc(env(safe-area-inset-top, 0px) + 12px); left:14px; z-index:6;
+    padding:6px 11px; border-radius:999px;
+    background:rgba(255,252,244,.52); border:1px solid rgba(15,39,68,.26);
+    color:#123A63; font-size:10.5px; font-weight:600; letter-spacing:.01em;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    opacity:0; pointer-events:none; will-change:opacity;
+  }
+  .again:active{transform:scale(.95);}
+
+  .sr{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+
+  @media (max-width: 350px){
+    .chip{padding:6px 8px; font-size:10.6px;}
+    .wishbar__chips{gap:4px;}
+    .wishbar__form{gap:6px;}
+    .wishbar__send{padding:0 13px;}
+    .wishbar{padding-left:10px; padding-right:10px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .lift__arrow svg{animation:none;}
+    .wishline{transition:none;}
+    .chip, .wishbar__send{transition:none;}
+  }
+</style>
+</head>
+<body>
+<main class="scene" id="scene" aria-label="2027년 새해 첫 해 띄우기">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- 1) 새벽 헤더 -->
+  <header class="intro" id="intro">
+    <p class="intro__date">2027 · 01 · 01</p>
+    <p class="intro__to"><span class="to">TO.</span><span id="toName">소중한 분께</span></p>
+    <p class="intro__msg" id="introMsg">어둠을 밀어 올리면 새해 첫 해가 뜹니다.</p>
+  </header>
+
+  <!-- 1) 드래그 안내 (탭·키보드 대체 접근 버튼) -->
+  <button class="lift" id="btnLift" type="button">
+    <span class="lift__arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#F3D58F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 12.5l6-6 6 6"/><path d="M6 18l6-6 6 6" opacity=".38"/>
+      </svg>
+    </span>
+    <span class="lift__label" id="liftLabel">해를 위로 밀어 올려 주세요</span>
+  </button>
+
+  <!-- 3) 아침 완료 인사 -->
+  <section class="complete" id="complete" aria-hidden="true">
+    <div class="complete__inner" id="completeInner">
+      <p class="complete__kicker">2027 · HAPPY NEW YEAR</p>
+      <h1 class="complete__title"><span id="titleA">새해 첫 해처럼</span><span id="titleB">환한 한 해가 되길</span></h1>
+      <div class="complete__rule" aria-hidden="true"></div>
+      <p class="complete__greet"><span id="greetA">2026년, 함께해 주셔서 감사했습니다.</span><span id="greetB">2027년에도 늘 건강하고 평안한 날이 이어지길 바랍니다.</span></p>
+      <p class="complete__sign" id="sign">— 신철규 드림 —</p>
+    </div>
+  </section>
+
+  <!-- 3) 풍등 덕담 -->
+  <p class="wishline" id="wishLine" role="status" aria-live="polite"></p>
+
+  <!-- 3) 풍등 소원 바 -->
+  <div class="wishbar" id="wishbar">
+    <div class="wishbar__chips" id="chips" role="group" aria-label="소원 키워드">
+      <button class="chip" type="button" data-wish="건강">건강</button>
+      <button class="chip" type="button" data-wish="평안">평안</button>
+      <button class="chip" type="button" data-wish="행운">행운</button>
+      <button class="chip" type="button" data-wish="성공">성공</button>
+      <button class="chip" type="button" data-wish="가족">가족</button>
+      <button class="chip" type="button" data-wish="설렘">설렘</button>
+    </div>
+    <form class="wishbar__form" id="wishForm" autocomplete="off">
+      <input class="wishbar__input" id="wishInput" type="text" maxlength="12" enterkeyhint="send" placeholder="직접 적어 보내기" aria-label="소원 직접 적기 (최대 12자)">
+      <button class="wishbar__send" id="wishSend" type="submit">띄우기</button>
+    </form>
+  </div>
+
+  <!-- 재실행 -->
+  <button class="again" id="btnAgain" type="button">↺ 다시 해 띄우기</button>
+
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+var TAU = Math.PI * 2;
+var canvas = document.getElementById('sky');
+var ctx = canvas.getContext('2d');
+var scene = document.getElementById('scene');
+var rootStyle = document.documentElement.style;
+
+/* ================= URL 파라미터 ================= */
+var params = null;
+try { params = new URLSearchParams(window.location.search || ''); } catch (e) { params = null; }
+function qp(key){
+  if (params) { var v = params.get(key); return v == null ? '' : String(v); }
+  var m = (window.location.search || '').match(new RegExp('[?&]' + key + '=([^&]*)'));
+  if (!m) return '';
+  try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
+}
+function cleanName(v){
+  v = String(v || '').replace(/[\u0000-\u001f\u007f<>{}]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (v.length > 12) v = v.slice(0, 12).trim();
+  return v;
+}
+function cleanWish(v){
+  v = String(v || '').replace(/[\u0000-\u001f\u007f<>{}]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (v.length > 12) v = v.slice(0, 12).trim();
+  return v;
+}
+
+var cardType = qp('t').toLowerCase() === 'c' ? 'c' : 'a';
+var guestName = cleanName(qp('to'));
+
+/* ================= 문구 (a = 정중한 고객용 / c = 친구·가족 편한 말) ================= */
+var COPY = {
+  a: {
+    toDefault: '소중한 분께',
+    msg: '어둠을 밀어 올리면 새해 첫 해가 뜹니다.',
+    lift: '해를 위로 밀어 올려 주세요',
+    titleA: '새해 첫 해처럼',
+    titleB: '환한 한 해가 되길',
+    greet: ['2026년, 함께해 주셔서 감사했습니다.', '2027년에도 늘 건강하고 평안한 날이 이어지길 바랍니다.'],
+    sign: '— 신철규 드림 —',
+    inputPh: '직접 적어 보내기',
+    custom: function(w){ return '\u2018' + w + '\u2019 소원이 하늘에 닿았습니다.'; },
+    done: '새해 첫 해가 떴습니다. 2027년에도 늘 건강하고 평안한 날이 이어지길 바랍니다.'
+  },
+  c: {
+    toDefault: '소중한 분께',
+    msg: '손가락으로 2027년 첫 해를 띄워 봐!',
+    lift: '해를 위로 밀어 올려 봐!',
+    titleA: '새해 첫 해처럼',
+    titleB: '환한 한 해 보내자!',
+    greet: ['2026년, 함께해 줘서 고마웠어.', '2027년에도 늘 건강하고 평안하길 바랄게.'],
+    sign: '— 신철규 —',
+    inputPh: '직접 적어 보내기',
+    custom: function(w){ return '\u2018' + w + '\u2019 소원, 하늘로 띄웠어!'; },
+    done: '새해 첫 해가 떴어! 2027년에도 늘 건강하고 평안하길 바랄게.'
+  }
+};
+var WISHES = {
+  a: {
+    '건강': '한 해 내내 건강이 늘 함께하길 바랍니다.',
+    '평안': '마음 편하고 평안한 날이 가득하길 바랍니다.',
+    '행운': '하는 일마다 작은 행운이 따라주길 바랍니다.',
+    '성공': '바라는 일이 결실을 맺는 한 해가 되길 바랍니다.',
+    '가족': '가족 모두 웃음 잃지 않고 함께하길 바랍니다.',
+    '설렘': '설레는 일이 한 가지씩 늘어나길 바랍니다.'
+  },
+  c: {
+    '건강': '올해는 아프지 말고 건강하게 지내자!',
+    '평안': '올해는 마음 편한 날이 잔뜩 있길!',
+    '행운': '올해는 행운이 착착 따라오길!',
+    '성공': '하고 싶은 일, 올해 다 이루자!',
+    '가족': '우리 가족, 올해도 같이 웃자!',
+    '설렘': '설레는 일, 올해 잔뜩 생길 거야!'
+  }
+};
+var COPY_ACTIVE = COPY[cardType];
+
+/* ================= DOM ================= */
+var el = {
+  intro: document.getElementById('intro'),
+  toName: document.getElementById('toName'),
+  introMsg: document.getElementById('introMsg'),
+  lift: document.getElementById('btnLift'),
+  liftLabel: document.getElementById('liftLabel'),
+  complete: document.getElementById('complete'),
+  completeInner: document.getElementById('completeInner'),
+  titleA: document.getElementById('titleA'),
+  titleB: document.getElementById('titleB'),
+  greetA: document.getElementById('greetA'),
+  greetB: document.getElementById('greetB'),
+  sign: document.getElementById('sign'),
+  wishLine: document.getElementById('wishLine'),
+  wishbar: document.getElementById('wishbar'),
+  chips: document.getElementById('chips'),
+  wishForm: document.getElementById('wishForm'),
+  wishInput: document.getElementById('wishInput'),
+  wishSend: document.getElementById('wishSend'),
+  again: document.getElementById('btnAgain'),
+  live: document.getElementById('live')
+};
+
+(function applyCopy(){
+  el.toName.textContent = guestName || COPY_ACTIVE.toDefault;
+  el.introMsg.textContent = COPY_ACTIVE.msg;
+  el.liftLabel.textContent = COPY_ACTIVE.lift;
+  el.lift.setAttribute('aria-label', COPY_ACTIVE.lift);
+  el.titleA.textContent = COPY_ACTIVE.titleA;
+  el.titleB.textContent = COPY_ACTIVE.titleB;
+  el.greetA.textContent = COPY_ACTIVE.greet[0];
+  el.greetB.textContent = COPY_ACTIVE.greet[1];
+  el.sign.textContent = COPY_ACTIVE.sign;
+  el.wishInput.setAttribute('placeholder', COPY_ACTIVE.inputPh);
+  document.title = '2027 새해 첫 해 · ' + (cardType === 'c' ? '신철규' : '신철규 드림');
+})();
+
+/* ================= reduced motion ================= */
+var mqReduce = null;
+try { mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) { mqReduce = null; }
+var reduced = !!(mqReduce && mqReduce.matches);
+
+/* ================= 팔레트 (v2 · 애국가 해돋이: 딥 코발트 새벽 → 청명한 쪽빛 하늘 + 불타는 황금·주홍 수평선 → 맑은 아침) ================= */
+var PAL = {
+  /* 하늘 8구간 (위 0% → 38% → 62% → 74% → 82% → 90% → 95% → 지평선 100%) : 보라·자주 완전 제거 */
+  s00: [[0,[11,31,66]],[0.24,[20,53,102]],[0.48,[38,93,158]],[0.74,[66,137,200]],[1,[95,168,223]]],
+  s38: [[0,[15,42,85]],[0.24,[27,68,124]],[0.48,[62,130,192]],[0.74,[94,159,212]],[1,[124,186,230]]],
+  s62: [[0,[22,56,106]],[0.24,[42,92,150]],[0.48,[114,175,218]],[0.74,[134,191,227]],[1,[156,203,233]]],
+  s74: [[0,[29,70,126]],[0.24,[64,118,172]],[0.48,[244,220,166]],[0.74,[170,212,240]],[1,[168,212,242]]],
+  s82: [[0,[44,92,151]],[0.24,[236,190,150]],[0.48,[242,162,76]],[0.74,[250,214,150]],[1,[178,218,244]]],
+  s90: [[0,[79,130,179]],[0.24,[232,154,106]],[0.48,[232,120,50]],[0.74,[255,204,120]],[1,[196,227,244]]],
+  s95: [[0,[246,178,122]],[0.24,[248,178,112]],[0.48,[255,183,74]],[0.74,[255,214,136]],[1,[240,236,210]]],
+  s100:[[0,[240,164,100]],[0.24,[240,164,100]],[0.48,[255,200,87]],[0.74,[255,220,146]],[1,[255,243,204]]],
+  /* 태양 : 백열 금빛(중심) → 옐로 → 파이어 오렌지 → 붉은빛(가장자리, alpha 0으로 녹아듦) */
+  sunCore:[[0,[255,244,204]],[0.24,[255,247,216]],[0.48,[255,253,242]],[0.74,[255,253,244]],[1,[255,253,242]]],
+  sunYel: [[0,[255,222,136]],[0.24,[255,222,128]],[0.48,[255,224,102]],[0.74,[255,228,116]],[1,[255,230,128]]],
+  sunOrg: [[0,[255,156,74]],[0.24,[255,148,62]],[0.48,[255,123,36]],[0.74,[255,134,52]],[1,[255,162,82]]],
+  sunRim: [[0,[228,80,34]],[0.24,[232,72,28]],[0.48,[232,72,28]],[0.74,[234,82,36]],[1,[255,118,54]]],
+  /* 후광·코로나 */
+  halo:   [[0,[240,160,96]],[0.24,[240,156,86]],[0.48,[250,158,64]],[0.74,[255,190,104]],[1,[255,212,134]]],
+  corona: [[0,[255,186,104]],[0.24,[255,178,92]],[0.48,[255,178,72]],[0.74,[255,200,106]],[1,[255,218,130]]],
+  blaze:  [[0,[244,112,52]],[0.24,[250,110,46]],[0.48,[252,116,38]],[0.74,[255,142,58]],[1,[255,160,76]]],
+  /* 동해 : 맑은 사파이어·코발트 */
+  seaHor: [[0,[20,52,98]],[0.24,[30,80,138]],[0.48,[66,136,194]],[0.74,[88,160,212]],[1,[124,192,232]]],
+  seaMid: [[0,[13,34,68]],[0.24,[19,54,102]],[0.48,[30,98,160]],[0.74,[36,114,176]],[1,[40,132,196]]],
+  seaBot: [[0,[9,24,52]],[0.24,[11,33,68]],[0.48,[15,58,106]],[0.74,[17,70,120]],[1,[19,88,148]]],
+  wave:   [[0,[120,150,196]],[0.24,[150,182,220]],[0.48,[206,226,246]],[0.74,[222,236,252]],[1,[230,242,255]]],
+  cloudHi:[[0,[92,120,160]],[0.24,[140,150,174]],[0.48,[255,226,150]],[0.74,[255,244,214]],[1,[255,252,240]]],
+  cloudLo:[[0,[36,62,104]],[0.24,[54,82,124]],[0.48,[212,132,84]],[0.74,[214,214,214]],[1,[190,216,238]]],
+  starCol:[[0,[236,240,255]],[1,[255,250,238]]],
+  hillFar:[[0,[12,26,54]],[0.24,[20,40,76]],[0.48,[56,92,134]],[0.74,[92,132,172]],[1,[124,162,198]]],
+  hillNear:[[0,[7,16,36]],[0.24,[12,26,54]],[0.48,[30,60,100]],[0.74,[50,88,132]],[1,[74,116,160]]],
+  shimmer:[[0,[255,196,132]],[0.24,[255,204,132]],[0.48,[255,218,120]],[0.74,[255,232,160]],[1,[255,242,186]]],
+  gull:   [[0,[30,42,66]],[1,[46,70,100]]]
+};
+function col(name, t){
+  var s = PAL[name];
+  if (t <= s[0][0]) return s[0][1];
+  for (var i = 1; i < s.length; i++){
+    if (t <= s[i][0]){
+      var a = s[i-1], b = s[i], u = (t - a[0]) / (b[0] - a[0]);
+      return [a[1][0] + (b[1][0] - a[1][0]) * u,
+              a[1][1] + (b[1][1] - a[1][1]) * u,
+              a[1][2] + (b[1][2] - a[1][2]) * u];
+    }
+  }
+  return s[s.length - 1][1];
+}
+function rgba(c, a){
+  return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + (a == null ? 1 : a) + ')';
+}
+function mixc(a, b, u){
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+}
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function smoothstep(a, b, x){ x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
+function fract(v){ return v - Math.floor(v); }
+function hash(n){ return fract(Math.sin(n * 12.9898) * 43758.5453); }
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+/* ================= 지오메트리 ================= */
+var W = 0, H = 0, dpr = 1, horizon = 0, R = 0, sunX = 0, seaH = 0, dragDist = 260;
+var stars = [], clouds = [], hills = [];
+var grainPattern = null;
+
+function buildGrain(){
+  try {
+    var c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    var g = c.getContext('2d');
+    var img = g.createImageData(128, 128);
+    var rnd = mulberry32(4242);
+    for (var i = 0; i < img.data.length; i += 4){
+      var v = 128 + Math.round((rnd() - 0.5) * 150);
+      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    grainPattern = ctx.createPattern(c, 'repeat');
+  } catch (e) { grainPattern = null; }
+}
+
+function sunY(p){ return horizon + R * 0.88 - p * (R * 2.05); }
+function sunYStops(p){ return horizon + R * 0.88 - p * (R * 2.05); }
+
+function buildStars(){
+  stars = [];
+  var rnd = mulberry32(20270101);
+  var n = Math.round(190 * (W * H) / (390 * 660));
+  n = clamp(n, 110, 320);
+  for (var i = 0; i < n; i++){
+    var sx, y, tries = 0;
+    do {
+      sx = rnd() * W;
+      y = horizon * (0.02 + 0.92 * Math.pow(rnd(), 1.32));
+      tries++;
+    } while (tries < 8 && y > 26 && y < 142 && sx > W * 0.10 && sx < W * 0.90);
+    stars.push({
+      x: sx,
+      y: y,
+      r: 0.28 + Math.pow(rnd(), 3.2) * 1.05,
+      base: 0.30 + rnd() * 0.62,
+      tw: 0.6 + rnd() * 2.0,
+      ph: rnd() * TAU
+    });
+  }
+}
+function makeBlobs(rnd, n){
+  var arr = [];
+  for (var i = 0; i < n; i++){
+    arr.push({
+      dx: (rnd() * 2 - 1) * 0.44,
+      dy: (rnd() * 2 - 1) * 0.55,
+      rx: 0.26 + rnd() * 0.32,
+      ry: 0.42 + rnd() * 0.55,
+      al: 0.45 + rnd() * 0.5
+    });
+  }
+  return arr;
+}
+function buildClouds(){
+  clouds = [];
+  var rnd = mulberry32(7701);
+  var i;
+  for (i = 0; i < 5; i++){
+    clouds.push({
+      x: rnd(), y: 0.09 + rnd() * 0.34,
+      w: W * (0.34 + rnd() * 0.30), h: Math.max(5, H * (0.010 + rnd() * 0.010)),
+      speed: 1.2 + rnd() * 2.2, op: 0.55 + rnd() * 0.35, low: false,
+      blobs: makeBlobs(rnd, 4 + Math.floor(rnd() * 2)),
+      hiBlobs: makeBlobs(rnd, 2 + Math.floor(rnd() * 2))
+    });
+  }
+  for (i = 0; i < 5; i++){
+    clouds.push({
+      x: rnd(), y: 0.66 + rnd() * 0.25,
+      w: W * (0.46 + rnd() * 0.42), h: Math.max(8, H * (0.015 + rnd() * 0.013)),
+      speed: 0.7 + rnd() * 1.5, op: 0.62 + rnd() * 0.3, low: true,
+      blobs: makeBlobs(rnd, 4 + Math.floor(rnd() * 3)),
+      hiBlobs: makeBlobs(rnd, 2)
+    });
+  }
+}
+function buildHills(){
+  hills = [];
+  var hL = H * 0.092, hR = H * 0.060;
+  function ridge(x0, x1, hMax, phase){
+    var n = 26, pts = [];
+    for (var i = 0; i <= n; i++){
+      var u = i / n;
+      var x = x0 + (x1 - x0) * u;
+      var env = Math.pow(1 - u, 1.55);
+      var bump = 0.78 + 0.22 * Math.sin(u * 11 + phase) * Math.sin(u * 4.3 + phase * 0.7);
+      pts.push([x, horizon - hMax * env * bump]);
+    }
+    return pts;
+  }
+  hills.push({ pts: ridge(-8, W * 0.34, hL, 1.1), col: 'hillFar' });
+  hills.push({ pts: ridge(W + 8, W * 0.72, hR, 2.6), col: 'hillFar' });
+  hills.push({ pts: ridge(-8, W * 0.24, hL * 0.62, 3.3), col: 'hillNear' });
+  hills.push({ pts: ridge(W + 8, W * 0.82, hR * 0.66, 4.1), col: 'hillNear' });
+}
+
+function resize(){
+  W = Math.max(1, window.innerWidth);
+  H = Math.max(1, window.innerHeight);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  horizon = H * 0.60;
+  seaH = H - horizon;
+  R = Math.min(W, H) * 0.135;
+  sunX = W * 0.5;
+  dragDist = H * 0.40;
+  buildStars(); buildClouds(); buildHills();
+  rootStyle.setProperty('--horizon', horizon.toFixed(1) + 'px');
+  rootStyle.setProperty('--sun-top', (sunY(1) - R * 1.06).toFixed(1) + 'px');
+  rootStyle.setProperty('--lift-gap', (R * 1.95).toFixed(1) + 'px');
+  if (typeof fitComplete === 'function') fitComplete();
+}
+
+/* ================= 상태 ================= */
+var state = { p: 0, tween: null, completed: false, completeAt: -99 };
+var time = 0, frozen = false, lastTs = 0;
+var drag = null;
+var lanterns = [], lanternSeq = 0;
+var wishHideTimer = null;
+
+function easeInOutCubic(t){ return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+
+function tweenTo(to, dur, ease, cb){
+  state.tween = { from: state.p, to: to, t0: time, dur: Math.max(0.05, dur / 1000), ease: ease || easeInOutCubic, cb: cb || null };
+}
+function onComplete(){
+  if (state.completed) return;
+  state.completed = true;
+  state.completeAt = time;
+  el.live.textContent = COPY_ACTIVE.done;
+}
+function finish(){
+  if (state.p >= 0.999){ onComplete(); return; }
+  tweenTo(1, 1750, easeOutCubic);
+}
+function reset(){
+  state.tween = null;
+  state.completed = false;
+  lanterns.length = 0;
+  hideWishLine(true);
+  tweenTo(0, 1100, easeInOutCubic);
+}
+
+/* ================= 드래그 / 탭 ================= */
+function onDown(e){
+  if (e.target && e.target.closest && e.target.closest('.wishbar, .again, .lift')) return;
+  if (state.p >= 0.9995) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  drag = { id: e.pointerId, startY: e.clientY, startP: state.p, moved: false };
+  state.tween = null;
+  try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+  scene.classList.add('grabbing');
+  if (e.cancelable) e.preventDefault();
+}
+function onMove(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  var dy = drag.startY - e.clientY;
+  if (!drag.moved){
+    if (Math.abs(dy) < 5) return;
+    drag.moved = true;
+  }
+  var p = clamp(drag.startP + dy / dragDist, 0, 1);
+  state.p = p;
+  if (p >= 0.999) onComplete();
+  if (e.cancelable) e.preventDefault();
+}
+function onUp(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  var d = drag; drag = null;
+  scene.classList.remove('grabbing');
+  try { scene.releasePointerCapture(e.pointerId); } catch (err) {}
+  if (!d.moved){
+    if (state.p < 0.999) finish();      // 탭/클릭 대체 동작
+    return;
+  }
+  if (state.p >= 0.999){ onComplete(); return; }
+  if (state.p >= 0.52) finish();
+  else tweenTo(0, 1000, easeInOutCubic);
+}
+function onCancel(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  drag = null;
+  scene.classList.remove('grabbing');
+  if (state.p >= 0.999){ onComplete(); return; }
+  if (state.p >= 0.52) finish();
+  else tweenTo(0, 900, easeInOutCubic);
+}
+scene.addEventListener('pointerdown', onDown);
+scene.addEventListener('pointermove', onMove);
+scene.addEventListener('pointerup', onUp);
+scene.addEventListener('pointercancel', onCancel);
+window.addEventListener('blur', function(){
+  if (drag){ drag = null; scene.classList.remove('grabbing'); if (state.p < 0.999){ if (state.p >= 0.52) finish(); else tweenTo(0, 900, easeInOutCubic); } }
+});
+
+el.lift.addEventListener('click', function(e){ e.stopPropagation(); finish(); });
+document.addEventListener('keydown', function(e){
+  var t = e.target;
+  if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '')) return;
+  if (e.key === 'ArrowUp' && state.p < 0.999){ finish(); }
+});
+el.again.addEventListener('click', function(e){ e.stopPropagation(); reset(); });
+el.again.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+
+/* ================= 풍등 소원 ================= */
+function showWishLine(text){
+  el.wishLine.textContent = text;
+  el.wishLine.classList.add('show');
+  if (wishHideTimer) clearTimeout(wishHideTimer);
+  wishHideTimer = setTimeout(function(){ el.wishLine.classList.remove('show'); }, 9000);
+}
+function hideWishLine(now){
+  if (wishHideTimer){ clearTimeout(wishHideTimer); wishHideTimer = null; }
+  el.wishLine.classList.remove('show');
+  if (now) el.wishLine.textContent = '';
+}
+
+function launchWish(word, opts){
+  opts = opts || {};
+  word = cleanWish(word);
+  if (!word) return null;
+  var table = WISHES[cardType];
+  var isKw = Object.prototype.hasOwnProperty.call(table, word);
+  var L = { id: ++lanternSeq, word: word, isKw: isKw };
+  L.size = 38 + Math.random() * 8;                  // 38~46 px
+  L.phase = Math.random() * TAU;
+  L.swayAmp = reduced ? 0 : 4 + Math.random() * 3.5;
+  L.swaySpeed = 0.55 + Math.random() * 0.35;
+  L.speed = 46 + Math.random() * 16;                // px/s
+  L.flSpeed = 5.0 + Math.random() * 2.4;
+  L.spawnY = H * 0.955;
+
+  // 겹침 방지: 화면을 6개 레인으로 나눠, 지금 가장 덜 붐비는 레인에 태운다
+  var LANES = [0.14, 0.29, 0.43, 0.57, 0.71, 0.86];
+  var minX = W * 0.09 + L.size * 0.5, maxX = W * 0.91 - L.size * 0.5;
+  var bestX = clamp(W * 0.5, minX, maxX), bestScore = -1e9;
+  var cy = reduced ? horizon - R * 1.9 : L.spawnY;
+  var j, o;
+  if (opts.x != null){
+    bestX = clamp(W * opts.x, minX, maxX);
+  } else {
+    for (var li = 0; li < LANES.length; li++){
+      var laneX = clamp(W * LANES[li], minX, maxX);
+      var score = 1e9;
+      for (j = 0; j < lanterns.length; j++){
+        o = lanterns[j];
+        var dx = Math.abs(laneX - o.ax);
+        var dy = Math.abs(cy - o.y);
+        var needX = (L.size + o.size) * 0.46 + 10;
+        var needY = (L.size + o.size) * 0.95;
+        var sc = (dy < needY) ? (dx - needX) : (dx + needX);
+        if (sc < score) score = sc;
+      }
+      if (score > bestScore){ bestScore = score; bestX = laneX; }
+    }
+  }
+  L.ax = bestX;
+  // 같은 가로 열에 가까운 풍등이 있으면 앞 풍등보다 빠르지 않게(추월 방지)
+  var cap = 1e9;
+  for (j = 0; j < lanterns.length; j++){
+    o = lanterns[j];
+    if (Math.abs(bestX - o.ax) < (L.size + o.size) * 0.46 + 18) cap = Math.min(cap, o.speed);
+  }
+  if (cap < 1e9) L.speed = Math.max(36, Math.min(L.speed, cap - 2));
+  if (reduced){
+    L.y = horizon - R * (1.5 + Math.random() * 1.4);
+    L.static = true;
+  } else {
+    L.y = L.spawnY;
+    L.static = false;
+  }
+  lanterns.push(L);
+
+  var msg = isKw ? table[word] : COPY_ACTIVE.custom(word);
+  showWishLine(msg);
+  return L;
+}
+
+el.chips.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.chip') : null;
+  if (!b || state.p < 0.5) return;
+  var w = b.getAttribute('data-wish');
+  launchWish(w);
+});
+el.wishForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  if (state.p < 0.5) return;
+  var w = cleanWish(el.wishInput.value);
+  if (!w){ el.wishInput.focus(); return; }
+  launchWish(w);
+  el.wishInput.value = '';
+  el.wishInput.blur();
+});
+el.wishInput.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') el.wishInput.blur();
+});
+
+/* ================= 그리기 ================= */
+function drawSky(p){
+  var g = ctx.createLinearGradient(0, 0, 0, horizon);
+  g.addColorStop(0.00, rgba(col('s00', p)));
+  g.addColorStop(0.38, rgba(col('s38', p)));
+  g.addColorStop(0.62, rgba(col('s62', p)));
+  g.addColorStop(0.74, rgba(col('s74', p)));
+  g.addColorStop(0.82, rgba(col('s82', p)));
+  g.addColorStop(0.90, rgba(col('s90', p)));
+  g.addColorStop(0.95, rgba(col('s95', p)));
+  g.addColorStop(1.00, rgba(col('s100', p)));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, horizon + 1);
+
+  // 여명 띠 : 새벽(p=0)에 수평선 위로 은은하게 트여오는 빛(#4F82B3 → #F0A464)
+  var bandA = 1 - smoothstep(0.08, 0.40, p);
+  if (bandA > 0.004){
+    var by0 = horizon * 0.70, bh = horizon * 0.30;
+    var bg = ctx.createLinearGradient(0, by0, 0, horizon);
+    bg.addColorStop(0.00, 'rgba(79,130,179,0)');
+    bg.addColorStop(0.30, rgba([79,130,179], 0.30 * bandA));
+    bg.addColorStop(0.62, rgba([128,150,175], 0.48 * bandA));
+    bg.addColorStop(0.84, rgba([240,164,100], 0.62 * bandA));
+    bg.addColorStop(1.00, rgba([255,186,116], 0.86 * bandA));
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, by0, W, bh + 1);
+  }
+}
+
+function drawHalo(p, t, sy){
+  var hc = col('halo', p), cc = col('corona', p);
+  var breath = 1 + 0.05 * Math.sin(t * 1.15) * (1 - p);
+  var inten = 0.55 + 0.45 * p;
+  var cy = Math.min(sy, horizon + R * 0.06);
+  ctx.save();
+  ctx.translate(sunX, cy);
+
+  // 1) 넓은 대기 후광 (지평선에 눌린 넓은 타원) : 하늘을 불타는 주홍·앰버로 물들임
+  ctx.save();
+  ctx.scale(1, 0.66);
+  var rad1 = R * (6.4 + 3.0 * p) * (1 + 0.025 * Math.sin(t * 0.8)) * breath;
+  var g1 = ctx.createRadialGradient(0, 0, 0, 0, 0, rad1);
+  g1.addColorStop(0.00, rgba(hc, 0.62 * inten));
+  g1.addColorStop(0.22, rgba(hc, 0.40 * inten));
+  g1.addColorStop(0.50, rgba(hc, 0.17 * inten));
+  g1.addColorStop(0.78, rgba(hc, 0.05 * inten));
+  g1.addColorStop(1.00, rgba(hc, 0));
+  ctx.fillStyle = g1;
+  ctx.beginPath(); ctx.arc(0, 0, rad1, 0, TAU); ctx.fill();
+  ctx.restore();
+
+  // 2) 안쪽 불꽃 글로우 : 태양 가장자리 주홍빛(#FF7B24 계열)이 끊김 없이 그대로 타올라 번지게
+  var bc = col('blaze', p);
+  var rad2 = R * (2.85 + 0.45 * p) * (1 + 0.03 * Math.sin(t * 1.9 + 0.6));
+  var g2 = ctx.createRadialGradient(0, -R * 0.04, 0, 0, -R * 0.04, rad2);
+  g2.addColorStop(0.00, rgba(bc, 0.94 * inten));
+  g2.addColorStop(0.30, rgba(bc, 0.80 * inten));
+  g2.addColorStop(0.44, rgba(bc, 0.50 * inten));
+  g2.addColorStop(0.62, rgba(hc, 0.24 * inten));
+  g2.addColorStop(0.82, rgba(hc, 0.07 * inten));
+  g2.addColorStop(1.00, rgba(hc, 0));
+  ctx.fillStyle = g2;
+  ctx.beginPath(); ctx.arc(0, -R * 0.04, rad2, 0, TAU); ctx.fill();
+
+  // 3) 미세하게 일렁이는 열기·광채 링 2겹 (약한 가산, 하드 테두리 없이 부드러운 띠)
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (var k = 0; k < 2; k++){
+    var ringR = R * (1.30 + k * 0.50 + 0.08 * Math.sin(t * (1.9 + k * 0.7) + k * 1.3));
+    var ringW = R * (0.42 + k * 0.36);
+    var ra = (0.085 - k * 0.028) * inten * (0.70 + 0.30 * Math.sin(t * (2.3 + k * 0.8) + k * 2.1));
+    if (ra > 0.004){
+      var g3 = ctx.createRadialGradient(0, 0, Math.max(0, ringR - ringW), 0, 0, ringR + ringW);
+      g3.addColorStop(0.00, rgba(cc, 0));
+      g3.addColorStop(0.50, rgba(cc, ra));
+      g3.addColorStop(1.00, rgba(cc, 0));
+      ctx.fillStyle = g3;
+      ctx.beginPath(); ctx.arc(0, 0, ringR + ringW, 0, TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawStars(p, t){
+  var a = 1 - smoothstep(0.03, 0.50, p);
+  if (a <= 0.003) return;
+  var c = col('starCol', p);
+  for (var i = 0; i < stars.length; i++){
+    var s = stars[i];
+    var tw = 0.55 + 0.45 * Math.sin(t * s.tw + s.ph);
+    var al = a * s.base * tw;
+    if (al < 0.03) continue;
+    if (s.r > 0.92){
+      var gr = s.r * 4.2;
+      var rg = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, gr);
+      rg.addColorStop(0, rgba(c, al * 0.28));
+      rg.addColorStop(1, rgba(c, 0));
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(s.x, s.y, gr, 0, TAU); ctx.fill();
+    }
+    ctx.fillStyle = rgba(c, al);
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, TAU); ctx.fill();
+  }
+}
+
+function drawClouds(p, t){
+  var hi = col('cloudHi', p), lo = col('cloudLo', p);
+  var A0 = 0.11 + 0.44 * p;
+  for (var i = 0; i < clouds.length; i++){
+    var c = clouds[i];
+    var span = W + c.w * 1.4;
+    var cx = ((c.x * span + t * c.speed) % span) - c.w * 0.7;
+    var A = A0 * c.op;
+    var cy = horizon * c.y;
+    var j, b, bx, by, rx, ry, g;
+    // body (underside/shade)
+    for (j = 0; j < c.blobs.length; j++){
+      b = c.blobs[j];
+      bx = cx + b.dx * c.w; by = cy + b.dy * c.h;
+      rx = b.rx * c.w; ry = b.ry * c.h;
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.scale(1, ry / rx);
+      g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      g.addColorStop(0, rgba(lo, A * b.al * 0.62));
+      g.addColorStop(0.55, rgba(lo, A * b.al * 0.30));
+      g.addColorStop(1, rgba(lo, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, rx, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    // highlight (sun-lit upper rim)
+    var hiA = A * (c.low ? (0.38 + 0.62 * p) : 0.55);
+    for (j = 0; j < c.hiBlobs.length; j++){
+      b = c.hiBlobs[j];
+      bx = cx + b.dx * c.w; by = cy + b.dy * c.h * 0.45 - c.h * 0.28;
+      rx = b.rx * c.w * 0.85; ry = b.ry * c.h * 0.72;
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.scale(1, ry / rx);
+      g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      g.addColorStop(0, rgba(hi, hiA * b.al * 0.7));
+      g.addColorStop(0.5, rgba(hi, hiA * b.al * 0.32));
+      g.addColorStop(1, rgba(hi, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, rx, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+function drawSun(p, t, sy){
+  var core = col('sunCore', p), yel = col('sunYel', p), org = col('sunOrg', p), red = col('sunRim', p);
+  var pulse = 1 + 0.14 * Math.exp(-Math.max(0, t - state.completeAt) * 1.7) * (state.completed ? 1 : 0);
+  var Rb = R * 1.03 * pulse;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, horizon); ctx.clip();
+  // 미세한 열기 흔들림
+  var wob = Math.sin(t * 2.3) * R * 0.012 + Math.sin(t * 3.7 + 1.2) * R * 0.008;
+  // 다층 방사 그라데이션 : 중심 백열 금빛 → 옐로 → 파이어 오렌지 → 붉은빛이 alpha 0으로 녹아드는 소프트 페더링 (테두리 선·하드 링 0개)
+  var dg = ctx.createRadialGradient(sunX - R * 0.05 + wob, sy - R * 0.09, R * 0.02, sunX, sy, Rb);
+  dg.addColorStop(0.00, rgba(core, 1));
+  dg.addColorStop(0.38, rgba(core, 1));
+  dg.addColorStop(0.62, rgba(yel, 1));
+  dg.addColorStop(0.82, rgba(mixc(yel, org, 0.42), 1));
+  dg.addColorStop(0.93, rgba(org, 0.96));
+  dg.addColorStop(0.975, rgba(mixc(org, red, 0.22), 0.60));
+  dg.addColorStop(1.00, rgba(mixc(org, red, 0.22), 0));
+  ctx.fillStyle = dg;
+  ctx.beginPath(); ctx.arc(sunX, sy, Rb, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+function drawSea(p, t){
+  var g = ctx.createLinearGradient(0, horizon, 0, H);
+  g.addColorStop(0, rgba(col('seaHor', p)));
+  g.addColorStop(0.26, rgba(col('seaMid', p)));
+  g.addColorStop(1, rgba(col('seaBot', p)));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, horizon, W, H - horizon);
+
+  // 잔잔한 물결 결
+  var wc = col('wave', p);
+  var n = Math.max(14, Math.round(seaH / 7));
+  ctx.lineWidth = 1;
+  for (var i = 0; i < n; i++){
+    var f = (i + 0.6) / n;
+    var y0 = horizon + 3 + Math.pow(f, 1.35) * (seaH - 4);
+    var amp = 0.5 + f * 2.6;
+    var a = (0.050 + 0.060 * f) * (0.55 + 0.45 * p) * (0.72 + 0.28 * Math.sin(i * 2.3));
+    ctx.strokeStyle = rgba(wc, a);
+    ctx.beginPath();
+    var ph = t * 0.5 + i * 1.37;
+    for (var x = -10; x <= W + 10; x += 18){
+      var yy = y0 + Math.sin(x * 0.035 + ph) * amp + Math.sin(x * 0.011 - t * 0.3 + i) * amp * 0.6;
+      if (x === -10) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+
+  // 수평선 반사 : 맑은 황금빛 빛무리 (lighter로 밝게 번지게)
+  var hcol = col('halo', p);
+  var dawnRef = (0.15 + 0.30 * p) * (0.92 + 0.08 * Math.sin(t * 1.15));
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.translate(sunX, horizon + 4);
+  ctx.scale(1, 0.24);
+  var dr = R * (3.4 + 2.0 * p);
+  var rg = ctx.createRadialGradient(0, 0, 0, 0, 0, dr);
+  rg.addColorStop(0, rgba(hcol, dawnRef));
+  rg.addColorStop(0.45, rgba(hcol, dawnRef * 0.45));
+  rg.addColorStop(1, rgba(hcol, 0));
+  ctx.fillStyle = rg;
+  ctx.beginPath(); ctx.arc(0, 0, dr, 0, TAU); ctx.fill();
+  ctx.restore();
+
+  // 금·백금빛 윤슬 (빛길)
+  drawShimmer(p, t);
+
+  // 수평선 머리 빛 (부드러운 사선 그라데이션, 하드 선 아님)
+  var hc2 = col('shimmer', p);
+  var hg = ctx.createLinearGradient(sunX - W * 0.62, 0, sunX + W * 0.62, 0);
+  hg.addColorStop(0, rgba(hc2, 0));
+  hg.addColorStop(0.28, rgba(hc2, 0.10 + 0.10 * p));
+  hg.addColorStop(0.5, rgba(hc2, 0.26 + 0.34 * p));
+  hg.addColorStop(0.72, rgba(hc2, 0.10 + 0.10 * p));
+  hg.addColorStop(1, rgba(hc2, 0));
+  ctx.fillStyle = hg;
+  ctx.fillRect(0, horizon - 1.0, W, 2.0);
+}
+
+function drawShimmer(p, t){
+  var inten = Math.pow(p, 1.32);
+  if (inten < 0.02) return;
+  var sc = col('shimmer', p);
+  var reflH = seaH * (0.20 + 0.78 * Math.pow(p, 1.1));
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+
+  // 1) 부드러운 빛길: 겹치는 타원 그라데이션으로 가장자리 없이
+  var nCol = 30;
+  for (var c = 0; c < nCol; c++){
+    var cf = (c + 0.5) / nCol;
+    var cy = horizon + Math.pow(cf, 1.28) * reflH;
+    var halfC = R * (0.9 + cf * 2.9) * (0.6 + 0.4 * p);
+    var ryC = 7 + cf * 15;
+    ctx.save();
+    ctx.translate(sunX, cy);
+    ctx.scale(1, ryC / halfC);
+    var cg = ctx.createRadialGradient(0, 0, 0, 0, 0, halfC);
+    var ca = 0.125 * inten * Math.pow(1 - cf, 1.05);
+    cg.addColorStop(0, rgba(sc, ca));
+    cg.addColorStop(0.5, rgba(sc, ca * 0.44));
+    cg.addColorStop(1, rgba(sc, 0));
+    ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.arc(0, 0, halfC, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  // 2) 윤슬 조각들 (물결 따라 흔들림) : 선명한 황금·백금빛 (따뜻한 색을 정상 합성으로 얹어 황금빛이 살아나게)
+  ctx.restore();
+  ctx.save();
+  var rows = 68;
+  ctx.lineCap = 'round';
+  for (var i = 0; i < rows; i++){
+    var f = (i + 0.5) / rows;
+    var y0 = horizon + 1.5 + f * reflH;
+    var r1 = hash(i * 1.37 + 3.1), r2 = hash(i * 2.11 + 7.7);
+    var base = R * (0.22 + f * 1.5) * (0.5 + 0.5 * p);
+    var w = base * (0.42 + 0.72 * r1);
+    var cx = sunX + Math.sin(f * 8.5 + t * 1.05 + i * 0.73) * base * 0.32 + (r2 - 0.5) * base * 0.22;
+    var flick = 0.5 + 0.5 * Math.sin(t * (1.4 + r2 * 1.8) + i * 2.1);
+    var al = (0.14 + 0.90 * Math.pow(1 - f, 1.05)) * (0.5 + 0.5 * p) * (0.35 + 0.65 * flick);
+    if (al < 0.02) continue;
+    // 가까운 윤슬은 백금색으로 더 밝게, 먼 윤슬은 진한 황금
+    var pc = f < 0.22 ? mixc(sc, [255, 251, 240], 0.50) : sc;
+    ctx.strokeStyle = rgba(pc, Math.min(0.95, al));
+    ctx.lineWidth = Math.max(1.0, (1 - f * 0.5) * (0.85 + 1.45 * Math.min(1, R / 52)));
+    ctx.beginPath(); ctx.moveTo(cx - w, y0); ctx.lineTo(cx + w, y0); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  // 3) 반짝이는 점 (백금빛 스파클)
+  var dots = 26;
+  for (var k = 0; k < dots; k++){
+    var fd = hash(k * 3.7 + 11.3);
+    var yd = horizon + 4 + fd * reflH;
+    var rd = hash(k * 5.3 + 2.9);
+    var xd = sunX + (hash(k * 9.1 + 4.4) * 2 - 1) * R * (0.55 + fd * 1.5);
+    var fl = Math.max(0, Math.sin(t * (2.0 + rd * 2.5) + k * 2.3));
+    var ad = inten * (1 - fd * 0.85) * fl * 0.95;
+    if (ad < 0.03) continue;
+    ctx.fillStyle = 'rgba(255,251,236,' + ad.toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(xd, yd, 0.9 + rd * 1.4, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawHills(p){
+  for (var i = 0; i < hills.length; i++){
+    var h = hills[i];
+    var c = col(h.col, p);
+    ctx.fillStyle = rgba(c, 1);
+    ctx.beginPath();
+    ctx.moveTo(h.pts[0][0], horizon + 2);
+    for (var j = 0; j < h.pts.length; j++) ctx.lineTo(h.pts[j][0], h.pts[j][1]);
+    ctx.lineTo(h.pts[h.pts.length - 1][0], horizon + 2);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+
+var gulls = [
+  { x: 0.235, y: -1.80, s: 0.95, k: 0.0 },
+  { x: 0.155, y: -1.40, s: 0.78, k: 1.4 },
+  { x: 0.305, y: -1.08, s: 0.68, k: 2.6 }
+];
+function drawGulls(p, t){
+  var a = smoothstep(0.82, 1.0, p) * 0.74;
+  if (a <= 0.01) return;
+  var c = col('gull', p);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (var i = 0; i < gulls.length; i++){
+    var g = gulls[i];
+    var bx = W * g.x + Math.sin(t * 0.21 + g.k) * W * 0.028 - (i - 1) * W * 0.01;
+    var by = horizon + R * g.y + Math.sin(t * 0.33 + g.k * 1.7) * 3.5;
+    var ws = 7.4 * g.s;
+    var flap = Math.sin(t * 4.6 + g.k * 2.2);
+    var tip = -flap * 3.8 * g.s;
+    ctx.strokeStyle = rgba(c, a);
+    ctx.lineWidth = 1.0 * g.s + 0.35;
+    ctx.beginPath();
+    ctx.moveTo(bx - ws, by + tip);
+    ctx.quadraticCurveTo(bx - ws * 0.5, by - 1.6 * g.s - tip * 0.25, bx, by);
+    ctx.quadraticCurveTo(bx + ws * 0.5, by - 1.6 * g.s - tip * 0.25, bx + ws, by + tip);
+    ctx.stroke();
+  }
+}
+
+function drawLanternWord(s, word){
+  // 풍등 몸통 중앙에 소원 단어를 따뜻한 고동·번트 앰버로 은은하게 새광
+  var txt = String(word == null ? '' : word);
+  if (!txt) return;
+  var n = txt.length;
+  var maxW = s * 0.64, maxH = s * 0.72;
+  var bestFs = 0, bestLines = 1;
+  for (var l = 1; l <= 3; l++){
+    if (n <= 2 && l > 1) break;
+    var cpl = Math.ceil(n / l);
+    var fsL = Math.min(maxW / cpl, maxH / (l * 1.10));
+    if (fsL > bestFs + 0.05){ bestFs = fsL; bestLines = l; }
+  }
+  if (n <= 2){ bestLines = 1; bestFs = Math.min(maxW / n, maxH); }
+  var fs = Math.max(4.6, Math.min(bestFs, s * 0.42));
+  var per = Math.ceil(n / bestLines);
+  var lines = [];
+  for (var i = 0; i < n; i += per) lines.push(txt.slice(i, i + per));
+  var lh = fs * 1.10;
+  ctx.save();
+  ctx.font = '600 ' + fs.toFixed(2) + 'px "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(126,52,12,0.72)';
+  ctx.shadowColor = 'rgba(255,242,204,0.50)';
+  ctx.shadowBlur = Math.max(0.8, s * 0.035);
+  var startY = -s * 0.05 - ((lines.length - 1) * lh) / 2;
+  for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], 0, startY + j * lh);
+  ctx.restore();
+}
+
+function drawLantern(L, t){
+  var s = L.size;
+  var x = L.ax + (L.static ? 0 : Math.sin(t * L.swaySpeed + L.phase) * L.swayAmp);
+  var y = L.y + (L.static ? 0 : Math.sin(t * 1.1 + L.phase * 1.7) * 2.2);
+  var flick = L.static ? 0.95 : (0.86 + 0.14 * Math.sin(t * L.flSpeed + L.phase * 2.1) + 0.06 * Math.sin(t * L.flSpeed * 2.3 + L.phase));
+
+  // warm halo
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  var hr = s * 2.55;
+  var hg = ctx.createRadialGradient(x, y, 0, x, y, hr);
+  hg.addColorStop(0, 'rgba(255,196,96,' + (0.40 * flick).toFixed(3) + ')');
+  hg.addColorStop(0.45, 'rgba(255,142,60,' + (0.15 * flick).toFixed(3) + ')');
+  hg.addColorStop(1, 'rgba(255,120,40,0)');
+  ctx.fillStyle = hg;
+  ctx.beginPath(); ctx.arc(x, y, hr, 0, TAU); ctx.fill();
+  ctx.restore();
+
+  // body
+  ctx.save();
+  ctx.translate(x, y);
+  var wT = s * 0.28, wB = s * 0.40, yT = -s * 0.54, yB = s * 0.40, rad = s * 0.15;
+  function bodyPath(){
+    ctx.beginPath();
+    ctx.moveTo(-wT, yT + rad);
+    ctx.quadraticCurveTo(-wT - s * 0.02, yT, -wT + rad, yT);
+    ctx.lineTo(wT - rad, yT);
+    ctx.quadraticCurveTo(wT + s * 0.02, yT, wT, yT + rad);
+    ctx.quadraticCurveTo(wB + s * 0.045, (yT + yB) / 2, wB, yB - rad);
+    ctx.quadraticCurveTo(wB, yB, wB - rad, yB);
+    ctx.lineTo(-wB + rad, yB);
+    ctx.quadraticCurveTo(-wB, yB, -wB, yB - rad);
+    ctx.quadraticCurveTo(-wB - s * 0.045, (yT + yB) / 2, -wT, yT + rad);
+    ctx.closePath();
+  }
+  bodyPath();
+  var bg = ctx.createLinearGradient(0, yT, 0, yB);
+  bg.addColorStop(0, '#FFE9B0');
+  bg.addColorStop(0.42, '#FFC468');
+  bg.addColorStop(1, '#FF8F3C');
+  ctx.shadowColor = 'rgba(110,44,4,.42)';
+  ctx.shadowBlur = s * 0.42;
+  ctx.shadowOffsetY = s * 0.08;
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+  // inner flame glow (clipped to body)
+  ctx.save();
+  bodyPath(); ctx.clip();
+  var fy = yB - s * 0.10;
+  var fg = ctx.createRadialGradient(0, fy, 0, 0, fy, s * 0.52);
+  fg.addColorStop(0, 'rgba(255,252,232,' + (0.92 * flick).toFixed(3) + ')');
+  fg.addColorStop(0.35, 'rgba(255,224,146,' + (0.55 * flick).toFixed(3) + ')');
+  fg.addColorStop(1, 'rgba(255,150,60,0)');
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = fg;
+  ctx.fillRect(-wB, yT, wB * 2, yB - yT);
+  ctx.globalCompositeOperation = 'source-over';
+  // ribs
+  ctx.strokeStyle = 'rgba(156,68,18,.22)';
+  ctx.lineWidth = Math.max(0.7, s * 0.016);
+  ctx.beginPath(); ctx.moveTo(-wT * 0.42, yT + rad * 0.4); ctx.quadraticCurveTo(-wB * 0.52, (yT + yB) / 2, -wB * 0.46, yB - rad * 0.4); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(wT * 0.42, yT + rad * 0.4); ctx.quadraticCurveTo(wB * 0.52, (yT + yB) / 2, wB * 0.46, yB - rad * 0.4); ctx.stroke();
+  // 소원 단어 (몸통 안쪽 클리핑 안에서, 불꽃 글로우 위에)
+  drawLanternWord(s, L.word);
+  ctx.restore();
+
+  // outline
+  bodyPath();
+  ctx.strokeStyle = 'rgba(150,66,18,.62)';
+  ctx.lineWidth = Math.max(0.9, s * 0.022);
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // top cap band
+  ctx.fillStyle = 'rgba(170,82,24,.55)';
+  ctx.beginPath();
+  ctx.ellipse(0, yT + s * 0.012, wT * 0.66, s * 0.042, 0, 0, TAU);
+  ctx.fill();
+  // base ring (opening)
+  ctx.fillStyle = 'rgba(84,38,12,.92)';
+  ctx.beginPath();
+  ctx.ellipse(0, yB + s * 0.015, wB * 0.70, s * 0.055, 0, 0, TAU);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,224,150,' + (0.85 * flick).toFixed(3) + ')';
+  ctx.beginPath();
+  ctx.ellipse(0, yB + s * 0.015, wB * 0.46, s * 0.034, 0, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawOverlays(p, t){
+  // 아침: 텍스트 가독성을 위한 은은한 상단 밝기 (청명한 하늘은 살리기)
+  var veil = 0.20 * smoothstep(0.55, 1, p);
+  if (veil > 0.004){
+    var vg = ctx.createLinearGradient(0, 0, 0, H * 0.48);
+    vg.addColorStop(0, 'rgba(252,250,244,' + veil.toFixed(3) + ')');
+    vg.addColorStop(1, 'rgba(252,250,244,0)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, W, H * 0.48);
+  }
+  // 새벽: 은은한 남색 비네트
+  var dv = 0.24 * (1 - smoothstep(0, 0.5, p));
+  if (dv > 0.004){
+    var rg = ctx.createRadialGradient(W / 2, H * 0.52, Math.min(W, H) * 0.30, W / 2, H * 0.52, Math.max(W, H) * 0.78);
+    rg.addColorStop(0, 'rgba(3,9,24,0)');
+    rg.addColorStop(1, 'rgba(3,9,24,' + dv.toFixed(3) + ')');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+function render(){
+  var p = state.p;
+  var t = time;
+  var sy = sunY(p);
+  ctx.clearRect(0, 0, W, H);
+  drawSky(p);
+  drawStars(p, t);
+  drawClouds(p, t);
+  drawHalo(p, t, sy);
+  drawSun(p, t, sy);
+  drawSea(p, t);
+  drawHills(p);
+  drawGulls(p, t);
+  for (var i = 0; i < lanterns.length; i++) drawLantern(lanterns[i], t);
+  drawOverlays(p, t);
+  if (grainPattern){
+    ctx.save();
+    ctx.globalCompositeOperation = 'overlay';
+    ctx.globalAlpha = 0.055;
+    ctx.fillStyle = grainPattern;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+}
+
+/* ================= 오버레이 동기화 ================= */
+var lastUI = {};
+function setOp(node, op){
+  var key = node.id || node.className;
+  var v = Math.round(op * 1000) / 1000;
+  if (lastUI[key] === v) return;
+  lastUI[key] = v;
+  node.style.opacity = v.toFixed(3);
+  node.style.visibility = v < 0.012 ? 'hidden' : 'visible';
+}
+function syncOverlay(p){
+  var introOp = 1 - smoothstep(0.02, 0.24, p);
+  setOp(el.intro, introOp);
+  var liftOp = 1 - smoothstep(0.015, 0.075, p);
+  setOp(el.lift, liftOp);
+  el.lift.style.pointerEvents = liftOp > 0.5 ? 'auto' : 'none';
+  var compOp = smoothstep(0.80, 0.95, p);
+  setOp(el.complete, compOp);
+  setOp(el.again, compOp);
+  el.again.style.pointerEvents = compOp > 0.6 ? 'auto' : 'none';
+  var barOp = smoothstep(0.87, 0.985, p);
+  setOp(el.wishbar, barOp);
+  var barK = 'barT';
+  var ty = Math.round((1 - barOp) * 12 * 10) / 10;
+  if (lastUI[barK] !== ty){ lastUI[barK] = ty; el.wishbar.style.transform = 'translateY(' + ty.toFixed(1) + 'px)'; }
+  el.wishbar.style.pointerEvents = barOp > 0.6 ? 'auto' : 'none';
+  var done = p >= 0.999;
+  if (lastUI.aria !== String(!done)){
+    lastUI.aria = String(!done);
+    el.complete.setAttribute('aria-hidden', String(!done));
+  }
+}
+
+function fitComplete(){
+  if (!el.complete || !el.completeInner) return;
+  el.completeInner.style.transform = 'none';
+  var avail = el.complete.clientHeight;
+  var need = el.completeInner.offsetHeight;
+  if (avail > 0 && need > avail){
+    var k = Math.max(0.62, avail / need);
+    el.completeInner.style.transform = 'scale(' + k.toFixed(3) + ')';
+  }
+}
+
+/* ================= 메인 루프 ================= */
+function frame(ts){
+  if (!lastTs) lastTs = ts;
+  var dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+  lastTs = ts;
+  if (!reduced && !frozen) time += dt;
+
+  if (state.tween){
+    var tw = state.tween;
+    var u = clamp((time - tw.t0) / tw.dur, 0, 1);
+    state.p = tw.from + (tw.to - tw.from) * tw.ease(u);
+    if (u >= 1){
+      state.p = tw.to;
+      state.tween = null;
+      if (tw.to >= 0.999) onComplete();
+      if (typeof tw.cb === 'function') tw.cb();
+    }
+  }
+
+  for (var i = lanterns.length - 1; i >= 0; i--){
+    var L = lanterns[i];
+    if (!L.static && !reduced){
+      L.y -= L.speed * dt;
+      if (L.y < -L.size * 1.8) lanterns.splice(i, 1);
+    }
+  }
+
+  render();
+  syncOverlay(state.p);
+  requestAnimationFrame(frame);
+}
+
+/* ================= 초기화 ================= */
+function init(){
+  buildGrain();
+  resize();
+  window.addEventListener('resize', function(){ resize(); });
+  window.addEventListener('orientationchange', function(){ setTimeout(resize, 120); });
+
+  if (mqReduce && mqReduce.addEventListener){
+    mqReduce.addEventListener('change', function(ev){ reduced = !!ev.matches; });
+  }
+
+  try {
+    if (document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ fitComplete(); }); }
+  } catch (e) {}
+
+  // 검수용 ?progress=
+  var pg = qp('progress');
+  if (pg !== ''){
+    var pv = parseFloat(pg);
+    if (isFinite(pv)) state.p = clamp(pv, 0, 1);
+  }
+  if (reduced) state.p = 1;
+  if (state.p >= 0.999) onComplete();
+
+  requestAnimationFrame(frame);
+}
+
+/* ================= 테스트 API ================= */
+window.SunriseCard = {
+  version: 'v2',
+  progress: function(){ return state.p; },
+  geometry: function(){ return { W: W, H: H, dpr: dpr, horizon: horizon, R: R, sunX: sunX, sunY0: sunY(0), sunY1: sunY(1), dragDist: dragDist }; },
+  palette: function(name, t){ return col(name, t); },
+  state: function(){
+    return {
+      p: state.p, tween: !!state.tween, dragging: !!drag, completed: state.completed,
+      time: time, frozen: frozen, reduced: reduced, cardType: cardType, name: el.toName.textContent,
+      lanterns: lanterns.map(function(L){ return { word: L.word, x: +L.ax.toFixed(1), y: +L.y.toFixed(1), size: L.size, static: !!L.static }; }),
+      wishLine: el.wishLine.textContent, wishShown: el.wishLine.classList.contains('show')
+    };
+  },
+  setProgress: function(p){
+    state.tween = null;
+    state.p = clamp(+p, 0, 1);
+    if (state.p >= 0.999) onComplete();
+  },
+  finish: finish,
+  reset: reset,
+  launchWish: launchWish,
+  freeze: function(t){
+    if (t == null) frozen = !frozen;
+    else { frozen = true; time = +t; }
+  },
+  unfreeze: function(){ frozen = false; }
+};
+
+init();
+
+})();
+</script>
+</body>
+</html>
