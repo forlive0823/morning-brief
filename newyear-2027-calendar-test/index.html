@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  진짜 옛날 일력 v3.5 · 인터랙티브 (2027 신년 고객용 카드)
+  진짜 옛날 일력 v3.6 · 인터랙티브 (2027 신년 고객용 카드)
   · 1단계 : 2026.12.31 목요일 일력 + ?to= 수신인 이름 + 하단 pill「↙ 12월 31일 장을 뜯어 2027년 첫 장 열기」(일력 직접 탭도 실행)
   · 2단계 : v3.5 — 100% 순수 HTML 곡선 책장 넘김 (1.32s · easeInOutCubic) + 실제 종이 소리 tear_paper.mp3(volume 0.72 · playbackRate 1.22775/1.32 = 0.930)
             탭 직후 2 requestAnimationFrame 웜업 뒤 첫 페인트 시점을 t0 로 고정 → 그 첫 프레임(t0)에 정확히 play() 시작, 넘김이 끝나는 순간 소리도 함께 끝(1:1 싱크).
@@ -9,7 +9,7 @@
             넘김이 끝난 직후를 t=0.00s 로 두고 엄격 순차 연출(겹침 0%, 모두 linear, 세로 이동 0px · clip-path 좌→우):
               0.00s 깨끗한 미색 종이 위 빨간 '1' 정착 (v3.4: 누런 .sun-glow 번짐 완전 삭제)
               0.55s 우상단 빨간 인주 복주머니 福 + 2027 도장 탄성 착지 + 도장 주변 금박·인주 반짝이 20조각(0.9~1.2s) + vibrate(26)
-              1.00→1.50s TO. 줄(0.50s) · 1.56→2.46s 2줄 · 2.52→3.42s 3줄 · 3.48→4.38s 4줄(각 0.90s) · 4.44→4.92s 서명(0.48s)
+              1.00→1.50s TO. 줄(0.50s) · 1.56→2.46s 2줄 · 2.52→3.42s 3줄 · 3.48→4.38s 4줄(각 0.90s) · 4.44→4.92s 서명(0.48s) + 만년필·연필 필기음 write_pen.mp3(3.92s, AudioContext 버퍼로 1.00s 시점에 재생)
               5.10s 하단 버튼 「📅 2027년 한눈에 달력 보기」 + 「↺ 다시 뜯기」 등장
   · 3단계 : 부록 뒷면 「2027년 한눈에 달력」 — 12개월(3열×4행), 공식 공휴일·대체공휴일(빨간날), 3일 이상 연휴 연살구 음영,
             2027 연차 꿀팁, 생활 체크 달, 날짜 탭 → 다꾸 스티커 5종(🎂 생일 · ✈️ 휴가 · 💍 기념일 · 🏥 건강 · ⭐ 약속)
@@ -30,7 +30,10 @@
             ③ 부록 상단 「附錄 · 진짜 옛날 일력 뒷면」 문구 삭제 ④ 「2027 연차 꿀팁」
             ⑤ 상단 요약 숫자 4개 = 클릭하면 해당 날짜만 강조(scale 1.06) · 나머지 흐림(0.22) · 다시 탭하면 해제(웹 전용, PNG 는 항상 전체)
             ⑥ 일력 시트·부록 시트·12개월 카드(웹·PNG) 바탕 = 따뜻한 순백 #FFFEFA ⑦ CALENDAR · 2027 명패 = 기울기 0deg 수평 빈티지 아이보리 이중선(웹·PNG)
-  · 파일 : tear_paper.mp3 · tex_ink_blue.png · tex_ink_red.png · og_calendar_v3.png
+  · v3.6 수정 : ① 상단 요약 숫자 강조 = 스포트라이트 방식(빨간 테두리·노란 박스 제거, 비대상 날짜만 opacity .24 흐림, 대상은 원래 색감 그대로 + 은은한 배경빛·scale 1.07) · 선택된 요약 버튼/안내 배지 유지(깔끔한 단일 테두리)
+            ② 「2027 한눈에 달력」 상단 중복 빨간 박스(CALENDAR · 2027 명패) 삭제(웹·PNG) — 제목이 맨 위에 오도록 여백 정돈
+            ③ 1/1 인삿말 필기음 = write_pen.mp3 (BigSoundBank Pencil #2 · CC0 · Joseph SARDIN, 4.55→8.47s 3.92s 구간 · HP 170Hz + 고음 -6dB EQ + 컴프레서) — 인삿말 4줄+서명 타임라인(1.00→4.92s)과 1:1, 줄 사이 60ms 펜 들림 홈, 첫 탭 제스처에서 미리 디코딩해 iOS Safari 오디오 잠금 없이 재생
+  · 파일 : tear_paper.mp3 · write_pen.mp3 · tex_ink_blue.png · tex_ink_red.png · og_calendar_v3.png
 -->
 <html lang="ko">
 <head>
@@ -564,7 +567,7 @@
   .yearview[hidden]{display:none;}
   .yv-sheet{
     position:relative; width:100%; max-width:440px; margin:0 auto;
-    padding:40px 12px 18px; border-radius:5px 5px 7px 7px;
+    padding:22px 12px 18px; border-radius:5px 5px 7px 7px;
     background:
       radial-gradient(120% 50% at 20% 0%, rgba(255,255,255,.86) 0%, rgba(255,255,255,0) 55%),
       linear-gradient(178deg,#fffefa 0%,#fffefa 66%,#fdfbf5 100%);
@@ -576,22 +579,9 @@
       repeating-linear-gradient(0deg, rgba(140,110,66,.035) 0 1px, rgba(140,110,66,0) 1px 3px),
       repeating-linear-gradient(90deg, rgba(140,110,66,.022) 0 1px, rgba(140,110,66,0) 1px 5px);
   }
-  .yv-tape{ /* v3.5: 기울기 0deg 수평 · 빈티지 아이보리(#faf4e6) 명패 + 얇은 붉은 이중선(#b82924) — CALENDAR #1e3a5f · 2027 #b82924 */
-    position:absolute; left:50%; top:5px; transform:translateX(-50%);
-    height:27px; padding:0 20px; display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap;
-    background-color:#faf4e6;
-    background-image:linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(214,186,134,.10) 100%);
-    border:1.5px solid #b82924;
-    box-shadow:0 1.5px 3px rgba(40,28,12,.28), inset 0 0 0 3.3px #b82924, inset 0 0 0 2.1px #faf4e6;
-    border-radius:2px;
-    font-family:'Playfair Display',serif; font-style:italic; font-weight:900; font-size:14.8px; letter-spacing:.07em; color:#1e3a5f;
-    line-height:1;
-  }
-  .yv-tape .t-sep, .yv-tape .t-yr{font-family:'Noto Sans KR',sans-serif; font-style:normal; font-weight:900; color:#b82924; font-variant-numeric:lining-nums tabular-nums;}
-  .yv-tape .t-sep{font-size:13px; margin:0 -1px;}
-  .yv-tape .t-yr{font-size:13.8px; letter-spacing:.03em;}
+  /* v3.6: 상단 CALENDAR · 2027 빨간 이중선 명패 삭제 — 「2027 한눈에 달력」 제목이 맨 위에 오도록 여백 정돈 */
   .yv-head{position:relative; text-align:center;}
-  .yv-title{margin:13px 0 0; font-family:'Noto Serif KR',serif; font-weight:900; font-size:24px; line-height:1.14; letter-spacing:-.01em; color:#1c2f4f;}
+  .yv-title{margin:2px 0 0; font-family:'Noto Serif KR',serif; font-weight:900; font-size:24px; line-height:1.14; letter-spacing:-.01em; color:#1c2f4f;}
   .yv-title .yv-y{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:27px; color:#c6251f; letter-spacing:-.02em; margin-right:4px; font-variant-numeric:lining-nums tabular-nums;}
   .yv-sub{margin:6px 0 0; font-size:9.5px; font-weight:600; color:#7b6a52; letter-spacing:.01em;}
   .yv-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:11px;}
@@ -600,7 +590,7 @@
     transition:transform .12s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;}
   .yv-stats > button:active{transform:scale(.95);}
   .yv-stats > button:focus-visible{outline:2px solid #1f5aa8; outline-offset:1px;}
-  .yv-stats > button[aria-pressed="true"]{border-color:#b82924; background:#fff3d6; box-shadow:0 0 0 1.3px #b82924, 0 3px 8px -3px rgba(120,60,10,.4);}
+  .yv-stats > button[aria-pressed="true"]{border-color:#b82924; background:#fff3d6; box-shadow:0 2px 6px -3px rgba(120,60,10,.34);}
   .yv-stats b{display:block; font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:17.5px; line-height:1; color:#1f5aa8; font-variant-numeric:lining-nums tabular-nums;}
   .yv-stats > button:nth-child(2) b, .yv-stats > button:nth-child(4) b{color:#c6251f;}
   .yv-stats span{display:block; margin-top:2.5px; font-size:8.1px; font-weight:700; color:#5a4c38; letter-spacing:-.02em; white-space:nowrap;}
@@ -645,12 +635,12 @@
   .d.is-hol, .d.is-sub{color:#c6251f; font-weight:800;}
   .d.is-sub::after{content:"代"; position:absolute; top:-.4px; right:0; font-size:4.7px; font-weight:700; line-height:1; color:#c6251f; opacity:.88;}
   .d.is-long{background:linear-gradient(180deg, rgba(250,196,138,.6) 0%, rgba(248,182,118,.48) 100%); box-shadow:0 .5px 0 rgba(190,110,50,.22);}
-  /* v3.5: 상단 요약 숫자 4개 클릭 → 해당 날짜만 선명 강조(scale 1.06 + 하이라이트 링) · 나머지 날짜 흐림(0.22) */
-  .yv-grid .d{transition:opacity .18s ease, transform .16s ease, background .16s ease, box-shadow .16s ease;}
-  .yv-grid.is-filtering .d.is-dim{opacity:.22;}
-  .yv-grid.is-filtering .d.is-hl{opacity:1; transform:scale(1.06); z-index:4; color:#7a1a10 !important;
-    background:linear-gradient(180deg,#ffe999 0%,#ffd463 100%);
-    box-shadow:0 0 0 1.5px #b82924, 0 2px 5px -1px rgba(140,70,10,.45);}
+  /* v3.6 스포트라이트: 짙은 빨간 테두리·노란 벽돌 박스 전면 제거 — 비대상 날짜만 부드럽게 흐리고(opacity .24, 스티커 칸도 동일),
+     대상 날짜는 원래 색감 그대로 + 은은한 배경빛·scale 1.07 로 자연스럽게 톡 튀어나오게 */
+  .yv-grid .d{transition:opacity .18s ease, transform .16s ease, background .16s ease;}
+  .yv-grid.is-filtering .d.is-dim{opacity:.24;}
+  .yv-grid.is-filtering .d.is-hl{opacity:1; transform:scale(1.07); z-index:4;}
+  .yv-grid.is-filtering .d.is-hl:not(.is-long){background:radial-gradient(circle at 50% 50%, rgba(255,224,130,.5) 0%, rgba(255,232,158,.22) 46%, rgba(255,238,176,0) 76%);}
   .yv-grid.is-filtering .d.is-hl .dnum{font-weight:900;}
   .d:active{transform:scale(.9);}
   .d:focus-visible{outline:1.5px solid #1f5aa8; outline-offset:0;}
@@ -1041,7 +1031,6 @@
 <!-- 3단계: 부록 뒷면 · 2027년 한눈에 달력 -->
 <section id="yearView" class="yearview" hidden aria-label="2027년 한눈에 달력">
   <div class="yv-sheet">
-    <div class="yv-tape" aria-hidden="true"><span class="t-cal">CALENDAR</span><span class="t-sep">·</span><span class="t-yr">2027</span></div>
     <header class="yv-head">
       <h1 class="yv-title"><span class="yv-y">2027</span> 한눈에 달력</h1>
       <p class="yv-sub">丁未年 · 1월 1일 금요일 ~ 12월 31일 금요일 · 365일</p>
@@ -1332,6 +1321,25 @@
   window.__calAudio = { last: 'none', unlocked: false, ctx: '', startedAt: 0, endedAt: 0, t0: 0, rate: 0, nativeDur: 0, turnMs: TURN_MS };
   audioEl.addEventListener('error', function(){ audioBroken = true; });
   audioEl.addEventListener('ended', function(){ window.__calAudio.endedAt = performance.now(); });
+
+  /* ═══ v3.6: 1/1 인삿말 필기음 — BigSoundBank Pencil #2(CC0 · Joseph SARDIN) 가공본 write_pen.mp3
+     인삿말 4줄+서명 타임라인(1.00→4.92s = 3.92s)에 맞춰 AudioContext 디코딩 버퍼로 시차 재생.
+     첫 탭 제스처 안에서 미리 디코딩·잠금 해제해 iPhone Safari·카톡 인앱에서도 소리 누락 없음. ═══ */
+  var PEN_MS = SIGN_DELAY + SIGN_DUR;        /* 3440 + 480 = 3920ms (startWriting 기준 0.00→3.92s와 동일) */
+  var PEN_GAIN = 0.75;                        /* 파일 -23.9 LUFS × 0.75 → 약 -26.4 LUFS (종이 소리 -22.9 LUFS보다 3.5dB 아래) */
+  var penEl = new Audio('./write_pen.mp3');
+  penEl.id = 'penAudio';
+  penEl.preload = 'auto';
+  penEl.volume = PEN_GAIN;
+  penEl.setAttribute('playsinline', '');
+  penEl.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9px;top:-9px;';
+  body.appendChild(penEl);
+  var penBroken = false, penBuf = null, penDecoding = false, penSrc = null;
+  penEl.addEventListener('error', function(){ penBroken = true; });
+  penEl.addEventListener('ended', function(){ window.__calAudio.penEndAt = performance.now(); });
+  window.__calAudio.pen = 'none';
+  window.__calAudio.penDur = 0; window.__calAudio.penRate = 0; window.__calAudio.penGain = PEN_GAIN;
+  window.__calAudio.penStartAt = 0; window.__calAudio.penEndAt = 0; window.__calAudio.penCtxOffset = 0;
   function tearRateNow(){
     var dur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : TEAR_NATIVE_S;
     return dur / (TURN_MS / 1000);
@@ -1362,6 +1370,21 @@
       .then(function(buf){ mp3Buf = buf; })
       .catch(function(){ mp3Decoding = false; });
   }
+  function ensurePenDecoded(){
+    /* v3.6: 필기음도 첫 탭 제스처에서 미리 받아 decodeAudioData → 인삿말 시점에 지연 0ms 로 스케줄 */
+    if (penBuf || penDecoding) return;
+    var ac = getAC(); if (!ac) return;
+    penDecoding = true;
+    fetch('./write_pen.mp3')
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+      .then(function(ab){ return new Promise(function(res, rej){ ac.decodeAudioData(ab, res, rej); }); })
+      .then(function(buf){
+        penBuf = buf;
+        window.__calAudio.penDur = +buf.duration.toFixed(4);
+        window.__calAudio.pen = 'ready';
+      })
+      .catch(function(){ penDecoding = false; });
+  }
   function unlockAudio(){
     var ac = getAC();
     if (ac){
@@ -1390,7 +1413,18 @@
           else done();
         } catch (e) { try { audioEl.muted = false; } catch (e2) {} ensureDecoded(); }
       } else { ensureDecoded(); }
+      /* v3.6: AudioContext 를 못 쓰는 환경은 <audio> 필기음도 제스처 안에서 잠금 해제 */
+      if (!ac && !penBroken){
+        try {
+          penEl.muted = true;
+          var pp = penEl.play();
+          var pdone = function(){ try { penEl.pause(); penEl.currentTime = 0; penEl.muted = false; } catch (e) {} };
+          var pfail = function(){ try { penEl.muted = false; } catch (e) {} };
+          if (pp && pp.then) pp.then(pdone).catch(pfail); else pdone();
+        } catch (e) { try { penEl.muted = false; } catch (e2) {} }
+      }
     }
+    ensurePenDecoded();                              /* v3.6: 필기음 버퍼 미리 디코딩(첫 제스처~인삿말까지 1.3s 이상 여유) */
   }
 
   /* — 다층 물리 합성 폴백 (v2.1 그대로) — */
@@ -1560,6 +1594,47 @@
     }
     fallback();
   }
+  function playPenSound(){
+    /* v3.6: 1/1 인삿말 4줄+서명이 쓰이는 3.92s(SEQ.greet=1.00s→4.92s)에 맞춰 필기음 재생
+       1순위 = 미리 디코딩한 AudioBufferSourceNode(지연 0 · iOS Safari 확실) → 2순위 = <audio> 엘리먼트 → 무음 */
+    stopPen();
+    window.__calAudio.penStartAt = performance.now();
+    window.__calAudio.penEndAt = 0;
+    var ac = getAC();
+    if (ac && penBuf){
+      try {
+        if (ac.state !== 'running') ac.resume();
+        var src = ac.createBufferSource(); src.buffer = penBuf;
+        try { src.playbackRate.value = penBuf.duration / (PEN_MS / 1000); } catch (e) {}   /* 디코딩 길이를 3.920s 로 고정 */
+        var g = ac.createGain(); g.gain.value = PEN_GAIN;
+        src.connect(g); g.connect(ac.destination);
+        var off = 0.005;
+        var when = ac.currentTime + off;
+        src.onended = function(){ window.__calAudio.penEndAt = performance.now(); };
+        src.start(when);
+        penSrc = src;
+        window.__calAudio.pen = 'buffer';
+        window.__calAudio.penDur = +penBuf.duration.toFixed(4);
+        window.__calAudio.penRate = +src.playbackRate.value.toFixed(5);
+        window.__calAudio.penCtxOffset = off;
+        return;
+      } catch (e) { /* 엘리먼트 폴백 */ }
+    }
+    if (!penBroken && penEl){
+      try {
+        penEl.muted = false; penEl.volume = PEN_GAIN; penEl.currentTime = 0;
+        var p = penEl.play();
+        window.__calAudio.pen = 'el';
+        if (p && p.then) p.then(function(){ window.__calAudio.pen = 'el-playing'; }).catch(function(){ window.__calAudio.pen = 'blocked'; });
+        return;
+      } catch (e) {}
+    }
+    window.__calAudio.pen = 'none';
+  }
+  function stopPen(){
+    if (penSrc){ try { penSrc.onended = null; penSrc.stop(); } catch (e) {} try { penSrc.disconnect(); } catch (e) {} penSrc = null; }
+    try { penEl.pause(); penEl.currentTime = 0; } catch (e) {}
+  }
   function primeAudioInGesture(){
     /* v3.5: 탭 제스처 안에서 iOS 오디오 잠금 해제(play → pause · currentTime 0) + playbackRate 적용 + AudioContext resume.
        실제 종이 소리는 넘김 첫 프레임(t0)에 playTearSound() 로 정확히 시작한다. */
@@ -1573,10 +1648,14 @@
       if (p0 && p0.catch) p0.catch(function(){});
     } catch (e) {}
     var ac = getAC();
-    if (ac){ try { if (ac.state !== 'running') ac.resume(); } catch (e) {} }
+    if (ac){ try { if (ac.state !== 'running') ac.resume(); } catch (e) {} ensurePenDecoded(); }
+    else if (!penBroken){
+      try { penEl.muted = true; penEl.play(); penEl.pause(); penEl.currentTime = 0; penEl.muted = false; } catch (e) {}
+    }
   }
   function stopSound(){
     try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
+    stopPen();
     stopSynth();
   }
   function vibrate(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
@@ -1608,6 +1687,7 @@
   function clearPayoffTimers(){
     payoffTimers.forEach(function(id){ clearTimeout(id); }); payoffTimers = [];
     clearTimeout(sealTimer); clearTimeout(payoffStartTimer);
+    stopPen();                                        /* v3.6: 인삿말 도중 화면을 닫거나 해제하면 필기음도 함께 정지 */
     window.__ny2027PayoffT0 = 0;
   }
   function hexA(hex, a){
@@ -1716,6 +1796,7 @@
     }, SEQ.seal));
     payoffTimers.push(setTimeout(function(){        /* 1.00s~ MEMO 4줄 + 4.44s 서명 엄격 순차(겹침 0%) */
       startWriting();
+      playPenSound();                              /* v3.6: 4줄+서명(1.00→4.92s)에 맞춘 만년필·연필 필기음 */
     }, SEQ.greet));
     payoffTimers.push(setTimeout(function(){        /* 5.10s 하단 버튼 2개 */
       body.classList.add('is-actions');
@@ -2425,50 +2506,22 @@
     vg.addColorStop(0, 'rgba(80,54,22,0)'); vg.addColorStop(1, 'rgba(80,54,22,.16)');
     c.fillStyle = vg; c.fillRect(0, 0, W, H);
 
-    /* 2) 빈티지 아이보리 명패 — v3.5: 기울기 0deg 수평 · 크림 아이보리(#faf4e6) + 얇은 붉은 이중선(#b82924) 테두리,
-       CALENDAR #1e3a5f(Playfair italic 900) · 2027 #b82924(Noto Sans KR 900) — 웹 .yv-tape 와 동일 */
-    (function(){
-      var tw = 430, th = 58, tx = (W - tw) / 2, ty = 32;
-      c.save();
-      c.fillStyle = '#faf4e6'; roundRect(c, tx, ty, tw, th, 3); c.fill();
-      var bgGrad = c.createLinearGradient(0, ty, 0, ty + th);
-      bgGrad.addColorStop(0, 'rgba(255,255,255,.42)'); bgGrad.addColorStop(1, 'rgba(214,186,134,.12)');
-      c.fillStyle = bgGrad; roundRect(c, tx, ty, tw, th, 3); c.fill();
-      c.lineWidth = 4.2; c.strokeStyle = '#b82924'; roundRect(c, tx + 2.1, ty + 2.1, tw - 4.2, th - 4.2, 2.5); c.stroke();
-      c.lineWidth = 2.4; c.strokeStyle = '#b82924'; roundRect(c, tx + 10, ty + 10, tw - 20, th - 20, 1.6); c.stroke();
-      c.textBaseline = 'middle'; c.textAlign = 'left';
-      var calA = 'CALENDAR', sepT = '·', yrT = '2027';
-      c.font = 'italic 900 32px "Playfair Display", serif';
-      var wA = c.measureText(calA).width;
-      c.font = '900 27px "Noto Sans KR", sans-serif';
-      var wS = c.measureText(sepT).width, wY = c.measureText(yrT).width;
-      var gap1 = 17, gap2 = 17;
-      var total = wA + gap1 + wS + gap2 + wY;
-      var sx = W / 2 - total / 2;
-      c.font = 'italic 900 32px "Playfair Display", serif'; c.fillStyle = '#1e3a5f';
-      c.fillText(calA, sx, ty + th / 2 + 2);
-      c.font = '900 27px "Noto Sans KR", sans-serif'; c.fillStyle = '#b82924';
-      c.fillText(sepT, sx + wA + gap1, ty + th / 2 + 1);
-      c.fillText(yrT, sx + wA + gap1 + wS + gap2, ty + th / 2 + 1);
-      c.restore();
-    })();
-
-    /* 3) 제목 */
+    /* 2) v3.6: 상단 CALENDAR · 2027 빨간 이중선 명패 삭제 — 「2027 한눈에 달력」 제목이 맨 위에 오도록 전체 헤더를 위로 정돈 */
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
     var t1 = '2027', t2 = ' 한눈에 달력';
     c.font = '900 80px "Noto Sans KR", sans-serif';            /* v3.4: 숫자 폰트 통일 — 2027 도 Noto Sans KR */
     var w1 = c.measureText(t1).width;
     c.font = '900 60px "Noto Serif KR", serif';
     var w2 = c.measureText(t2).width;
-    var tx0 = (W - (w1 + w2)) / 2, ty0 = 168;
+    var tx0 = (W - (w1 + w2)) / 2, ty0 = 118;
     c.font = '900 80px "Noto Sans KR", sans-serif'; c.fillStyle = '#c6251f'; c.fillText(t1, tx0, ty0);
     c.font = '900 60px "Noto Serif KR", serif'; c.fillStyle = '#1c2f4f'; c.fillText(t2, tx0 + w1, ty0);
     c.textAlign = 'center'; c.font = '700 22px "Noto Sans KR", sans-serif'; c.fillStyle = '#8a6a3c';
-    c.fillText('丁未年 · 1월 1일 금요일 ~ 12월 31일 금요일 · 365일', W / 2, 206);
+    c.fillText('丁未年 · 1월 1일 금요일 ~ 12월 31일 금요일 · 365일', W / 2, 156);
 
-    /* 4) 통계 칩 4개 */
+    /* 3) 통계 칩 4개 */
     var stats = [['72','공휴일',false],['7','대체공휴일',true],['119','주 5일 휴일',false],['10','황금연휴',true]];
-    var sx0 = 48, sgap = 12, sw = (W - sx0 * 2 - sgap * 3) / 4, sy = 230, sh = 68;
+    var sx0 = 48, sgap = 12, sw = (W - sx0 * 2 - sgap * 3) / 4, sy = 180, sh = 68;
     stats.forEach(function(st, i){
       var x = sx0 + i * (sw + sgap);
       roundRect(c, x, sy, sw, sh, 8);
@@ -2484,7 +2537,7 @@
 
     /* 5) 12개월 (3열 × 4행) — 메모가 있는 기념일이 있으면 하단 '내 기념일' 자리만큼 달력 높이를 줄여 표시 */
     var memos = annivSorted().filter(function(it){ return !!it.a.m; }).slice(0, 6);
-    var GX = 48, GY = 318, GGAP = 12, COLS = 3, ROWS = 4;
+    var GX = 48, GY = 270, GGAP = 12, COLS = 3, ROWS = 4;
     var GYB = memos.length ? 1350 : 1512;      /* v3.4: 하단 목록 큰 이모지(30px) 자리 확보 */
     var cw = (W - GX * 2 - GGAP * (COLS - 1)) / COLS;
     var ch = (GYB - GY - GGAP * (ROWS - 1)) / ROWS;
