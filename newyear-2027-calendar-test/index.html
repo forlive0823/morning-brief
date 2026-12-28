@@ -9,7 +9,7 @@
             그 아래로 100% 선명한 실제 HTML 「2027.01.01 금요일」 시트가 실시간으로 드러남.
             넘김이 끝난 직후를 t=0.00s 로 두고 엄격 순차 연출(겹침 0%, 모두 linear, 세로 이동 0px · clip-path 좌→우):
               0.00s 깨끗한 미색 종이 위 빨간 '1' 정착 (v3.4: 누런 .sun-glow 번짐 완전 삭제)
-              0.55s 우상단 빨간 인주 복주머니 福 + 2027 도장 탄성 착지 + 도장 주변 금박·인주 반짝이 20조각(0.9~1.2s) + vibrate(26)
+              0.55s 우상단 빨간 인주 복주머니 福 + 2027 도장 은은한 잉크 페이드인(1.10s, v4.3) + vibrate(26) · 1.65s(완전히 스며든 뒤) 도장 주변 금박·인주 반짝이 20조각(0.9~1.2s)
               1.00→1.50s TO. 줄(0.50s) · 1.56→2.46s 2줄 · 2.52→3.42s 3줄 · 3.48→4.38s 4줄(각 0.90s) · 4.44→4.92s 서명(0.48s) + 만년필·연필 필기음 write_pen.mp3(3.92s, AudioContext 버퍼로 1.00s 시점에 재생)
               6.58s 하단 버튼 「📅 2027, 나의 한 해 보기」 + 「↺ 다시 뜯기」 등장
   · 3단계 : 부록 뒷면 「2027, 나의 한 해」 — 12개월(3열×4행), 공식 공휴일·대체공휴일(빨간날), 3일 이상 연휴 연살구 음영,
@@ -54,6 +54,7 @@
             ② 달력 제목 「2027,」 ↔ 뒤 한글 수직 라인 정렬(웹: 같은 font-size 1em·line-height 1.15·flex baseline 정렬 / PNG: 둘 다 64px Noto Sans KR 900·같은 alphabetic 베이스라인)
             ③ 달력 월 헤더 영문명 JAN~DEC 제거(웹·PNG) — 「1 月」을 카드 상단 가운데 정렬
             ④ 「내 기념일 모아보기」(.ag·.anniv-item)·「2027 월별 체크」(.life-item) 작은 박스 테두리 삭제 — 은은한 웜 틴트 배경과 여백으로만 구분
+  · v4.3 수정 : ① 복주머니 도장 등장 = sealSlam(0.55s 탄성 착지) → sealFadeIn(1.10s 은은한 잉크 페이드인 · opacity 0→.94 + translateY 6px→0 + scale .94→1 · filter:blur 미사용) · 반짝이는 도장이 완전히 스며든 1.65s에 발사(greet·actions·오디오 타이밍 무변경)
   · 파일 : tear_paper.mp3 · write_pen.mp3 · sheep_red_2027.png · tex_ink_blue.png · tex_ink_red.png · og_calendar_v3.png
 -->
 <html lang="ko">
@@ -573,13 +574,13 @@
   .seal .ink{fill:none; stroke:#b82924; stroke-linecap:round; stroke-linejoin:round;}
   .seal .fu{font-family:'Noto Serif KR',serif; font-weight:900; font-size:33px; fill:#b82924;}
   .seal .yr{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:12.4px; letter-spacing:.6px; fill:#b82924;}
-  body[data-state="after"].is-stamped .seal{animation:sealSlam .55s cubic-bezier(.22, 1.18, .38, 1) both; animation-play-state:running;}
-  body[data-state="after"].is-stamped.is-static .seal{animation:none; opacity:.94; transform:rotate(-7deg) scale(1);}
-  @keyframes sealSlam{
-    0%{opacity:0; transform:rotate(-7deg) scale(2.15);}
-    58%{opacity:1; transform:rotate(-7deg) scale(.90);}
-    80%{transform:rotate(-7deg) scale(1.06);}
-    100%{opacity:.94; transform:rotate(-7deg) scale(1);}
+  /* v4.3: 도장 등장을 탄성 착지(sealSlam) → 은은한 잉크 페이드인(sealFadeIn 1.10s)으로 교체
+     iOS Safari 블러 경계 아티팩트 방지를 위해 filter: blur() 없이 순수 opacity + 미세 transform 만 사용 */
+  body[data-state="after"].is-stamped .seal{animation:sealFadeIn 1.1s cubic-bezier(.22, .61, .36, 1) both; animation-play-state:running;}
+  body[data-state="after"].is-stamped.is-static .seal{animation:none; opacity:.94; transform:rotate(-7deg) translateY(0) scale(1);}
+  @keyframes sealFadeIn{
+    0%{opacity:0; transform:rotate(-7deg) translateY(6px) scale(.94);}
+    100%{opacity:.94; transform:rotate(-7deg) translateY(0) scale(1);}
   }
 
   /* ── ①-3 v3.4: 도장 주변 반짝이 Canvas — 작고 섬세한 금박·인주 조각 20개가 0.9~1.2s 톡! (화면 전체 가루 없음) ── */
@@ -1350,6 +1351,7 @@
      v4.0: 줄 간 60ms 여유 · 전체 필기(1.00→6.40s = 5.40s) — v3.9 3.92s 에서 여유롭게 확장
      앞줄이 100% 끝난 뒤 60ms 뒤 다음 줄이 좌→우로 시작(겹침 0% · 모두 linear · 세로 이동 0px). */
   var SEQ = { seal: 550, greet: 1000, actions: 6580 };
+  var SEAL_FADE_MS = 1100;                     /* v4.3: .seal 잉크 페이드인 길이(1.1s) — 반짝이는 이 페이드가 끝난 뒤 터진다 */
   var GREET_DELAY = [0, 740, 2080, 3420];     /* startWriting() 시점(1.00s) 기준 — 1.00 / 1.74 / 3.08 / 4.42s */
   var GREET_DUR   = [680, 1280, 1280, 1280];  /* 1.00→1.68 / 1.74→3.02 / 3.08→4.36 / 4.42→5.70s (linear · 겹침 0, 줄 간 60ms) */
   var SIGN_DELAY = 4760;                       /* 5.76s - 1.00s */
@@ -2138,11 +2140,13 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ settleInstant(); return; }
     void stage.offsetWidth;                         /* CSS 애니메이션 재시작 */
     window.__ny2027PayoffT0 = performance.now();    /* 실측용 t=0.00s — 깨끗한 미색 종이 위 '1' 정착 */
-    payoffTimers.push(setTimeout(function(){        /* 0.55s 복주머니 福+2027 도장 탄성 착지 + 도장 주변 반짝이 + 진동 */
+    payoffTimers.push(setTimeout(function(){        /* 0.55s 복주머니 福+2027 도장 은은한 잉크 페이드인(v4.3 · 1.10s) 시작 + 진동 */
       body.classList.add('is-stamped');
-      if (!body.classList.contains('is-static')) launchSpark();
       vibrate(26);
     }, SEQ.seal));
+    payoffTimers.push(setTimeout(function(){        /* v4.3: 도장이 완전히 스며든 뒤(0.55s+1.10s=1.65s) 도장 주변 반짝이 20조각 */
+      if (!body.classList.contains('is-static')) launchSpark();
+    }, SEQ.seal + SEAL_FADE_MS));
     payoffTimers.push(setTimeout(function(){        /* 1.00s~ MEMO 4줄 + 4.44s 서명 엄격 순차(겹침 0%) */
       startWriting();
       playPenSound();                              /* v4.0: 4줄+서명(1.00→6.40s · 5.40s)에 맞춘 만년필·연필 필기음 */
