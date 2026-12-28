@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  진짜 옛날 일력 v4.0 · 인터랙티브 (2027 신년 고객용 카드)
+  진짜 옛날 일력 v4.1 · 인터랙티브 (2027 신년 고객용 카드)
   · 1단계 : 2026.12.31 목요일 일력 + ?to= 수신인 이름 + 하단 pill「↙ 12월 31일 장을 뜯어 2027년 첫 장 열기」(일력 직접 탭도 실행)
   · 2단계 : v3.5 — 100% 순수 HTML 곡선 책장 넘김 (1.32s · easeInOutCubic) + 실제 종이 소리 tear_paper.mp3(volume 0.72 · playbackRate 1.22775/1.32 = 0.930)
             v3.9: 탭 핸들러 동기 콜스택 안에서 t0 = 탭 시각으로 고정하고 playTearSound() 를 즉시 시작(오차 ±3ms) · 넘김이 끝나는 순간 소리도 함께 끝(1:1 싱크).
@@ -49,6 +49,11 @@
             ③ 인삿말 애니메이션 여유(3.92→5.40s): TO 0.68s · 본문 각 1.28s · 서명 0.64s · 줄 간 60ms · 필기음 playbackRate 5.40s 1:1 · 버튼 6.58s
             ④ 감성 제목 「2027, 나의 한 해」 — ?to= 호칭 개인화(존칭: 호칭 그대로에 께·에게만 제거 후 님 끝나면 '의 한 해', 아니면 '님의 한 해' / ?t=c: 3자 이상 아·야 제거 후 '의 한 해') · 버튼·저장 PNG 제목까지 동일 연동
             ⑤ 「내 기념일 모아보기」·「2027 월별 체크」 박스 테두리 → 연한 웜베이지 헤어라인(rgba(140,120,95,.12~.20))
+  · v4.1 수정 : ① 첫 탭 책장 넘김 100% 안정화 — .sheet--sheep/.sheet--jan 을 페이지 로드 때부터 항상 렌더(12/31 시트가 불투명하게 덮음)해 첫 탭 순간의 대형 페인트(종이 그레인 SVG·양 삽화)를 미리 끝내고,
+            sheep_red_2027.png?v=40 를 new Image() 로 미리 받아 decode() · 넘김 시작 직전 will-change: transform 레이어 승격 + 강제 리플로우 · 첫 rAF 프레임 시각을 turnStart 로 고정해 0% 스킵 0% (오디오 구조·볼륨 0.36/0.22/0.11 무변경) · sealSlam·lineWrite animation-play-state:running
+            ② 달력 제목 「2027,」 ↔ 뒤 한글 수직 라인 정렬(웹: 같은 font-size 1em·line-height 1.15·flex baseline 정렬 / PNG: 둘 다 64px Noto Sans KR 900·같은 alphabetic 베이스라인)
+            ③ 달력 월 헤더 영문명 JAN~DEC 제거(웹·PNG) — 「1 月」을 카드 상단 가운데 정렬
+            ④ 「내 기념일 모아보기」(.ag·.anniv-item)·「2027 월별 체크」(.life-item) 작은 박스 테두리 삭제 — 은은한 웜 틴트 배경과 여백으로만 구분
   · 파일 : tear_paper.mp3 · write_pen.mp3 · sheep_red_2027.png · tex_ink_blue.png · tex_ink_red.png · og_calendar_v3.png
 -->
 <html lang="ko">
@@ -453,17 +458,19 @@
 
   /* ═══════════════ 상태 전환 ═══════════════ */
   .sheet--dec{z-index:3;}
-  .sheet--sheep{display:none;z-index:2;}
-  .sheet--jan{display:none;z-index:1;}
+  /* v4.1: 붉은 양 시트·1/1 시트는 페이지 로드 때부터 항상 렌더(12/31 시트가 불투명하게 덮고 있음)
+     → 첫 탭 순간 display:none→block 전환으로 생기던 대형 페인트(종이 그레인 SVG·양 삽화)를 미리 끝내 둔다 */
+  .sheet--sheep{z-index:2;}
+  .sheet--jan{z-index:1;}
+  /* 12/31 시트가 덮고 있는 동안에는 아래 두 시트의 바깥 그림자가 패드 오른쪽·아래 가장자리로 비쳐 나오지 않게 제거 */
+  body[data-state="before"] .sheet--sheep,
+  body[data-state="before"] .sheet--jan{box-shadow:none;}
   body[data-state="before"] .pill--before{display:flex;}
   body[data-state="after"] .sheet--dec,
   body[data-state="sheep"] .sheet--dec,
   body[data-state="turning2"] .sheet--dec{display:none;}
-  body[data-state="after"] .sheet--jan,
-  body[data-state="turning2"] .sheet--jan{display:block;}
-  body[data-state="tearing"] .sheet--sheep,
-  body[data-state="sheep"] .sheet--sheep,
-  body[data-state="turning2"] .sheet--sheep{display:block;}
+  body[data-state="after"] .sheet--sheep,
+  body[data-state="resetting"] .sheet--sheep{display:none;}
   body[data-state="after"] .tape-shade,
   body[data-state="sheep"] .tape-shade,
   body[data-state="turning2"] .tape-shade{display:none;}
@@ -479,9 +486,11 @@
   .curl-svg{display:block;width:310px;height:470px;overflow:hidden;}
   body[data-state="tearing"] .curl-layer,
   body[data-state="turning2"] .curl-layer{display:block;}
-  body[data-state="tearing"] .sheet--jan{display:block;}
-  body[data-state="tearing"] .sheet--dec{will-change:clip-path;}
-  body[data-state="turning2"] .sheet--sheep{will-change:clip-path;}
+  /* v4.1: 책장 넘김 시작 직전 will-change: transform 으로 레이어를 미리 승격 + 강제 리플로우 */
+  body.is-turning .sheet--dec{will-change:transform, clip-path;}
+  body.is-turning .sheet--sheep{will-change:transform, clip-path;}
+  body.is-turning .sheet--jan{will-change:transform;}
+  body.is-turning .curl-layer{will-change:transform;}
   body[data-state="tearing"] .tape-shade,
   body[data-state="turning2"] .tape-shade{display:none;}
   body[data-state="tearing"] .pill,
@@ -527,7 +536,7 @@
     display:block;width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0);
     background:linear-gradient(90deg,#c9402f,#b82924);
   }
-  .sheet--sheep.is-running .sheep-progress i{animation:sheepProg 2s linear both;}
+  .sheet--sheep.is-running .sheep-progress i{animation:sheepProg 2s linear both; animation-play-state:running;}
   @keyframes sheepProg{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 
   /* ── 만년필 인사 등장 (v3.3: 순수 좌→우 clip-path 한 줄씩 — translateY/blur/mask 완전 삭제, 겹침 0%, linear) ── */
@@ -538,7 +547,7 @@
     clip-path:inset(-8px 100% -8px -8px);
     will-change:clip-path;
   }
-  .pen-line.is-on{animation:lineWrite var(--dur,.7s) linear var(--d,0ms) both;}
+  .pen-line.is-on{animation:lineWrite var(--dur,.7s) linear var(--d,0ms) both; animation-play-state:running;}
   .pen-line.is-on.is-instant{animation:none;-webkit-clip-path:inset(-8px -8px -8px -8px);clip-path:inset(-8px -8px -8px -8px);}
   @keyframes lineWrite{
     from{-webkit-clip-path:inset(-8px 100% -8px -8px);clip-path:inset(-8px 100% -8px -8px);}
@@ -564,7 +573,7 @@
   .seal .ink{fill:none; stroke:#b82924; stroke-linecap:round; stroke-linejoin:round;}
   .seal .fu{font-family:'Noto Serif KR',serif; font-weight:900; font-size:33px; fill:#b82924;}
   .seal .yr{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:12.4px; letter-spacing:.6px; fill:#b82924;}
-  body[data-state="after"].is-stamped .seal{animation:sealSlam .55s cubic-bezier(.22, 1.18, .38, 1) both;}
+  body[data-state="after"].is-stamped .seal{animation:sealSlam .55s cubic-bezier(.22, 1.18, .38, 1) both; animation-play-state:running;}
   body[data-state="after"].is-stamped.is-static .seal{animation:none; opacity:.94; transform:rotate(-7deg) scale(1);}
   @keyframes sealSlam{
     0%{opacity:0; transform:rotate(-7deg) scale(2.15);}
@@ -585,7 +594,7 @@
     position:absolute; left:0; right:0; bottom:12px; z-index:30;
     display:none; flex-direction:column; align-items:center; gap:8px; pointer-events:none;
   }
-  body[data-state="after"].is-actions .after-actions{display:flex; animation:actionsIn .46s ease-out both;}
+  body[data-state="after"].is-actions .after-actions{display:flex; animation:actionsIn .46s ease-out both; animation-play-state:running;}
   body[data-state="after"].is-actions .after-actions > *{pointer-events:auto;}
   body[data-state="after"].is-actions.is-static .after-actions{animation:none; opacity:1; transform:none;}
   @keyframes actionsIn{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:none;}}
@@ -648,8 +657,9 @@
   /* v3.6: 상단 CALENDAR · 2027 빨간 이중선 명패 삭제 — 「2027 한눈에 달력」 제목이 맨 위에 오도록 여백 정돈 */
   .yv-head{position:relative; text-align:center;}
   /* v3.7: 한눈에 달력·UI 글씨체 = Noto Sans KR 고딕 100% 통일 (명조/바탕체 0) */
-  .yv-title{margin:2px 0 0; font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:23.5px; line-height:1.14; letter-spacing:-.02em; color:#1c2f4f; white-space:nowrap;}
-  .yv-title .yv-y{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:27px; color:#c6251f; letter-spacing:-.02em; margin-right:0; font-variant-numeric:lining-nums tabular-nums;}
+  /* v4.1: 「2027,」과 뒤 한글을 같은 font-size(1em)로 통일 — flex baseline 정렬로 위·아래 수평 라인 일치 */
+  .yv-title{margin:2px 0 0; display:flex; align-items:baseline; justify-content:center; gap:.22em; font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:25px; line-height:1.15; letter-spacing:-.02em; color:#1c2f4f; white-space:nowrap;}
+  .yv-title .yv-y{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:1em; line-height:1.15; color:#c6251f; letter-spacing:-.02em; margin-right:0; vertical-align:baseline; font-variant-numeric:lining-nums tabular-nums;}
   .yv-sub{margin:6px 0 0; font-size:9.5px; font-weight:600; color:#7b6a52; letter-spacing:.01em;}
   .yv-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:11px;}
   .yv-stats > button{display:block; width:100%; border:1px solid rgba(31,90,168,.28); border-radius:4px; padding:5px 2px 4px; background:rgba(255,253,246,.62);
@@ -684,7 +694,6 @@
   .mc-head{display:flex; align-items:baseline; justify-content:center; gap:3px; line-height:1; padding-bottom:3px;}
   .mc-num{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:15px; color:#1f3556; font-variant-numeric:lining-nums tabular-nums;}
   .mc-ganji{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:6.6px; color:#8a6a3c; letter-spacing:.02em;}
-  .mc-en{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-style:normal; font-size:6.4px; color:#a58b64; letter-spacing:.05em;}
   .mc-dows{display:grid; grid-template-columns:repeat(7,1fr); border-bottom:.8px solid rgba(90,72,44,.28); padding-bottom:1.5px;}
   .mc-dow{font-size:6.6px; font-weight:700; text-align:center; line-height:1; color:#6b5c46;}
   .mc-dow.is-sun{color:#c6251f;}
@@ -726,13 +735,14 @@
   .lg-sub{display:inline-block; font-size:7.4px; font-weight:800; color:#c6251f; line-height:1;}
   .lg-long{display:inline-block; width:9px; height:8px; border-radius:2px; background:linear-gradient(180deg, rgba(250,196,138,.9), rgba(248,182,118,.75)); border:1px solid rgba(190,110,50,.3);}
   .lg-ring{display:inline-block; width:9px; height:9px; border-radius:50%; border:1.6px solid #d32222; transform:rotate(-12deg);}
-  .yv-life{margin-top:12px; border-top:1px solid rgba(140,120,95,.20); padding-top:7px;}
+  .yv-life{margin-top:14px; border-top:1px solid rgba(140,120,95,.15); padding-top:8px;}
   .yv-life-h{display:flex; align-items:baseline; justify-content:center; gap:6px;}
   .yv-life-h b{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:11.5px; color:#2a2419; letter-spacing:.01em;}
   .yv-life-h em{font-style:normal; font-size:8.2px; font-weight:600; color:#8a7a62;}
   /* v3.7: 생활 체크 달 — 실속 8개월(4×2, 빈칸 없음) · 모바일은 2열×4행 */
   .yv-life-list{display:grid; grid-template-columns:repeat(2,1fr); gap:5px; margin-top:6px;}
-  .life-item{display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:5px; border:1px solid rgba(140,120,95,.18); border-radius:5px; padding:5px 6px; text-align:left; background:rgba(255,252,244,.62); min-width:0;}
+  /* v4.1: 작은 박스 테두리 삭제 — 은은한 웜아이보리 틴트 배경만 */
+  .life-item{display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:5px; border:none; border-radius:5px; padding:5px 6px; text-align:left; background:rgba(140,120,95,.055); min-width:0;}
   .life-item .lm{flex:none; min-width:25px; padding:2px 4px; border-radius:4px; background:rgba(31,90,168,.09); font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:9.4px; line-height:1.1; color:#1f5aa8; text-align:center; letter-spacing:-.02em; font-variant-numeric:lining-nums tabular-nums;}
   .life-item .lt{flex:1; min-width:0; font-family:'Noto Sans KR',sans-serif; font-size:8.5px; font-weight:700; line-height:1.28; color:#3c3427; letter-spacing:-.035em; word-break:keep-all;}
   @media (min-width:520px){
@@ -782,20 +792,21 @@
   @keyframes stkPop{0%{transform:translate(-50%,-50%) scale(1.55) rotate(-12deg);opacity:0;}60%{opacity:1;}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;}}
 
   /* ── 내 기념일 모아보기 (v3.7: 이벤트 종류별 섹션 + 휴가 연속 날짜 기간 병합) ── */
-  .yv-anniv{margin-top:12px;border-top:1px solid rgba(140,120,95,.20);padding-top:8px;}
+  .yv-anniv{margin-top:14px;border-top:1px solid rgba(140,120,95,.15);padding-top:8px;}
   .yv-anniv-h{display:flex;align-items:baseline;justify-content:center;gap:6px;}
   .yv-anniv-h b{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:11.5px;color:#2a2419;letter-spacing:.01em;}
   .yv-anniv-h em{font-style:normal;font-size:8.4px;font-weight:700;color:#c6251f;letter-spacing:0;}
-  .yv-anniv-list{display:grid;gap:6px;margin-top:7px;}
+  .yv-anniv-list{display:grid;gap:10px;margin-top:8px;}
   .yv-anniv-list[hidden]{display:none;}
-  .ag{border:1px solid rgba(140,120,95,.16);border-radius:10px;background:rgba(255,252,244,.72);padding:6px 7px 7px 8px;box-shadow:0 1px 1px rgba(80,56,24,.05);}
-  .ag-head{display:flex;align-items:center;gap:5px;padding:0 1px 4px;}
+  /* v4.1: 그룹 카드·항목 박스 테두리 삭제 — '박스 안에 박스' 없이 은은한 행 배경과 여백으로만 구분 */
+  .ag{border:none;border-radius:0;background:transparent;padding:0 2px;box-shadow:none;}
+  .ag-head{display:flex;align-items:center;gap:5px;padding:0 1px 5px;}
   .ag-ico{font-size:14px;line-height:1;}
   .ag-name{font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:10.6px;color:#33291c;letter-spacing:.005em;}
   .ag-n{margin-left:2px;padding:1px 6px;border-radius:99px;background:var(--sk-bg,#f1e8d2);color:var(--sk-ink,#7a5a2a);font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:8.4px;line-height:1.25;letter-spacing:-.01em;}
   .ag-items{display:grid;gap:4px;}
-  .anniv-item{display:flex;align-items:center;gap:7px;width:100%;padding:5px 8px;
-    border:1px solid rgba(140,120,95,.12);border-radius:8px;background:rgba(255,255,255,.74);
+  .anniv-item{display:flex;align-items:center;gap:7px;width:100%;padding:6px 8px;
+    border:none;border-radius:7px;background:rgba(140,120,95,.05);
     text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;
     font-family:'Noto Sans KR',sans-serif;}
   .anniv-item:active{transform:scale(.985);}
@@ -803,7 +814,7 @@
   .anniv-date{flex:none;font-weight:800;font-size:11.8px;color:#5a3a1c;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;}
   .anniv-per{flex:none;font-weight:800;font-size:10.4px;color:var(--sk-ink,#a5321a);letter-spacing:-.02em;white-space:nowrap;}
   .anniv-memo{flex:1;min-width:0;font-weight:600;font-size:11.8px;color:#33291c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.02em;}
-  .anniv-pen{flex:none;font-size:8.6px;font-weight:700;color:#a58b64;border:1px solid rgba(120,96,60,.26);border-radius:99px;padding:1px 6px;}
+  .anniv-pen{flex:none;font-size:8.6px;font-weight:700;color:#a58b64;border:none;border-radius:99px;padding:1px 7px;background:rgba(140,120,95,.10);}
   .yv-anniv-empty{margin:7px 0 0;text-align:center;font-size:9.5px;font-weight:600;color:#8a7a62;letter-spacing:-.02em;}
   .yv-anniv-empty[hidden]{display:none;}
   .lg-ring{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.8px solid #e05a6d;background:#fde2e5;vertical-align:-1px;}
@@ -969,7 +980,7 @@
       <div class="sheep-wrap">
         <div class="sheep-label">丁未年 · 2027</div>
         <h2 class="sheep-title">붉은 <b>양</b>의 해</h2>
-        <div class="sheep-art"><img src="./sheep_red_2027.png?v=40" alt="붉은 인주 수묵 판화풍의 온화한 복양" width="820" height="772" decoding="async"></div>
+        <div class="sheep-art"><img src="./sheep_red_2027.png?v=40" alt="붉은 인주 수묵 판화풍의 온화한 복양" width="820" height="772"></div>
         <p class="sheep-sub">따뜻한 기운과 평안이 머무는 한 해</p>
       </div>
       <div class="sheep-progress" aria-hidden="true"><i></i></div>
@@ -1211,6 +1222,26 @@
   var srStatus = document.getElementById('srStatus');
   var PADW = 310, PADH = 470, PERF = 30;
 
+  /* ═════════ v4.1: 첫 탭 책장 넘김 100% 안정화 — 복양 삽화 미리 로드 · decode() ═════════
+     .sheet--sheep 은 페이지 로드 때부터 항상 렌더되지만, 첫 탭 순간의 지연 디코딩까지 막기 위해
+     같은 URL(sheep_red_2027.png?v=40)을 new Image() 로 미리 받아 decode() 까지 끝내 둔다.
+     (오디오 구조·볼륨 0.36/0.22/0.11 은 v3.9/v4.0 그대로 — 무변경) */
+  (function preloadSheepArt(){
+    try {
+      var im = new Image();
+      im.decoding = 'sync';
+      im.src = './sheep_red_2027.png?v=40';
+      window.__nySheepPreload = im;
+      window.__nySheepReady = false;
+      if (im.decode){
+        im.decode().then(function(){ window.__nySheepReady = true; }).catch(function(){ window.__nySheepReady = true; });
+      } else {
+        im.onload = function(){ window.__nySheepReady = true; };
+        im.onerror = function(){ window.__nySheepReady = 'error'; };
+      }
+    } catch (e) {}
+  })();
+
   /* ═════════ 0) 파라미터: ?to=이름 / ?t=c / ?state=after | year (검수용) ═════════ */
   var CASUAL = q.get('t') === 'c';
   var rawTo = q.get('to');
@@ -1259,19 +1290,31 @@
   if (btnYearLabel) btnYearLabel.textContent = YEAR_BTN_TEXT;
   var yearViewEl = document.getElementById('yearView');
   if (yearViewEl) yearViewEl.setAttribute('aria-label', '2027, ' + YEAR_TITLE_REST);
+  function titleContentW(){
+    var kids = yvTitle.children, w = 0, i;
+    for (i = 0; i < kids.length; i++) w += kids[i].getBoundingClientRect().width;
+    var fsNow = parseFloat(getComputedStyle(yvTitle).fontSize) || 25;
+    return w + Math.max(0, kids.length - 1) * 0.22 * fsNow;   /* gap:.22em */
+  }
   function fitYearTitle(){
     try {
       if (!yvTitle) return;
       yvTitle.style.fontSize = '';
       var yvY = yvTitle.querySelector('.yv-y');
-      if (yvY) yvY.style.fontSize = '';
+      if (yvY) yvY.style.fontSize = '';            /* v4.1: .yv-y 는 1em — 컨테이너 크기만 조절 */
       var headW = (yvTitle.parentNode && yvTitle.parentNode.clientWidth) || 0;
       if (!headW) return;
-      var w = yvTitle.scrollWidth;
-      if (w > headW){
-        var k = Math.max(0.66, (headW * 0.985) / w);
-        yvTitle.style.fontSize = (23.5 * k).toFixed(1) + 'px';
-        if (yvY) yvY.style.fontSize = (27 * k).toFixed(1) + 'px';
+      /* v4.1: flex 가운데 정렬이라 넘칠 때 scrollWidth 는 오른쪽 넘침만 센다 → 두 스팬 실측 폭 합으로 계산,
+         글꼴 폭이 완전 선형이 아니므로 한 줄에 들어올 때까지 최대 4회 미세 조정 */
+      var contentW = titleContentW();
+      if (contentW <= headW + 0.5) return;
+      var fs = parseFloat(getComputedStyle(yvTitle).fontSize) || 25;
+      for (var pass = 0; pass < 4; pass++){
+        var next = Math.max(25 * 0.66, fs * (headW * 0.985) / contentW);
+        yvTitle.style.fontSize = next.toFixed(1) + 'px';
+        contentW = titleContentW();
+        fs = parseFloat(getComputedStyle(yvTitle).fontSize) || next;
+        if (contentW <= headW + 0.5) break;
       }
     } catch (e) {}
   }
@@ -2148,8 +2191,8 @@
   var S_END = -24;                                  /* 완전히 넘어가 1/1 시트만 남음 */
 
   var animating = false;
-  var turnState = { active: false, phase: 'idle', p: 0, s: S_START, t0: 0, tapAt: 0, raf: 0, frames: 0, warmFrames: 0, warmMs: 0,
-    n: 0, clipEl: null, durMs: TURN_MS };
+  var turnState = { active: false, phase: 'idle', p: 0, s: S_START, t0: 0, turnStart: 0, turnStartDelay: 0, tapAt: 0, raf: 0, frames: 0, warmFrames: 0, warmMs: 0,
+    n: 0, clipEl: null, durMs: TURN_MS, log: [] };
   window.__curl = turnState;
   /* v3.9: 중간 기념 장「2027 붉은 양의 해」 상태 */
   var sheepTimer = 0;
@@ -2260,13 +2303,34 @@
 
   function easeTurn(p){ return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }   /* v3.4: easeInOutCubic */
 
+  /* v4.1: 시각 프레임 시작점(turnStart) 안정화 + 레이어 승격 헬퍼
+     · turnStart = 첫 rAF 콜백의 프레임 시각 — 탭~첫 프레임 사이에 메인 스레드가 잠깐 멈춰도(오디오 시작·레이어 준비)
+       넘김 진행률은 반드시 0% 에서 출발한다(첫 프레임 스킵 0%).
+     · primeTurnLayers() = 넘김 시작 직전 will-change: transform 레이어 승격 + 강제 리플로우. */
+  function primeTurnLayers(clipEl, revealEl){
+    try {
+      body.classList.add('is-turning');
+      if (clipEl) void clipEl.offsetWidth;
+      if (revealEl) void revealEl.offsetWidth;
+      void pad.offsetWidth;
+      void curlLayer.offsetWidth;
+      void stage.offsetWidth;
+    } catch (e) {}
+  }
   function curlTick(now){
     if (!turnState.active) return;
-    var u = Math.max(0, Math.min(1, (now - turnState.t0) / turnState.durMs));
+    if (!turnState.turnStart){
+      turnState.turnStart = now;
+      turnState.turnStartDelay = Math.max(0, +(now - turnState.t0).toFixed(1));
+      turnState.warmFrames = 1;
+      turnState.warmMs = turnState.turnStartDelay;
+    }
+    var u = Math.max(0, Math.min(1, (now - turnState.turnStart) / turnState.durMs));
     var e = easeTurn(u);
     drawCurl(S_START - e * (S_START - S_END));
     turnState.p = u;
     turnState.frames++;
+    turnState.log.push([+(now - turnState.turnStart).toFixed(1), +u.toFixed(4)]);
     if (u < 1){ turnState.raf = requestAnimationFrame(curlTick); return; }
     finishTurn();
   }
@@ -2283,6 +2347,7 @@
     clipEl.style.webkitClipPath = '';
     if (turnState.n === 2){
       /* v4.0: 2차 넘김 완료 → 1/1 시트 (복주머니 0.55s + 반짝이 → 인삿말 + 필기음 0.11 · 5.40s → 버튼 6.58s) */
+      body.classList.remove('is-turning');
       body.dataset.state = 'after';
       body.classList.add('is-settled');
       startPayoff();
@@ -2299,6 +2364,7 @@
     clearSheepTimer();
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       /* 모션 최소화: 중간 장을 건너뛰고 1/1 완성 화면으로 바로 */
+      body.classList.remove('is-turning');
       body.dataset.state = 'after';
       body.classList.add('is-settled');
       settleInstant();
@@ -2322,10 +2388,11 @@
     sheepState.secondAt = now;
     sheepState.by = by || 'auto';
     body.dataset.state = 'turning2';
+    primeTurnLayers(sheepSheet, janSheet);
     turnState.active = true; turnState.phase = 'turn'; turnState.p = 0; turnState.s = S_START; turnState.frames = 0;
     turnState.warmFrames = 0; turnState.warmMs = 0; turnState.endAt = 0;
     turnState.n = 2; turnState.clipEl = sheepSheet; turnState.durMs = TURN2_MS;
-    turnState.t0 = now; turnState.tapAt = now;
+    turnState.t0 = now; turnState.tapAt = now; turnState.turnStart = 0; turnState.turnStartDelay = 0; turnState.log = [];
     drawCurl(S_START);
     playSoftTear();                                /* v4.0: 잠금 해제된 AudioContext 버퍼 · 볼륨 0.22 · 페이드아웃 */
     turnState.raf = requestAnimationFrame(curlTick);
@@ -2343,10 +2410,11 @@
     var tapNow = performance.now();
     primeAudioInGesture();                         /* v3.9: 제스처 안에서 audioSession=playback · ac.resume · 무음 1샘플 · raw ArrayBuffer 디코딩 */
     body.dataset.state = 'tearing';
+    primeTurnLayers(decSheet, sheepSheet);         /* v4.1: will-change: transform 승격 + 강제 리플로우 */
     turnState.active = true; turnState.phase = 'turn'; turnState.p = 0; turnState.s = S_START; turnState.frames = 0;
     turnState.warmFrames = 0; turnState.warmMs = 0; turnState.endAt = 0;
     turnState.n = 1; turnState.clipEl = decSheet; turnState.durMs = TURN_MS;
-    turnState.t0 = tapNow; turnState.tapAt = tapNow;
+    turnState.t0 = tapNow; turnState.tapAt = tapNow; turnState.turnStart = 0; turnState.turnStartDelay = 0; turnState.log = [];
     window.__calAudio.sheepAt = 0;
     window.__calAudio.firstTapSource = 'none'; window.__calAudio.firstTapResolved = false; window.__calAudio.firstTapRejected = false;
     window.__calAudio.tearStartedInGesture = false; window.__calAudio.softTear = 'none';
@@ -2369,12 +2437,13 @@
     stopSpark();
     clearWriting();
     sheepSheet.classList.remove('is-running');
-    body.classList.remove('is-settled', 'is-falling', 'is-stamped', 'is-actions', 'is-static');
+    body.classList.remove('is-settled', 'is-falling', 'is-stamped', 'is-actions', 'is-static', 'is-turning');
     decSheet.style.clipPath = '';
     decSheet.style.webkitClipPath = '';
     sheepSheet.style.clipPath = '';
     sheepSheet.style.webkitClipPath = '';
     turnState.phase = 'idle';
+    turnState.turnStart = 0; turnState.turnStartDelay = 0; turnState.log = [];
     body.dataset.state = 'resetting';
     var T = 320;
     if (!janSheet.animate){
@@ -2428,7 +2497,6 @@
   var yearGrid = document.getElementById('yearGrid');
   var circleCountEl = document.getElementById('circleCount');
   var yearBuilt = false;
-  var MONTHS_EN = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   var DOW_S = ['일','월','화','수','목','금','토'];
   var YHOL = {
     '1-1': '신정',
@@ -2747,7 +2815,8 @@
       var days = new Date(2027, m, 0).getDate();
       var card = document.createElement('div'); card.className = 'mcard'; card.dataset.month = String(m);
       var head = document.createElement('div'); head.className = 'mc-head';
-      head.innerHTML = '<span class="mc-num">' + m + '</span><span class="mc-ganji">月</span><span class="mc-en">' + MONTHS_EN[m - 1] + '</span>';
+      /* v4.1: 월 영문명(JAN~DEC) 제거 — 「1 月」만 가운데 정렬 */
+      head.innerHTML = '<span class="mc-num">' + m + '</span><span class="mc-ganji">月</span>';
       card.appendChild(head);
       var dows = document.createElement('div'); dows.className = 'mc-dows';
       DOW_S.forEach(function(dw, i){
@@ -2878,8 +2947,10 @@
       if (turnState.raf) cancelAnimationFrame(turnState.raf); turnState.raf = 0;
       decSheet.style.clipPath = ''; decSheet.style.webkitClipPath = '';
       sheepSheet.style.clipPath = ''; sheepSheet.style.webkitClipPath = '';
+      body.classList.remove('is-turning');
       body.dataset.state = 'after';
       body.classList.add('is-settled', 'is-stamped', 'is-actions', 'is-static');
+      turnState.turnStart = 0; turnState.turnStartDelay = 0;
       showWritingInstant();
     }
     yearView.hidden = true;
@@ -2942,21 +3013,18 @@
     /* 2) v3.6: 상단 CALENDAR · 2027 빨간 이중선 명패 삭제 — 제목이 맨 위에 오도록 전체 헤더를 위로 정돈
        v4.0: 감성 제목 「2027, 나의 한 해」 — ?to= 호칭 개인화(웹 제목과 같은 YEAR_TITLE_REST — 존칭 '호칭 그대로 + 의 한 해' · ?t=c '아/야 뗀 이름 + 의 한 해') · 길면 글자 크기 미세 축소해 한 줄 유지 */
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    /* v4.1: 「2027,」과 뒤 한글 제목을 같은 크기(64px)·같은 weight(900)·같은 alphabetic 베이스라인으로 찍어 수평 라인 일치 */
     var t1 = '2027,', t2 = ' ' + YEAR_TITLE_REST;
-    var f1 = 80, f2 = 60;                                        /* v3.4: 숫자 폰트 통일 — 2027 도 Noto Sans KR · v3.7 고딕 유지 */
-    c.font = '900 ' + f1 + 'px "Noto Sans KR", sans-serif';
-    var w1 = c.measureText(t1).width;
-    c.font = '900 ' + f2 + 'px "Noto Sans KR", sans-serif';
-    var w2 = c.measureText(t2).width;
+    var fT = 64;
+    c.font = '900 ' + fT + 'px "Noto Sans KR", sans-serif';
+    var w1 = c.measureText(t1).width, w2 = c.measureText(t2).width;
     var maxTW = W - 96;
-    if (w1 + w2 > maxTW){ var kT = maxTW / (w1 + w2); f1 *= kT; f2 *= kT; }
-    c.font = '900 ' + f1.toFixed(1) + 'px "Noto Sans KR", sans-serif';
-    var w1b = c.measureText(t1).width;
-    c.font = '900 ' + f2.toFixed(1) + 'px "Noto Sans KR", sans-serif';
-    var w2b = c.measureText(t2).width;
+    if (w1 + w2 > maxTW){ var kT = maxTW / (w1 + w2); fT *= kT; }
+    c.font = '900 ' + fT.toFixed(1) + 'px "Noto Sans KR", sans-serif';
+    var w1b = c.measureText(t1).width, w2b = c.measureText(t2).width;
     var tx0 = (W - (w1b + w2b)) / 2, ty0 = 118;
-    c.font = '900 ' + f1.toFixed(1) + 'px "Noto Sans KR", sans-serif'; c.fillStyle = '#c6251f'; c.fillText(t1, tx0, ty0);
-    c.font = '900 ' + f2.toFixed(1) + 'px "Noto Sans KR", sans-serif'; c.fillStyle = '#1c2f4f'; c.fillText(t2, tx0 + w1b, ty0);
+    c.fillStyle = '#c6251f'; c.fillText(t1, tx0, ty0);
+    c.fillStyle = '#1c2f4f'; c.fillText(t2, tx0 + w1b, ty0);
     c.textAlign = 'center'; c.font = '700 22px "Noto Sans KR", sans-serif'; c.fillStyle = '#8a6a3c';
     c.fillText('丁未年 · 1월 1일 금요일 ~ 12월 31일 금요일 · 365일', W / 2, 156);
 
@@ -2990,12 +3058,14 @@
       roundRect(c, cx0, cy0, cw, ch, 8);
       c.fillStyle = '#FFFEFA'; c.fill();      /* v3.5: 12개월 카드 바탕 = 따뜻한 순백 #FFFEFA */
       c.lineWidth = 1.5; c.strokeStyle = 'rgba(120,96,60,.34)'; c.stroke();
+      /* v4.1: JAN~DEC 영문 월명 삭제 — 「1 月」을 카드 상단 가운데에 정렬 */
       c.textAlign = 'left'; c.fillStyle = '#1f3556'; c.font = '900 30px "Noto Sans KR", sans-serif';
-      c.fillText(String(m), cx0 + 14, cy0 + 38);
       var wm = c.measureText(String(m)).width;
-      c.fillStyle = '#8a6a3c'; c.font = '800 14px "Noto Sans KR", sans-serif'; c.fillText('月', cx0 + 14 + wm + 3, cy0 + 37);
-      c.textAlign = 'right'; c.fillStyle = '#a58b64'; c.font = '800 13px "Noto Sans KR", sans-serif';
-      c.fillText(MONTHS_EN[m - 1], cx0 + cw - 14, cy0 + 36);
+      c.font = '800 14px "Noto Sans KR", sans-serif';
+      var wWol = c.measureText('月').width;
+      var hx0 = cx0 + (cw - (wm + 5 + wWol)) / 2;
+      c.font = '900 30px "Noto Sans KR", sans-serif'; c.fillText(String(m), hx0, cy0 + 38);
+      c.fillStyle = '#8a6a3c'; c.font = '800 14px "Noto Sans KR", sans-serif'; c.fillText('月', hx0 + wm + 5, cy0 + 37);
       var cw7 = cw / 7, gridY = cy0 + 50, left = cx0;
       c.textAlign = 'center';
       for (var w = 0; w < 7; w++){
@@ -3110,7 +3180,7 @@
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     var specs = [
       /* v3.7: PNG 캔버스 폰트도 전부 Noto Sans KR 고딕 통일 (명조/Playfair 0) */
-      '900 80px "Noto Sans KR"', '900 60px "Noto Sans KR"', '900 32px "Noto Sans KR"', '900 30px "Noto Sans KR"', '900 27px "Noto Sans KR"', '900 24px "Noto Sans KR"', '900 22px "Noto Sans KR"',
+      '900 64px "Noto Sans KR"', '900 32px "Noto Sans KR"', '900 30px "Noto Sans KR"', '900 27px "Noto Sans KR"', '900 24px "Noto Sans KR"', '900 22px "Noto Sans KR"',
       '800 20px "Noto Sans KR"', '600 20px "Noto Sans KR"', '700 18px "Noto Sans KR"', '800 17px "Noto Sans KR"',
       '700 21px "Noto Sans KR"', '700 15px "Noto Sans KR"', '700 14px "Noto Sans KR"', '800 14px "Noto Sans KR"', '800 13px "Noto Sans KR"', '600 15px "Noto Sans KR"', '600 13px "Noto Sans KR"', '700 10px "Noto Sans KR"',
       '22px "Noto Color Emoji"', '23px "Noto Color Emoji"', '25px "Noto Color Emoji"', '18px "Noto Color Emoji"', '19px "Noto Color Emoji"'
@@ -3168,7 +3238,7 @@
     closeYear: closeYear,
     buildCanvas: buildYearCanvas,
     savePNG: saveYearPNG,
-    vstate: function(){ return { active: turnState.active, phase: turnState.phase, p: +turnState.p.toFixed(3), s: +turnState.s.toFixed(1), frames: turnState.frames, warmFrames: turnState.warmFrames, warmMs: turnState.warmMs, turnMs: TURN_MS, turn2Ms: TURN2_MS, n: turnState.n, durMs: turnState.durMs, audio: window.__calAudio.last, state: body.dataset.state, t0: turnState.t0, endAt: turnState.endAt || 0 }; },
+    vstate: function(){ return { active: turnState.active, phase: turnState.phase, p: +turnState.p.toFixed(3), s: +turnState.s.toFixed(1), frames: turnState.frames, warmFrames: turnState.warmFrames, warmMs: turnState.warmMs, turnMs: TURN_MS, turn2Ms: TURN2_MS, n: turnState.n, durMs: turnState.durMs, audio: window.__calAudio.last, state: body.dataset.state, t0: turnState.t0, turnStart: turnState.turnStart, turnStartDelay: turnState.turnStartDelay || 0, endAt: turnState.endAt || 0, log: turnState.log.slice() }; },
     sheep: function(){ return JSON.parse(JSON.stringify(sheepState)); },
     startSecondTurn: startSecondTurn,
     spark: function(){ return { count: sparkParts.length, total: SPARK_N, cx: SPARK_CX, cy: SPARK_CY, ms: SPARK_MS, running: !!sparkRAF, canvasOn: sparkCanvas.classList.contains('is-on') }; },
