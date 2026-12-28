@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  진짜 옛날 일력 v3.6 · 인터랙티브 (2027 신년 고객용 카드)
+  진짜 옛날 일력 v3.7 · 인터랙티브 (2027 신년 고객용 카드)
   · 1단계 : 2026.12.31 목요일 일력 + ?to= 수신인 이름 + 하단 pill「↙ 12월 31일 장을 뜯어 2027년 첫 장 열기」(일력 직접 탭도 실행)
   · 2단계 : v3.5 — 100% 순수 HTML 곡선 책장 넘김 (1.32s · easeInOutCubic) + 실제 종이 소리 tear_paper.mp3(volume 0.72 · playbackRate 1.22775/1.32 = 0.930)
             탭 직후 2 requestAnimationFrame 웜업 뒤 첫 페인트 시점을 t0 로 고정 → 그 첫 프레임(t0)에 정확히 play() 시작, 넘김이 끝나는 순간 소리도 함께 끝(1:1 싱크).
@@ -13,7 +13,7 @@
               5.10s 하단 버튼 「📅 2027년 한눈에 달력 보기」 + 「↺ 다시 뜯기」 등장
   · 3단계 : 부록 뒷면 「2027년 한눈에 달력」 — 12개월(3열×4행), 공식 공휴일·대체공휴일(빨간날), 3일 이상 연휴 연살구 음영,
             2027 연차 꿀팁, 생활 체크 달, 날짜 탭 → 다꾸 스티커 5종(🎂 생일 · ✈️ 휴가 · 💍 기념일 · 🏥 건강 · ⭐ 약속)
-            + 한 줄 메모(10자) 바텀시트(localStorage 자동 저장), 내 기념일 모아보기, 1080×1600 PNG 저장/공유
+            + 한 줄 메모(10자) 바텀시트(localStorage 자동 저장), 내 기념일 모아보기(이벤트별 섹션), 1080×1600 PNG 저장/공유
   · v3.1 수정 : 상단 쇠사슬·못 뒤 연분홍 띠 제거 — .pad-glow 등 상단 blur 필터 0개 (그라디언트 감쇠 · box-shadow 로 대체)
   · 공휴일 데이터 : 우주항공청 2027년 월력요항 기준 — 실질 공휴일 72일 / 대체공휴일 7일 / 주 5일 휴일 119일 / 3일 이상 연휴 10번
   · v3.2 수정 : ① AI 영상 헤더 「개자천」 0프레임 합성 ② 인삿말 줄 간 겹침 0% 순차 ③ 날짜 숫자 원래 크기 유지 ④ 테이프 안쪽 배치
@@ -33,6 +33,10 @@
   · v3.6 수정 : ① 상단 요약 숫자 강조 = 스포트라이트 방식(빨간 테두리·노란 박스 제거, 비대상 날짜만 opacity .24 흐림, 대상은 원래 색감 그대로 + 은은한 배경빛·scale 1.07) · 선택된 요약 버튼/안내 배지 유지(깔끔한 단일 테두리)
             ② 「2027 한눈에 달력」 상단 중복 빨간 박스(CALENDAR · 2027 명패) 삭제(웹·PNG) — 제목이 맨 위에 오도록 여백 정돈
             ③ 1/1 인삿말 필기음 = write_pen.mp3 (BigSoundBank Pencil #2 · CC0 · Joseph SARDIN, 4.55→8.47s 3.92s 구간 · HP 170Hz + 고음 -6dB EQ + 컴프레서) — 인삿말 4줄+서명 타임라인(1.00→4.92s)과 1:1, 줄 사이 60ms 펜 들림 홈, 첫 탭 제스처에서 미리 디코딩해 iOS Safari 오디오 잠금 없이 재생
+  · v3.7 수정 : ① 필기음 write_pen.mp3? v=37 = 2.744s 구간을 atempo 0.70(느긋한 만년필) · highshelf -8dB@4k + lowpass 5200Hz · JS gain 0.45
+            ② 생활 체크 달 = 실속 8개월(1/3/5/6/7/9/11/12월 · 4×2, 모바일 2×4) ③ 돌아가기 → 애니·소리 없이 최종 완성 화면(is-static) ④ 범례 「내 기념일(N일)」
+            ⑤ 모아보기 이벤트별 섹션(생일·휴가·월차·기념일·건강·약속·메모) + 스티커 6종(🌿 월차) + 휴가 연속 기간 병합(8/14~8/17 (4일))
+            ⑥ 달력 칸 스티커 원형 테두리·배경 제거(웹·PNG) ⑦ 한눈에 달력·UI 글씨체 Noto Sans KR 고딕 100% 통일(웹·PNG) — 메인 31·1 숫자와 인삿말만 기존 명조/손글씨 유지
   · 파일 : tear_paper.mp3 · write_pen.mp3 · tex_ink_blue.png · tex_ink_red.png · og_calendar_v3.png
 -->
 <html lang="ko">
@@ -443,6 +447,7 @@
   body[data-state="after"] .tape-shade{display:none;}
   body[data-state="after"] .fringe{display:block;}
   body[data-state="after"].is-settled .pill--after{display:flex;animation:pillIn .48s ease-out .12s both;}
+  body[data-state="after"].is-settled.is-static .pill--after{animation:none;}
   @keyframes pillIn{from{opacity:0;transform:translateX(-50%) translateY(6px);}to{opacity:1;transform:translateX(-50%);}}
 
   /* ── v3.3 100% HTML 곡선 책장 넘김 레이어 (AI 영상 0 — clip-path + SVG 말림 flap) ── */
@@ -581,7 +586,8 @@
   }
   /* v3.6: 상단 CALENDAR · 2027 빨간 이중선 명패 삭제 — 「2027 한눈에 달력」 제목이 맨 위에 오도록 여백 정돈 */
   .yv-head{position:relative; text-align:center;}
-  .yv-title{margin:2px 0 0; font-family:'Noto Serif KR',serif; font-weight:900; font-size:24px; line-height:1.14; letter-spacing:-.01em; color:#1c2f4f;}
+  /* v3.7: 한눈에 달력·UI 글씨체 = Noto Sans KR 고딕 100% 통일 (명조/바탕체 0) */
+  .yv-title{margin:2px 0 0; font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:23.5px; line-height:1.14; letter-spacing:-.02em; color:#1c2f4f;}
   .yv-title .yv-y{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:27px; color:#c6251f; letter-spacing:-.02em; margin-right:4px; font-variant-numeric:lining-nums tabular-nums;}
   .yv-sub{margin:6px 0 0; font-size:9.5px; font-weight:600; color:#7b6a52; letter-spacing:.01em;}
   .yv-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:11px;}
@@ -616,8 +622,8 @@
   }
   .mc-head{display:flex; align-items:baseline; justify-content:center; gap:3px; line-height:1; padding-bottom:3px;}
   .mc-num{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:15px; color:#1f3556; font-variant-numeric:lining-nums tabular-nums;}
-  .mc-ganji{font-family:'Noto Serif KR',serif; font-weight:700; font-size:6.6px; color:#8a6a3c; letter-spacing:.06em;}
-  .mc-en{font-family:'Playfair Display',serif; font-weight:800; font-style:italic; font-size:7px; color:#a58b64; letter-spacing:.06em;}
+  .mc-ganji{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:6.6px; color:#8a6a3c; letter-spacing:.02em;}
+  .mc-en{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-style:normal; font-size:6.4px; color:#a58b64; letter-spacing:.05em;}
   .mc-dows{display:grid; grid-template-columns:repeat(7,1fr); border-bottom:.8px solid rgba(90,72,44,.28); padding-bottom:1.5px;}
   .mc-dow{font-size:6.6px; font-weight:700; text-align:center; line-height:1; color:#6b5c46;}
   .mc-dow.is-sun{color:#c6251f;}
@@ -661,12 +667,19 @@
   .lg-ring{display:inline-block; width:9px; height:9px; border-radius:50%; border:1.6px solid #d32222; transform:rotate(-12deg);}
   .yv-life{margin-top:12px; border-top:1.5px solid rgba(60,48,30,.72); padding-top:7px;}
   .yv-life-h{display:flex; align-items:baseline; justify-content:center; gap:6px;}
-  .yv-life-h b{font-family:'Noto Serif KR',serif; font-weight:900; font-size:11.5px; color:#2a2419; letter-spacing:.02em;}
+  .yv-life-h b{font-family:'Noto Sans KR',sans-serif; font-weight:900; font-size:11.5px; color:#2a2419; letter-spacing:.01em;}
   .yv-life-h em{font-style:normal; font-size:8.2px; font-weight:600; color:#8a7a62;}
-  .yv-life-list{display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:6px;}
-  .life-item{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border:1px solid rgba(120,96,60,.26); border-radius:4px; padding:6px 3px 5px; text-align:center; background:rgba(255,252,244,.62);}
-  .life-item .lm{font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:10.2px; line-height:1; color:#1f5aa8; font-variant-numeric:lining-nums tabular-nums;}
-  .life-item .lt{font-size:8.8px; font-weight:700; line-height:1.25; color:#3c3427; letter-spacing:-.03em;}
+  /* v3.7: 생활 체크 달 — 실속 8개월(4×2, 빈칸 없음) · 모바일은 2열×4행 */
+  .yv-life-list{display:grid; grid-template-columns:repeat(2,1fr); gap:5px; margin-top:6px;}
+  .life-item{display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:5px; border:1px solid rgba(120,96,60,.26); border-radius:5px; padding:5px 6px; text-align:left; background:rgba(255,252,244,.62); min-width:0;}
+  .life-item .lm{flex:none; min-width:25px; padding:2px 4px; border-radius:4px; background:rgba(31,90,168,.09); font-family:'Noto Sans KR',sans-serif; font-weight:800; font-size:9.4px; line-height:1.1; color:#1f5aa8; text-align:center; letter-spacing:-.02em; font-variant-numeric:lining-nums tabular-nums;}
+  .life-item .lt{flex:1; min-width:0; font-family:'Noto Sans KR',sans-serif; font-size:8.5px; font-weight:700; line-height:1.28; color:#3c3427; letter-spacing:-.035em; word-break:keep-all;}
+  @media (min-width:520px){
+    .yv-life-list{grid-template-columns:repeat(4,1fr);}
+    .life-item{flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 4px; text-align:center; min-height:50px;}
+    .life-item .lm{min-width:0; padding:1px 6px;}
+    .life-item .lt{flex:none; font-size:8.4px; line-height:1.3;}
+  }
   .yv-actions{display:flex; gap:7px; margin-top:14px;}
   .ypill{
     flex:1; height:42px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
@@ -689,47 +702,47 @@
   .toast.is-on{opacity:1; transform:translate(-50%, 0);}
 
   /* ═══════════════════════════════════════════════════════════════
-     v3.1 추가분 — 다꾸 스티커 5종 · 한 줄 메모 바텀시트 · 내 기념일 모아보기
+     v3.1 추가분 — 다꾸 스티커 6종(v3.7) · 한 줄 메모 바텀시트 · 내 기념일 모아보기
      ═══════════════════════════════════════════════════════════════ */
 
-  /* ── 달력 날짜 칸: v3.5 — 스티커가 있는 날은 날짜 숫자 대신 큰 스티커 이모지(13px) + 은은한 파스텔 원형 틴트 ── */
+  /* ── 달력 날짜 칸: v3.5 큰 스티커 이모지 / v3.7 원형 테두리·배경 박스 제거 → 순수 이모지만(14px) ── */
   .mc-days{align-items:stretch;}
   .d{height:auto;min-height:13.8px;}
   .d .dnum{position:relative;display:block;line-height:1;z-index:2;font-variant-numeric:lining-nums tabular-nums;}
   .d.has-stk .dnum{display:none;}
-  .d .stk-b{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;z-index:1;
-    display:block;border-radius:50%;
-    background:var(--sk-bg,#fde2e5);border:1.2px solid var(--sk-ring,#e05a6d);
-    opacity:.97;pointer-events:none;box-sizing:border-box;
-    box-shadow:0 .5px 1.2px rgba(80,56,24,.16);}
+  .d .stk-b{display:none;}
   .d .stk-e{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:none;
     font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;
-    font-size:13px;line-height:1;font-weight:400;pointer-events:none;}
+    font-size:14px;line-height:1;font-weight:400;pointer-events:none;}
   .d.has-stk .stk-e{display:block;}
   .d.has-note::before{content:"";position:absolute;top:1.6px;right:1.8px;width:3.8px;height:3.8px;border-radius:50%;
     background:#d99a2b;box-shadow:0 0 0 .7px rgba(255,255,255,.85);z-index:3;}
-  .d.has-stk.pop .stk-b{animation:stkPop .34s cubic-bezier(.2,1.5,.4,1) both;}
-  @keyframes stkPop{0%{transform:scale(1.55) rotate(-12deg);opacity:0;}60%{opacity:1;}100%{transform:scale(1) rotate(0);opacity:1;}}
+  .d.has-stk.pop .stk-e{animation:stkPop .34s cubic-bezier(.2,1.5,.4,1) both;}
+  @keyframes stkPop{0%{transform:translate(-50%,-50%) scale(1.55) rotate(-12deg);opacity:0;}60%{opacity:1;}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1;}}
 
-  /* ── 내 기념일 모아보기 ── */
+  /* ── 내 기념일 모아보기 (v3.7: 이벤트 종류별 섹션 + 휴가 연속 날짜 기간 병합) ── */
   .yv-anniv{margin-top:12px;border-top:1.5px solid rgba(60,48,30,.72);padding-top:8px;}
   .yv-anniv-h{display:flex;align-items:baseline;justify-content:center;gap:6px;}
-  .yv-anniv-h b{font-family:'Noto Serif KR',serif;font-weight:900;font-size:11.5px;color:#2a2419;letter-spacing:.02em;}
+  .yv-anniv-h b{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:11.5px;color:#2a2419;letter-spacing:.01em;}
   .yv-anniv-h em{font-style:normal;font-size:8.4px;font-weight:700;color:#c6251f;letter-spacing:0;}
-  .yv-anniv-list{display:grid;gap:5px;margin-top:7px;}
+  .yv-anniv-list{display:grid;gap:6px;margin-top:7px;}
   .yv-anniv-list[hidden]{display:none;}
-  .anniv-item{display:flex;align-items:center;gap:9px;width:100%;padding:6px 10px 6px 8px;
-    border:1px solid rgba(120,96,60,.28);border-radius:10px;background:rgba(255,252,244,.8);
+  .ag{border:1px solid rgba(120,96,60,.24);border-radius:10px;background:rgba(255,252,244,.72);padding:6px 7px 7px 8px;box-shadow:0 1px 1px rgba(80,56,24,.05);}
+  .ag-head{display:flex;align-items:center;gap:5px;padding:0 1px 4px;}
+  .ag-ico{font-size:14px;line-height:1;}
+  .ag-name{font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:10.6px;color:#33291c;letter-spacing:.005em;}
+  .ag-n{margin-left:2px;padding:1px 6px;border-radius:99px;background:var(--sk-bg,#f1e8d2);color:var(--sk-ink,#7a5a2a);font-family:'Noto Sans KR',sans-serif;font-weight:800;font-size:8.4px;line-height:1.25;letter-spacing:-.01em;}
+  .ag-items{display:grid;gap:4px;}
+  .anniv-item{display:flex;align-items:center;gap:7px;width:100%;padding:5px 8px;
+    border:1px solid rgba(120,96,60,.18);border-radius:8px;background:rgba(255,255,255,.74);
     text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;
-    font-family:'Noto Sans KR',sans-serif;box-shadow:0 1px 1px rgba(80,56,24,.06);}
+    font-family:'Noto Sans KR',sans-serif;}
   .anniv-item:active{transform:scale(.985);}
   .anniv-item:focus-visible{outline:2px solid #1f5aa8;outline-offset:1px;}
-  .anniv-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
-    font-size:17px;line-height:1;background:var(--sk-bg,#fde2e5);border:1.8px solid var(--sk-ring,#e05a6d);
-    box-shadow:0 1px 2.4px rgba(80,56,24,.16);}
-  .anniv-date{flex:none;min-width:36px;font-weight:800;font-size:12px;color:#5a3a1c;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums;}
-  .anniv-memo{flex:1;min-width:0;font-weight:600;font-size:12.2px;color:#33291c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.02em;}
-  .anniv-pen{flex:none;font-size:8.8px;font-weight:700;color:#a58b64;border:1px solid rgba(120,96,60,.26);border-radius:99px;padding:1px 6px;}
+  .anniv-date{flex:none;font-weight:800;font-size:11.8px;color:#5a3a1c;letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;}
+  .anniv-per{flex:none;font-weight:800;font-size:10.4px;color:var(--sk-ink,#a5321a);letter-spacing:-.02em;white-space:nowrap;}
+  .anniv-memo{flex:1;min-width:0;font-weight:600;font-size:11.8px;color:#33291c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.02em;}
+  .anniv-pen{flex:none;font-size:8.6px;font-weight:700;color:#a58b64;border:1px solid rgba(120,96,60,.26);border-radius:99px;padding:1px 6px;}
   .yv-anniv-empty{margin:7px 0 0;text-align:center;font-size:9.5px;font-weight:600;color:#8a7a62;letter-spacing:-.02em;}
   .yv-anniv-empty[hidden]{display:none;}
   .lg-ring{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.8px solid #e05a6d;background:#fde2e5;vertical-align:-1px;}
@@ -749,16 +762,16 @@
   .stk-sheet.is-on{transform:translate(-50%,0);}
   .stk-grip{width:38px;height:4px;border-radius:99px;background:rgba(90,72,44,.28);margin:0 auto 8px;}
   .stk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-  .stk-title{font-family:'Noto Serif KR',serif;font-weight:900;font-size:15px;color:#1c2f4f;letter-spacing:.01em;}
+  .stk-title{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:15px;color:#1c2f4f;letter-spacing:-.01em;}
   .stk-x{width:28px;height:28px;border-radius:50%;border:1px solid rgba(84,68,44,.26);background:rgba(255,251,240,.72);
-    color:#5a4c38;font-size:11px;line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none;padding:0;}
+    color:#5a4c38;font-family:'Noto Sans KR',sans-serif;font-size:11px;line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none;padding:0;}
   .stk-x:active{transform:scale(.94);}
-  .stk-opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:11px;}
-  .stk-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px 5px;border-radius:10px;
+  .stk-opts{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:11px;}
+  .stk-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px 5px;border-radius:10px;
     border:1.5px solid rgba(120,96,60,.22);background:rgba(255,253,247,.72);cursor:pointer;-webkit-appearance:none;appearance:none;
     font-family:'Noto Sans KR',sans-serif;transition:transform .12s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;}
-  .stk-opt .se{font-size:19px;line-height:1;pointer-events:none;}
-  .stk-opt .sl{font-size:9px;font-weight:700;color:#5a4c38;letter-spacing:-.02em;pointer-events:none;}
+  .stk-opt .se{font-size:18px;line-height:1;pointer-events:none;}
+  .stk-opt .sl{font-size:8.5px;font-weight:700;color:#5a4c38;letter-spacing:-.03em;pointer-events:none;}
   .stk-opt[aria-checked="true"]{border-color:var(--sk-ring,#f0a48a);background:var(--sk-bg,#fde3d8);
     box-shadow:0 0 0 1.5px var(--sk-ring,#f0a48a), 0 3px 8px -3px rgba(70,46,16,.35);transform:translateY(-1px);}
   .stk-opt[aria-checked="true"] .sl{color:var(--sk-ink,#b8472a);}
@@ -1057,20 +1070,24 @@
       <span><i class="lg-dot"></i>공휴일(빨간날)</span>
       <span><i class="lg-sub">代</i>대체공휴일</span>
       <span><i class="lg-long"></i>3일 이상 연휴</span>
-      <span><i class="lg-ring"></i>내 기념일</span>
-      <span id="circleCount">기념일 0개</span>
+      <span><i class="lg-ring"></i><span id="circleCount">내 기념일(0일)</span></span>
     </div>
     <div class="yv-anniv" id="yvAnniv">
-      <div class="yv-anniv-h"><b>내 기념일 모아보기</b><em id="annivCount">총 0개</em></div>
+      <div class="yv-anniv-h"><b>내 기념일 모아보기</b><em id="annivCount">총 0일</em></div>
       <div class="yv-anniv-list" id="annivList" hidden></div>
-      <p class="yv-anniv-empty" id="annivEmpty">달력의 날짜를 눌러 생일·휴가·기념일을 표시해 보세요</p>
+      <p class="yv-anniv-empty" id="annivEmpty">달력의 날짜를 눌러 생일·휴가·월차·기념일을 표시해 보세요</p>
     </div>
     <div class="yv-life">
       <div class="yv-life-h"><b>생활 체크 달</b><em>잊지 않도록 은은하게</em></div>
       <div class="yv-life-list">
-        <div class="life-item"><span class="lm">1월</span><span class="lt">연말정산</span></div>
-        <div class="life-item"><span class="lm">5월</span><span class="lt">종소세</span></div>
-        <div class="life-item"><span class="lm">6·12월</span><span class="lt">반기 건강·보험 점검</span></div>
+        <div class="life-item"><span class="lm">1월</span><span class="lt">연말정산 간소화</span></div>
+        <div class="life-item"><span class="lm">3월</span><span class="lt">법인세·검진 예약</span></div>
+        <div class="life-item"><span class="lm">5월</span><span class="lt">종합소득세</span></div>
+        <div class="life-item"><span class="lm">6월</span><span class="lt">상반기 건강·자동차세</span></div>
+        <div class="life-item"><span class="lm">7월</span><span class="lt">재산세·부가세</span></div>
+        <div class="life-item"><span class="lm">9월</span><span class="lt">재산세·독감예방접종</span></div>
+        <div class="life-item"><span class="lm">11월</span><span class="lt">검진 마감 전 예약</span></div>
+        <div class="life-item"><span class="lm">12월</span><span class="lt">연말정산 미리보기·세액공제</span></div>
       </div>
     </div>
     <div class="yv-actions">
@@ -1089,7 +1106,7 @@
     <div class="stk-title" id="stkTitle">날짜</div>
     <button type="button" class="stk-x" id="stkX" aria-label="닫기">✕</button>
   </div>
-  <div class="stk-opts" id="stkOpts" role="radiogroup" aria-label="스티커 5종"></div>
+  <div class="stk-opts" id="stkOpts" role="radiogroup" aria-label="스티커 6종"></div>
   <input class="stk-memo" id="stkMemo" type="text" maxlength="10" placeholder="짧은 메모 (선택·10자, 예: 엄마 생신)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
   <div class="stk-actions">
     <button type="button" class="stk-btn stk-btn--save" id="stkSave">저장</button>
@@ -1326,8 +1343,9 @@
      인삿말 4줄+서명 타임라인(1.00→4.92s = 3.92s)에 맞춰 AudioContext 디코딩 버퍼로 시차 재생.
      첫 탭 제스처 안에서 미리 디코딩·잠금 해제해 iPhone Safari·카톡 인앱에서도 소리 누락 없음. ═══ */
   var PEN_MS = SIGN_DELAY + SIGN_DUR;        /* 3440 + 480 = 3920ms (startWriting 기준 0.00→3.92s와 동일) */
-  var PEN_GAIN = 0.75;                        /* 파일 -23.9 LUFS × 0.75 → 약 -26.4 LUFS (종이 소리 -22.9 LUFS보다 3.5dB 아래) */
-  var penEl = new Audio('./write_pen.mp3');
+  var PEN_GAIN = 0.45;                        /* v3.7: 0.75 → 0.45 (약 40% 더 부드럽게) · 파일 -25.0 LUFS × 0.45 → 약 -31.9 LUFS */
+  var PEN_URL = './write_pen.mp3?v=37';       /* v3.7 새 필기음 캐시 버스팅 */
+  var penEl = new Audio(PEN_URL);
   penEl.id = 'penAudio';
   penEl.preload = 'auto';
   penEl.volume = PEN_GAIN;
@@ -1375,7 +1393,7 @@
     if (penBuf || penDecoding) return;
     var ac = getAC(); if (!ac) return;
     penDecoding = true;
-    fetch('./write_pen.mp3')
+    fetch(PEN_URL)
       .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
       .then(function(ab){ return new Promise(function(res, rej){ ac.decodeAudioData(ab, res, rej); }); })
       .then(function(buf){
@@ -2102,18 +2120,19 @@
     while (d <= e){ YLONGSET[(d.getMonth() + 1) + '-' + d.getDate()] = 1; d.setDate(d.getDate() + 1); }
   });
 
-  /* ═════════ v3.1 다꾸(다이어리 꾸미기): 스티커 5종 + 한 줄 메모(10자) + 내 기념일 목록 ═════════ */
+  /* ═════════ v3.1 다꾸(다이어리 꾸미기): 스티커 6종(v3.7 🌿 월차 추가) + 한 줄 메모(10자) + 내 기념일 목록 ═════════ */
   var AKEY = 'ny2027_anniv_v2';          /* v3.1 저장 키 */
   var OKEY = 'ny2027_red_circles_v1';    /* v3 이전 손그림 빨간 동그라미 키(마이그레이션 원본) */
   /* v3.4: 달력 칸 = 선명한 카테고리 컬러 원형 링(1.8px) + 부드러운 파스텔 틴트 / 이모지는 하단 목록에서 크게 */
   var STICKERS = {
     birthday: { emoji: '🎂', label: '생일',  ink: '#a32a3c', bg: '#fde2e5', ring: '#e05a6d' },
     trip:     { emoji: '✈️', label: '휴가',  ink: '#1f5fa0', bg: '#dcecfb', ring: '#2b82c9' },
+    monthly:  { emoji: '🌿', label: '월차',  ink: '#2e6b2a', bg: '#e4f4d9', ring: '#57a343' },
     anniv:    { emoji: '💍', label: '기념일', ink: '#8a5f0c', bg: '#fbedd0', ring: '#c9921d' },
     health:   { emoji: '🏥', label: '건강',  ink: '#12735a', bg: '#d8f2e8', ring: '#1c9a79' },
     promise:  { emoji: '⭐️', label: '약속',  ink: '#5b3fa0', bg: '#eae3fa', ring: '#7b5cc4' }
   };
-  var STK_ORDER = ['birthday', 'trip', 'anniv', 'health', 'promise'];
+  var STK_ORDER = ['birthday', 'trip', 'monthly', 'anniv', 'health', 'promise'];   /* v3.7: 월차 추가 · 모아보기 섹션 순서도 동일 */
   var NOTE_STYLE = { emoji: '📝', label: '메모', ink: '#8a6a3c', bg: '#f6ecd6', ring: '#d9c08e' };
   var annivs = {};
   var cellByKey = {};
@@ -2172,10 +2191,41 @@
   var annivEmptyEl = document.getElementById('annivEmpty');
   var annivCountEl = document.getElementById('annivCount');
 
+  function annivDayIdx(it){
+    return Math.round((new Date(2027, it.m - 1, it.d) - new Date(2027, 0, 1)) / 86400000);
+  }
+  function annivMemoJoin(memos){
+    var seen = {}, out = [];
+    (memos || []).forEach(function(s){ s = String(s || '').trim(); if (s && !seen[s]){ seen[s] = 1; out.push(s); } });
+    return out.join(' · ');
+  }
+  function buildAnnivItem(it, dateTxt, perTxt, memo, run, st){
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'anniv-item'; btn.dataset.key = it.key;
+    if (run && run.keys.length > 1) btn.dataset.period = run.keys[0] + '~' + run.keys[run.keys.length - 1];
+    var aria;
+    if (run && run.keys.length > 1){
+      aria = run.start.m + '월 ' + run.start.d + '일~' + run.end.m + '월 ' + run.end.d + '일 ' + st.label + ' ' + run.keys.length + '일';
+    } else {
+      aria = it.m + '월 ' + it.d + '일 ' + st.label;
+    }
+    if (memo) aria += ' ' + memo;
+    btn.setAttribute('aria-label', aria + ' — 눌러서 수정·삭제');
+    var dt = document.createElement('span'); dt.className = 'anniv-date'; dt.textContent = dateTxt;
+    btn.appendChild(dt);
+    if (perTxt){ var pr = document.createElement('span'); pr.className = 'anniv-per'; pr.textContent = perTxt; btn.appendChild(pr); }
+    var mm = document.createElement('span'); mm.className = 'anniv-memo'; mm.textContent = memo || '';
+    btn.appendChild(mm);
+    var pen = document.createElement('span'); pen.className = 'anniv-pen'; pen.setAttribute('aria-hidden', 'true'); pen.textContent = '수정';
+    btn.appendChild(pen);
+    btn.addEventListener('click', function(){ openStickerSheet(it.key); });
+    return btn;
+  }
+
   function updateAnnivUI(){
     var arr = annivSorted();
-    if (circleCountEl) circleCountEl.textContent = '기념일 ' + arr.length + '개';
-    if (annivCountEl) annivCountEl.textContent = '총 ' + arr.length + '개';
+    if (circleCountEl) circleCountEl.textContent = '내 기념일(' + arr.length + '일)';   /* v3.7: 범례 문구 통일 */
+    if (annivCountEl) annivCountEl.textContent = '총 ' + arr.length + '일';
     if (annivListEl) annivListEl.innerHTML = '';
     if (!arr.length){
       if (annivEmptyEl) annivEmptyEl.hidden = false;
@@ -2184,19 +2234,47 @@
     }
     if (annivEmptyEl) annivEmptyEl.hidden = true;
     if (annivListEl) annivListEl.hidden = false;
+    /* v3.7: 이벤트 종류별 섹션(생일·휴가·월차·기념일·건강·약속·메모) — 등록된 그룹만, 각 그룹 안은 날짜순 */
+    var groups = {};
     arr.forEach(function(it){
-      var st = it.a.s ? STICKERS[it.a.s] : NOTE_STYLE;
-      var btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'anniv-item'; btn.dataset.key = it.key;
-      btn.style.setProperty('--sk-bg', st.bg); btn.style.setProperty('--sk-ring', st.ring);
-      btn.setAttribute('aria-label', it.m + '월 ' + it.d + '일 ' + st.label + (it.a.m ? ' ' + it.a.m : '') + ' — 눌러서 수정·삭제');
-      var bd = document.createElement('span'); bd.className = 'anniv-badge'; bd.setAttribute('aria-hidden', 'true'); bd.textContent = st.emoji;
-      var dt = document.createElement('span'); dt.className = 'anniv-date'; dt.textContent = it.m + '/' + it.d;
-      var mm = document.createElement('span'); mm.className = 'anniv-memo'; mm.textContent = it.a.m || st.label;
-      var pen = document.createElement('span'); pen.className = 'anniv-pen'; pen.setAttribute('aria-hidden', 'true'); pen.textContent = '수정';
-      btn.appendChild(bd); btn.appendChild(dt); btn.appendChild(mm); btn.appendChild(pen);
-      btn.addEventListener('click', function(){ openStickerSheet(it.key); });
-      annivListEl.appendChild(btn);
+      var type = (it.a.s && STICKERS[it.a.s]) ? it.a.s : 'note';
+      (groups[type] = groups[type] || []).push(it);
+    });
+    STK_ORDER.concat(['note']).forEach(function(type){
+      var items = groups[type]; if (!items || !items.length) return;
+      var st = (type === 'note') ? NOTE_STYLE : STICKERS[type];
+      var sec = document.createElement('div'); sec.className = 'ag'; sec.dataset.type = type;
+      sec.style.setProperty('--sk-bg', st.bg); sec.style.setProperty('--sk-ring', st.ring); sec.style.setProperty('--sk-ink', st.ink);
+      var head = document.createElement('div'); head.className = 'ag-head';
+      var ic = document.createElement('span'); ic.className = 'ag-ico'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = st.emoji;
+      var nm = document.createElement('span'); nm.className = 'ag-name'; nm.textContent = st.label;
+      var cnt = document.createElement('span'); cnt.className = 'ag-n'; cnt.textContent = items.length + '일';
+      head.appendChild(ic); head.appendChild(nm); head.appendChild(cnt);
+      sec.appendChild(head);
+      var list = document.createElement('div'); list.className = 'ag-items';
+      if (type === 'trip'){
+        /* v3.7: 휴가는 연속된 날짜를 기간으로 자동 병합 — 8/14~8/17 (4일) + 메모 */
+        var runs = [];
+        items.forEach(function(it){
+          var last = runs[runs.length - 1];
+          if (last && annivDayIdx(it) === annivDayIdx(last.end) + 1){
+            last.end = it; last.keys.push(it.key); last.memos.push(it.a.m);
+          } else {
+            runs.push({ start: it, end: it, keys: [it.key], memos: [it.a.m] });
+          }
+        });
+        runs.forEach(function(run){
+          var days = run.keys.length;
+          var dateTxt = (days > 1) ? (run.start.m + '/' + run.start.d + '~' + run.end.m + '/' + run.end.d) : (run.start.m + '/' + run.start.d);
+          list.appendChild(buildAnnivItem(run.start, dateTxt, '(' + days + '일)', annivMemoJoin(run.memos), run, st));
+        });
+      } else {
+        items.forEach(function(it){
+          list.appendChild(buildAnnivItem(it, it.m + '/' + it.d, '', it.a.m || '', null, st));
+        });
+      }
+      sec.appendChild(list);
+      annivListEl.appendChild(sec);
     });
   }
 
@@ -2212,10 +2290,9 @@
       var st = STICKERS[a.s];
       b.classList.add('has-stk');
       b.style.setProperty('--sk-bg', st.bg); b.style.setProperty('--sk-ring', st.ring);
-      /* v3.5: 날짜 숫자(.dnum) 숨김 — 칸 정중앙에 큰 스티커 이모지(13px) + 은은한 파스텔 원형 틴트 */
-      var badge = document.createElement('span'); badge.className = 'stk-b'; badge.setAttribute('aria-hidden', 'true');
+      /* v3.5: 날짜 숫자(.dnum) 숨김 — v3.7: 원형 테두리·배경 없이 순수 이모지만(14px) 정중앙에 */
       var emo = document.createElement('span'); emo.className = 'stk-e'; emo.setAttribute('aria-hidden', 'true'); emo.textContent = st.emoji;
-      b.appendChild(badge); b.appendChild(emo);
+      b.appendChild(emo);
     } else if (a && a.m){
       b.classList.add('has-note');
     }
@@ -2443,10 +2520,12 @@
   }
   function closeYear(){
     if (sheetOpen) closeStickerSheet();
-    if (body.dataset.state === 'after' && !body.classList.contains('is-static') && !body.classList.contains('is-actions')){
-      /* 시차 연출 도중에 부록을 열었다 닫아도 완성 상태로 복구 */
-      clearPayoffTimers(); stopSpark();
-      body.classList.add('is-stamped', 'is-actions');
+    if (body.dataset.state === 'after'){
+      /* v3.7: 「← 일력으로 돌아가기」는 애니메이션·소리 없이 이미 완성된 최종 화면으로 즉시 세팅.
+         (viewport display:none → 복귀 때 CSS 애니메이션이 처음부터 다시 도는 것 방지: is-static)
+         소리 재생 없음 · 다시 뜯기(resetCard)를 눌렀을 때만 처음부터 애니메이션+소리 재생 */
+      clearPayoffTimers(); stopSpark(); clearWriting();
+      body.classList.add('is-settled', 'is-stamped', 'is-actions', 'is-static');
       showWritingInstant();
     }
     yearView.hidden = true;
@@ -2511,11 +2590,11 @@
     var t1 = '2027', t2 = ' 한눈에 달력';
     c.font = '900 80px "Noto Sans KR", sans-serif';            /* v3.4: 숫자 폰트 통일 — 2027 도 Noto Sans KR */
     var w1 = c.measureText(t1).width;
-    c.font = '900 60px "Noto Serif KR", serif';
+    c.font = '900 60px "Noto Sans KR", sans-serif';             /* v3.7: 캔버스 제목도 Noto Sans KR 고딕 통일 */
     var w2 = c.measureText(t2).width;
     var tx0 = (W - (w1 + w2)) / 2, ty0 = 118;
     c.font = '900 80px "Noto Sans KR", sans-serif'; c.fillStyle = '#c6251f'; c.fillText(t1, tx0, ty0);
-    c.font = '900 60px "Noto Serif KR", serif'; c.fillStyle = '#1c2f4f'; c.fillText(t2, tx0 + w1, ty0);
+    c.font = '900 60px "Noto Sans KR", sans-serif'; c.fillStyle = '#1c2f4f'; c.fillText(t2, tx0 + w1, ty0);
     c.textAlign = 'center'; c.font = '700 22px "Noto Sans KR", sans-serif'; c.fillStyle = '#8a6a3c';
     c.fillText('丁未年 · 1월 1일 금요일 ~ 12월 31일 금요일 · 365일', W / 2, 156);
 
@@ -2552,8 +2631,8 @@
       c.textAlign = 'left'; c.fillStyle = '#1f3556'; c.font = '900 30px "Noto Sans KR", sans-serif';
       c.fillText(String(m), cx0 + 14, cy0 + 38);
       var wm = c.measureText(String(m)).width;
-      c.fillStyle = '#8a6a3c'; c.font = '700 14px "Noto Serif KR", serif'; c.fillText('月', cx0 + 14 + wm + 3, cy0 + 37);
-      c.textAlign = 'right'; c.fillStyle = '#a58b64'; c.font = 'italic 800 15px "Playfair Display", serif';
+      c.fillStyle = '#8a6a3c'; c.font = '800 14px "Noto Sans KR", sans-serif'; c.fillText('月', cx0 + 14 + wm + 3, cy0 + 37);
+      c.textAlign = 'right'; c.fillStyle = '#a58b64'; c.font = '800 13px "Noto Sans KR", sans-serif';
       c.fillText(MONTHS_EN[m - 1], cx0 + cw - 14, cy0 + 36);
       var cw7 = cw / 7, gridY = cy0 + 50, left = cx0;
       c.textAlign = 'center';
@@ -2579,16 +2658,10 @@
         var compact = memos.length > 0;
         var numColor = (cc === 0 || isHol || isSub) ? '#c6251f' : (cc === 6 ? '#1f5aa8' : '#3b3326');
         var numFont = (isHol || isSub || cc === 0 ? '800 ' : '600 ') + '19px "Noto Sans KR", sans-serif';
-        /* v3.5: 스티커 있는 날 = 숫자 대신 큰 스티커 이모지(24px · 메모 있을 때 22px) + 은은한 파스텔 원형 배경 */
+        /* v3.5: 스티커 있는 날 = 숫자 대신 큰 스티커 이모지 · v3.7: 원형 테두리·배경 제거 → 순수 이모지만 */
         if (hasStk){
           var st = STICKERS[av.s];
-          var cbr = compact ? 12.6 : 15.4;
-          c.save();
-          c.beginPath(); c.arc(ddx, ddy, cbr, 0, 6.2832);
-          c.fillStyle = st.bg; c.globalAlpha = 1; c.fill();
-          c.lineWidth = compact ? 2.4 : 3.0; c.strokeStyle = st.ring; c.stroke();
-          c.restore();
-          c.fillStyle = '#000'; c.font = (compact ? 22 : 24) + 'px ' + EMOJI_FONT;
+          c.fillStyle = '#000'; c.font = (compact ? 23 : 25) + 'px ' + EMOJI_FONT;
           c.textBaseline = 'middle'; c.textAlign = 'center';
           c.fillText(st.emoji, ddx, ddy + 1.2);
         } else {
@@ -2620,7 +2693,7 @@
        v3.4: 큰 선명한 스티커 이모지(🎂✈️💍🏥⭐) + 날짜 + 메모 — 이모지는 하단 목록에서 크게 보여 준다 */
     if (memos.length){
       c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-      c.fillStyle = '#2a2419'; c.font = '900 24px "Noto Serif KR", serif';
+      c.fillStyle = '#2a2419'; c.font = '900 24px "Noto Sans KR", sans-serif';
       c.fillText('내 기념일', 56, 1394);
       var headW = c.measureText('내 기념일').width;
       c.fillStyle = '#c6251f'; c.font = '700 18px "Noto Sans KR", sans-serif';
@@ -2664,7 +2737,7 @@
     var x4 = x3 + 24 + c.measureText('3일 이상 연휴').width + 24;
     c.beginPath(); c.arc(x4 + 9, ly, 9, 0, 6.2832); c.fillStyle = '#fde2e5'; c.fill();
     c.lineWidth = 3.6; c.strokeStyle = '#e05a6d'; c.stroke();
-    c.fillStyle = '#6b5c46'; c.fillText('내 기념일', x4 + 24, ly + 1);
+    c.fillStyle = '#6b5c46'; c.fillText('내 기념일(' + Object.keys(annivs).length + '일)', x4 + 24, ly + 1);
     c.textAlign = 'right'; c.fillStyle = '#5b4a34'; c.font = '700 21px "Noto Sans KR", sans-serif';
     c.fillText('2027 · 신철규 드림', W - 48, ly);
     c.textBaseline = 'alphabetic';
@@ -2674,16 +2747,14 @@
   function ensureFonts(){
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     var specs = [
-      'italic 900 32px "Playfair Display"', 'italic 800 15px "Playfair Display"',
-      '900 60px "Noto Serif KR"', '900 24px "Noto Serif KR"', '700 14px "Noto Serif KR"',
-      /* v3.4: 숫자 폰트 통일 — PNG 의 모든 숫자 Noto Sans KR */
-      '900 80px "Noto Sans KR"', '900 32px "Noto Sans KR"', '900 30px "Noto Sans KR"', '900 27px "Noto Sans KR"', '900 22px "Noto Sans KR"',
+      /* v3.7: PNG 캔버스 폰트도 전부 Noto Sans KR 고딕 통일 (명조/Playfair 0) */
+      '900 80px "Noto Sans KR"', '900 60px "Noto Sans KR"', '900 32px "Noto Sans KR"', '900 30px "Noto Sans KR"', '900 27px "Noto Sans KR"', '900 24px "Noto Sans KR"', '900 22px "Noto Sans KR"',
       '800 20px "Noto Sans KR"', '600 20px "Noto Sans KR"', '700 18px "Noto Sans KR"', '800 17px "Noto Sans KR"',
-      '700 21px "Noto Sans KR"', '700 15px "Noto Sans KR"', '700 14px "Noto Sans KR"', '600 15px "Noto Sans KR"', '600 13px "Noto Sans KR"', '700 10px "Noto Sans KR"',
-      '22px "Noto Color Emoji"', '24px "Noto Color Emoji"'
+      '700 21px "Noto Sans KR"', '700 15px "Noto Sans KR"', '700 14px "Noto Sans KR"', '800 14px "Noto Sans KR"', '800 13px "Noto Sans KR"', '600 15px "Noto Sans KR"', '600 13px "Noto Sans KR"', '700 10px "Noto Sans KR"',
+      '22px "Noto Color Emoji"', '23px "Noto Color Emoji"', '25px "Noto Color Emoji"'
     ];
     return Promise.all(specs.map(function(s){
-      try { return document.fonts.load(s, '2027 한눈에 달력 丁未年 代 공휴일 🎂✈️💍🏥⭐️📝'); } catch (e) { return null; }
+      try { return document.fonts.load(s, '2027 한눈에 달력 丁未年 代 공휴일 🎂✈️🌿💍🏥⭐️📝'); } catch (e) { return null; }
     })).catch(function(){});
   }
   function triggerDownload(blob, name){
