@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  진짜 옛날 일력 v3.7 · 인터랙티브 (2027 신년 고객용 카드)
+  진짜 옛날 일력 v3.8 · 인터랙티브 (2027 신년 고객용 카드)
   · 1단계 : 2026.12.31 목요일 일력 + ?to= 수신인 이름 + 하단 pill「↙ 12월 31일 장을 뜯어 2027년 첫 장 열기」(일력 직접 탭도 실행)
   · 2단계 : v3.5 — 100% 순수 HTML 곡선 책장 넘김 (1.32s · easeInOutCubic) + 실제 종이 소리 tear_paper.mp3(volume 0.72 · playbackRate 1.22775/1.32 = 0.930)
             탭 직후 2 requestAnimationFrame 웜업 뒤 첫 페인트 시점을 t0 로 고정 → 그 첫 프레임(t0)에 정확히 play() 시작, 넘김이 끝나는 순간 소리도 함께 끝(1:1 싱크).
@@ -37,6 +37,9 @@
             ② 생활 체크 달 = 실속 8개월(1/3/5/6/7/9/11/12월 · 4×2, 모바일 2×4) ③ 돌아가기 → 애니·소리 없이 최종 완성 화면(is-static) ④ 범례 「내 기념일(N일)」
             ⑤ 모아보기 이벤트별 섹션(생일·휴가·월차·기념일·건강·약속·메모) + 스티커 6종(🌿 월차) + 휴가 연속 기간 병합(8/14~8/17 (4일))
             ⑥ 달력 칸 스티커 원형 테두리·배경 제거(웹·PNG) ⑦ 한눈에 달력·UI 글씨체 Noto Sans KR 고딕 100% 통일(웹·PNG) — 메인 31·1 숫자와 인삿말만 기존 명조/손글씨 유지
+  · v3.8 수정 : ① 첫 탭 책장 넘김 소리 100% 재생 — 페이지 로드 즉시 tear_paper.mp3·write_pen.mp3? v=38 ArrayBuffer 선다운로드,
+            unlockAudio() 의 audioEl muted play→pause 제거(AudioContext resume + 무음 1샘플 + 선디코딩), 첫 탭은 깨끗한 audioEl.play() 1회(최초에는 pause/currentTime 리셋 없음) → 2회차부터 mp3 버퍼 지연 0ms
+            ② 필기음 PEN_GAIN 0.45 → 0.22 (-6.2dB · 약 절반 볼륨) ③ 달력 칸 스티커 이모지 축소(웹 14px → 11px · PNG 25/23px → 19/18px) — 모아보기·바텀시트 큰 이모지는 그대로
   · 파일 : tear_paper.mp3 · write_pen.mp3 · tex_ink_blue.png · tex_ink_red.png · og_calendar_v3.png
 -->
 <html lang="ko">
@@ -705,7 +708,7 @@
      v3.1 추가분 — 다꾸 스티커 6종(v3.7) · 한 줄 메모 바텀시트 · 내 기념일 모아보기
      ═══════════════════════════════════════════════════════════════ */
 
-  /* ── 달력 날짜 칸: v3.5 큰 스티커 이모지 / v3.7 원형 테두리·배경 박스 제거 → 순수 이모지만(14px) ── */
+  /* ── 달력 날짜 칸: v3.5 큰 스티커 이모지 / v3.7 원형 테두리·배경 박스 제거 / v3.8 순수 이모지 14px → 11px 로 축소 ── */
   .mc-days{align-items:stretch;}
   .d{height:auto;min-height:13.8px;}
   .d .dnum{position:relative;display:block;line-height:1;z-index:2;font-variant-numeric:lining-nums tabular-nums;}
@@ -713,7 +716,7 @@
   .d .stk-b{display:none;}
   .d .stk-e{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:none;
     font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;
-    font-size:14px;line-height:1;font-weight:400;pointer-events:none;}
+    font-size:11px;line-height:1;font-weight:400;pointer-events:none;}
   .d.has-stk .stk-e{display:block;}
   .d.has-note::before{content:"";position:absolute;top:1.6px;right:1.8px;width:3.8px;height:3.8px;border-radius:50%;
     background:#d99a2b;box-shadow:0 0 0 .7px rgba(255,255,255,.85);z-index:3;}
@@ -1327,7 +1330,9 @@
   var TEAR_NATIVE_S = 1.22775;
   var TURN_MS = 1320;
   var TEAR_RATE = TEAR_NATIVE_S / (TURN_MS / 1000);
-  var audioEl = new Audio('./tear_paper.mp3');
+  /* v3.8: 캐시 버스팅 ?v=38 — Audio src 와 fetch URL 동일 */
+  var TEAR_URL = './tear_paper.mp3?v=38';
+  var audioEl = new Audio(TEAR_URL);
   audioEl.id = 'tearAudio';
   audioEl.preload = 'auto';
   audioEl.volume = 0.72;
@@ -1335,16 +1340,29 @@
   audioEl.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9px;top:-9px;';
   body.appendChild(audioEl);
   var audioBroken = false, unlocked = false, AC = null, mp3Buf = null, mp3Decoding = false, tearRequested = false;
-  window.__calAudio = { last: 'none', unlocked: false, ctx: '', startedAt: 0, endedAt: 0, t0: 0, rate: 0, nativeDur: 0, turnMs: TURN_MS };
+  var audioElStartedOnce = false;
+  /* v3.8: 페이지 로드 즉시 두 mp3 원본 ArrayBuffer 를 미리 받아 둔다 (AudioContext 없이도 다운로드 완료) */
+  var tearRawAB = null, tearRawFetch = null, tearRawReady = false;
+  var penRawAB = null, penRawFetch = null, penRawReady = false;
+  window.__calAudio = { last: 'none', unlocked: false, ctx: '', startedAt: 0, endedAt: 0, t0: 0, rate: 0, nativeDur: 0, turnMs: TURN_MS,
+    tearRawReady: false, penRawReady: false, firstTapSource: 'none', lastSource: 'none', tearBufReady: false, penBufReady: false };
   audioEl.addEventListener('error', function(){ audioBroken = true; });
   audioEl.addEventListener('ended', function(){ window.__calAudio.endedAt = performance.now(); });
+  function fetchTearRaw(){
+    if (tearRawFetch) return tearRawFetch;
+    tearRawFetch = fetch(TEAR_URL)
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+      .then(function(ab){ tearRawAB = ab; tearRawReady = true; window.__calAudio.tearRawReady = true; return ab; })
+      .catch(function(){ tearRawFetch = null; return null; });
+    return tearRawFetch;
+  }
 
   /* ═══ v3.6: 1/1 인삿말 필기음 — BigSoundBank Pencil #2(CC0 · Joseph SARDIN) 가공본 write_pen.mp3
      인삿말 4줄+서명 타임라인(1.00→4.92s = 3.92s)에 맞춰 AudioContext 디코딩 버퍼로 시차 재생.
      첫 탭 제스처 안에서 미리 디코딩·잠금 해제해 iPhone Safari·카톡 인앱에서도 소리 누락 없음. ═══ */
   var PEN_MS = SIGN_DELAY + SIGN_DUR;        /* 3440 + 480 = 3920ms (startWriting 기준 0.00→3.92s와 동일) */
-  var PEN_GAIN = 0.45;                        /* v3.7: 0.75 → 0.45 (약 40% 더 부드럽게) · 파일 -25.0 LUFS × 0.45 → 약 -31.9 LUFS */
-  var PEN_URL = './write_pen.mp3?v=37';       /* v3.7 새 필기음 캐시 버스팅 */
+  var PEN_GAIN = 0.22;                        /* v3.8: 0.45 → 0.22 (-6.2dB · 약 절반 볼륨, 더 부드럽고 작게) · 파일 -25.0 LUFS × 0.22 → 약 -38.2 LUFS */
+  var PEN_URL = './write_pen.mp3?v=38';       /* v3.8 캐시 버스팅 */
   var penEl = new Audio(PEN_URL);
   penEl.id = 'penAudio';
   penEl.preload = 'auto';
@@ -1358,6 +1376,17 @@
   window.__calAudio.pen = 'none';
   window.__calAudio.penDur = 0; window.__calAudio.penRate = 0; window.__calAudio.penGain = PEN_GAIN;
   window.__calAudio.penStartAt = 0; window.__calAudio.penEndAt = 0; window.__calAudio.penCtxOffset = 0;
+  function fetchPenRaw(){
+    if (penRawFetch) return penRawFetch;
+    penRawFetch = fetch(PEN_URL)
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
+      .then(function(ab){ penRawAB = ab; penRawReady = true; window.__calAudio.penRawReady = true; return ab; })
+      .catch(function(){ penRawFetch = null; return null; });
+    return penRawFetch;
+  }
+  /* v3.8: 페이지 로드 즉시 두 mp3 를 미리 다운로드 — 첫 탭 시점에 ArrayBuffer 가 이미 준비돼 있다 */
+  fetchTearRaw();
+  fetchPenRaw();
   function tearRateNow(){
     var dur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : TEAR_NATIVE_S;
     return dur / (TURN_MS / 1000);
@@ -1382,28 +1411,31 @@
     if (mp3Buf || mp3Decoding) return;
     var ac = getAC(); if (!ac) return;
     mp3Decoding = true;
-    fetch('./tear_paper.mp3')
-      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
-      .then(function(ab){ return new Promise(function(res, rej){ ac.decodeAudioData(ab, res, rej); }); })
-      .then(function(buf){ mp3Buf = buf; })
+    (tearRawAB ? Promise.resolve(tearRawAB) : fetchTearRaw())
+      .then(function(ab){ if (!ab) throw new Error('no tear buffer'); return new Promise(function(res, rej){ ac.decodeAudioData(ab.slice(0), res, rej); }); })
+      .then(function(buf){ mp3Buf = buf; mp3Decoding = false; window.__calAudio.tearBufReady = true; })
       .catch(function(){ mp3Decoding = false; });
   }
   function ensurePenDecoded(){
-    /* v3.6: 필기음도 첫 탭 제스처에서 미리 받아 decodeAudioData → 인삿말 시점에 지연 0ms 로 스케줄 */
+    /* v3.6: 필기음도 첫 탭 제스처에서 미리 받아 decodeAudioData → 인삿말 시점에 지연 0ms 로 스케줄
+       v3.8: 페이지 로드 때 미리 받아 둔 penRawAB 를 즉시 디코딩(없으면 fetch) */
     if (penBuf || penDecoding) return;
     var ac = getAC(); if (!ac) return;
     penDecoding = true;
-    fetch(PEN_URL)
-      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); })
-      .then(function(ab){ return new Promise(function(res, rej){ ac.decodeAudioData(ab, res, rej); }); })
+    (penRawAB ? Promise.resolve(penRawAB) : fetchPenRaw())
+      .then(function(ab){ if (!ab) throw new Error('no pen buffer'); return new Promise(function(res, rej){ ac.decodeAudioData(ab.slice(0), res, rej); }); })
       .then(function(buf){
-        penBuf = buf;
+        penBuf = buf; penDecoding = false;
+        window.__calAudio.penBufReady = true;
         window.__calAudio.penDur = +buf.duration.toFixed(4);
         window.__calAudio.pen = 'ready';
       })
       .catch(function(){ penDecoding = false; });
   }
   function unlockAudio(){
+    /* v3.8: audioEl 을 muted=true 로 play()→pause() 하던 잠금 해제 방식을 완전히 제거.
+       그 호출이 첫 탭 제스처를 소모/충돌시켜 첫 책장 넘김 소리가 씹히던 주범이었다.
+       이제는 AudioContext resume + 무음 1샘플 버퍼 + 미리 받아 둔 ArrayBuffer 디코딩만 시작한다. */
     var ac = getAC();
     if (ac){
       try { if (ac.state !== 'running') ac.resume(); } catch (e) {}
@@ -1418,20 +1450,7 @@
     if (!unlocked){
       unlocked = true;
       window.__calAudio.unlocked = true;
-      if (!audioBroken){
-        try {
-          audioEl.muted = true;
-          var p = audioEl.play();
-          var done = function(){
-            if (!tearRequested){ try { audioEl.pause(); audioEl.currentTime = 0; audioEl.muted = false; } catch (e) {} }
-            ensureDecoded();
-          };
-          var fail = function(){ if (!tearRequested){ try { audioEl.muted = false; } catch (e) {} } ensureDecoded(); };
-          if (p && p.then) p.then(done).catch(fail);
-          else done();
-        } catch (e) { try { audioEl.muted = false; } catch (e2) {} ensureDecoded(); }
-      } else { ensureDecoded(); }
-      /* v3.6: AudioContext 를 못 쓰는 환경은 <audio> 필기음도 제스처 안에서 잠금 해제 */
+      /* AudioContext 를 못 쓰는 환경에서만 <audio> 필기음 잠금 해제(제스처 안, 무음) */
       if (!ac && !penBroken){
         try {
           penEl.muted = true;
@@ -1442,7 +1461,10 @@
         } catch (e) { try { penEl.muted = false; } catch (e2) {} }
       }
     }
-    ensurePenDecoded();                              /* v3.6: 필기음 버퍼 미리 디코딩(첫 제스처~인삿말까지 1.3s 이상 여유) */
+    if (ac){
+      ensureDecoded();                               /* v3.8: 페이지 로드 때 받아 둔 tearRawAB 를 제스처 안에서 즉시 디코딩 */
+      ensurePenDecoded();                            /* v3.6: 필기음 버퍼 미리 디코딩(첫 제스처~인삿말까지 1.3s 이상 여유) */
+    }
   }
 
   /* — 다층 물리 합성 폴백 (v2.1 그대로) — */
@@ -1577,36 +1599,77 @@
       try { src.playbackRate.value = mp3Buf.duration / (TURN_MS / 1000); } catch (e) {}
       var g = ac.createGain(); g.gain.value = 0.72;
       src.connect(g); g.connect(ac.destination);
+      src.onended = function(){ window.__calAudio.endedAt = performance.now(); };
       src.start(0);
       synthActive.push(src);
       window.__calAudio.last = 'mp3-buffer';
+      window.__calAudio.lastSource = 'mp3-buffer';
+      window.__calAudio.startedAt = performance.now();
+      if (window.__calAudio.firstTapSource === 'none') window.__calAudio.firstTapSource = 'mp3-buffer';
       return true;
     } catch (e) { playSynth(); return false; }
   }
   function playTearSound(){
     tearRequested = true;
     stopSynth();
-    applyTearRate();
     window.__calAudio.t0 = turnState.t0;
     window.__calAudio.startedAt = 0;
     window.__calAudio.endedAt = 0;
+
+    /* 1) 이미 디코딩된 버퍼가 있으면 즉시 버퍼 재생(지연 0ms · iOS 확실) — 2회차 '다시 뜯기'는 항상 여기로 온다 */
+    if (mp3Buf && getAC()){
+      if (playMp3Buffer()) return;
+    }
+
+    /* 2) 첫 탭: 아직 버퍼 디코딩 전이면 <audio> 엘리먼트로 단 한 번 깨끗하게 재생.
+       v3.8: 최초 재생(!audioElStartedOnce)에는 pause()/currentTime=0 을 부르지 않고 바로 play()
+       → 직전 재생을 중단(abort)시켜 첫 소리가 씹히던 문제 제거 */
     var fell = false;
+    function markFirst(src){
+      window.__calAudio.lastSource = src;
+      if (window.__calAudio.firstTapSource === 'none') window.__calAudio.firstTapSource = src;
+    }
+    function bufferOrSynth(){
+      if (mp3Buf){ if (playMp3Buffer()) return true; }
+      playSynth();
+      window.__calAudio.lastSource = 'synth';
+      if (window.__calAudio.firstTapSource === 'none') window.__calAudio.firstTapSource = 'synth';
+      return false;
+    }
     function fallback(){
       if (fell) return; fell = true;
-      if (mp3Buf){ if (!playMp3Buffer()) { /* playSynth inside */ } }
-      else { playSynth(); if (!mp3Decoding) ensureDecoded(); }
+      if (mp3Buf){ bufferOrSynth(); return; }
+      /* tearRawAB 디코딩이 250ms 이내에 끝나면 버퍼로, 아니면 합성음으로 */
+      var ac = getAC();
+      if (ac && !audioBroken){
+        ensureDecoded();
+        var waited = 0;
+        var iv = setInterval(function(){
+          waited += 25;
+          if (mp3Buf){ clearInterval(iv); bufferOrSynth(); }
+          else if (waited >= 250){ clearInterval(iv); if (!mp3Buf) bufferOrSynth(); }
+        }, 25);
+        return;
+      }
+      bufferOrSynth();
     }
     if (!audioBroken){
       try {
         audioEl.muted = false;
-        audioEl.pause(); audioEl.currentTime = 0;
+        audioEl.volume = 0.72;
+        applyTearRate();
+        if (audioElStartedOnce){
+          try { audioEl.pause(); } catch (e) {}
+          try { audioEl.currentTime = 0; } catch (e) {}
+        }
+        audioElStartedOnce = true;
         var p = audioEl.play();
-        if (p && p.catch){
+        if (p && p.then){
           window.__calAudio.last = 'mp3-pending';
-          p.then(function(){ window.__calAudio.last = 'mp3'; window.__calAudio.startedAt = performance.now(); }).catch(function(){ fallback(); });
+          p.then(function(){ window.__calAudio.last = 'mp3'; window.__calAudio.startedAt = performance.now(); markFirst('mp3'); }).catch(function(){ fallback(); });
           return;
         }
-        window.__calAudio.last = 'mp3'; window.__calAudio.startedAt = performance.now();
+        window.__calAudio.last = 'mp3'; window.__calAudio.startedAt = performance.now(); markFirst('mp3');
         return;
       } catch (e) {}
     }
@@ -1654,22 +1717,11 @@
     try { penEl.pause(); penEl.currentTime = 0; } catch (e) {}
   }
   function primeAudioInGesture(){
-    /* v3.5: 탭 제스처 안에서 iOS 오디오 잠금 해제(play → pause · currentTime 0) + playbackRate 적용 + AudioContext resume.
+    /* v3.8: 탭 제스처 안에서는 audioEl 을 건드리지 않는다(play→pause 가 첫 재생을 중단시킴).
+       AudioContext resume + 무음 1샘플 + 미리 받아 둔 버퍼 선디코딩만 하고,
        실제 종이 소리는 넘김 첫 프레임(t0)에 playTearSound() 로 정확히 시작한다. */
-    try { audioEl.muted = false; } catch (e) {}
     applyTearRate();
-    try {
-      audioEl.currentTime = 0;
-      var p0 = audioEl.play();
-      audioEl.pause();
-      audioEl.currentTime = 0;
-      if (p0 && p0.catch) p0.catch(function(){});
-    } catch (e) {}
-    var ac = getAC();
-    if (ac){ try { if (ac.state !== 'running') ac.resume(); } catch (e) {} ensurePenDecoded(); }
-    else if (!penBroken){
-      try { penEl.muted = true; penEl.play(); penEl.pause(); penEl.currentTime = 0; penEl.muted = false; } catch (e) {}
-    }
+    unlockAudio();
   }
   function stopSound(){
     try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
@@ -2290,7 +2342,7 @@
       var st = STICKERS[a.s];
       b.classList.add('has-stk');
       b.style.setProperty('--sk-bg', st.bg); b.style.setProperty('--sk-ring', st.ring);
-      /* v3.5: 날짜 숫자(.dnum) 숨김 — v3.7: 원형 테두리·배경 없이 순수 이모지만(14px) 정중앙에 */
+      /* v3.5: 날짜 숫자(.dnum) 숨김 — v3.7: 원형 테두리·배경 없이 순수 이모지만 / v3.8: 14px → 11px 축소 */
       var emo = document.createElement('span'); emo.className = 'stk-e'; emo.setAttribute('aria-hidden', 'true'); emo.textContent = st.emoji;
       b.appendChild(emo);
     } else if (a && a.m){
@@ -2661,9 +2713,9 @@
         /* v3.5: 스티커 있는 날 = 숫자 대신 큰 스티커 이모지 · v3.7: 원형 테두리·배경 제거 → 순수 이모지만 */
         if (hasStk){
           var st = STICKERS[av.s];
-          c.fillStyle = '#000'; c.font = (compact ? 23 : 25) + 'px ' + EMOJI_FONT;
+          c.fillStyle = '#000'; c.font = (compact ? 18 : 19) + 'px ' + EMOJI_FONT;   /* v3.8: 25/23px → 19/18px 축소 */
           c.textBaseline = 'middle'; c.textAlign = 'center';
-          c.fillText(st.emoji, ddx, ddy + 1.2);
+          c.fillText(st.emoji, ddx, ddy + 1);
         } else {
           c.fillStyle = numColor; c.font = numFont;
           c.textBaseline = 'middle'; c.textAlign = 'center';
@@ -2751,7 +2803,7 @@
       '900 80px "Noto Sans KR"', '900 60px "Noto Sans KR"', '900 32px "Noto Sans KR"', '900 30px "Noto Sans KR"', '900 27px "Noto Sans KR"', '900 24px "Noto Sans KR"', '900 22px "Noto Sans KR"',
       '800 20px "Noto Sans KR"', '600 20px "Noto Sans KR"', '700 18px "Noto Sans KR"', '800 17px "Noto Sans KR"',
       '700 21px "Noto Sans KR"', '700 15px "Noto Sans KR"', '700 14px "Noto Sans KR"', '800 14px "Noto Sans KR"', '800 13px "Noto Sans KR"', '600 15px "Noto Sans KR"', '600 13px "Noto Sans KR"', '700 10px "Noto Sans KR"',
-      '22px "Noto Color Emoji"', '23px "Noto Color Emoji"', '25px "Noto Color Emoji"'
+      '22px "Noto Color Emoji"', '23px "Noto Color Emoji"', '25px "Noto Color Emoji"', '18px "Noto Color Emoji"', '19px "Noto Color Emoji"'
     ];
     return Promise.all(specs.map(function(s){
       try { return document.fonts.load(s, '2027 한눈에 달력 丁未年 代 공휴일 🎂✈️🌿💍🏥⭐️📝'); } catch (e) { return null; }
