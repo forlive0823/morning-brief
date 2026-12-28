@@ -523,7 +523,7 @@
     letter-spacing:.02em;text-indent:.02em;color:#2a1c14;
   }
   .sheep-title b{font-weight:900;color:#b82924;}
-  .sheep-art{margin-top:6px;width:250px;height:238px;display:flex;align-items:center;justify-content:center;}
+  .sheep-art{margin-top:6px;width:190px;height:180px;display:flex;align-items:center;justify-content:center;}
   .sheep-art img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;}
   .sheep-sub{
     margin:10px 0 0;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:11.8px;line-height:1;
@@ -674,7 +674,8 @@
   .yv-stats span{display:block; margin-top:2.5px; font-size:8.1px; font-weight:700; color:#5a4c38; letter-spacing:-.02em; white-space:nowrap;}
   .yv-fnote{margin:8px 0 0; text-align:center;}
   .yv-fnote[hidden]{display:none;}
-  .yv-fnote span{display:inline-block; padding:3px 11px; border-radius:999px; font-size:8.8px; font-weight:700; color:#7a4a12; letter-spacing:-.01em; background:#fff3d6; border:1px solid rgba(184,41,36,.36);}
+  .yv-fnote span{display:inline-block; padding:1px 4px; font-size:9.8px; font-weight:600; color:#8a8173; letter-spacing:-.01em; white-space:nowrap;}
+  .yv-fnote.is-active span{padding:3px 11px; border-radius:999px; font-size:8.8px; font-weight:700; color:#7a4a12; letter-spacing:-.01em; background:#fff3d6; border:1px solid rgba(184,41,36,.36);}
   .yv-tips{margin-top:11px; border:1px solid rgba(150,116,62,.32); border-radius:5px; background:rgba(255,250,236,.74); overflow:hidden;}
   .yv-tips-head{display:flex; align-items:center; justify-content:center; padding:5px 8px 4px; background:linear-gradient(180deg, rgba(214,168,84,.24), rgba(214,168,84,.08)); border-bottom:1px dashed rgba(150,116,62,.4);}
   .yv-chip{font-size:10.2px; font-weight:800; color:#7a4a12; letter-spacing:.01em;}
@@ -1140,7 +1141,7 @@
         <button type="button" class="yv-stat" data-filter="week" data-n="119" aria-pressed="false"><b>119</b><span>주 5일 휴일</span></button>
         <button type="button" class="yv-stat" data-filter="long" data-n="10" aria-pressed="false"><b>10</b><span>3일 이상 연휴</span></button>
       </div>
-      <p class="yv-fnote" id="filterNote" role="status" aria-live="polite" hidden><span></span></p>
+      <p class="yv-fnote" id="filterNote" role="status" aria-live="polite"><span>위 숫자를 누르면 해당 날짜가 강조돼요</span></p>
     </header>
     <div class="yv-tips">
       <div class="yv-tips-head"><span class="yv-chip">2027 연차 꿀팁</span></div>
@@ -1342,9 +1343,9 @@
       '2027년 한눈에 보는 달력도 아래에 정성껏 담았습니다.'
     ];
   var SIGN = CASUAL ? '— 신철규 —' : '— 신철규 드림 —';
-  /* v3.9: 중간 기념 장「2027 붉은 양의 해」 자동 진행 2.0초 · 두 번째 넘김 0.90초 */
+  /* v4.4: 중간 기념 장「2027 붉은 양의 해」 자동 진행 2.0초 · 두 번째 넘김 1.32초(1차와 동일한 호흡) */
   var SHEEP_MS = 2000;
-  var TURN2_MS = 900;
+  var TURN2_MS = 1320;
   /* v4.0 시차(순차) 연출 타임라인 — t=0.00s = 책장 넘김이 끝나 2027.01.01 시트가 드러난 직후
      0.00s 깨끗한 미색 종이 위 '1' 정착 → 0.55s 복주머니 福+2027 도장 착지 + 반짝이 20조각(0.9~1.2s) + vibrate(26)
      → 1.00s 시작: TO(0.68s) → 2줄(1.28s) → 3줄(1.28s) → 4줄(1.28s) → 서명(0.64s) → 6.58s 하단 버튼.
@@ -1533,7 +1534,7 @@
   var audioBroken = false, unlocked = false, AC = null, mp3Buf = null, mp3Decoding = false, tearRequested = false;
   var audioElStartedOnce = false;
   var gestureDepth = 0;                       /* v3.9: 사용자 탭 핸들러의 '동기 콜스택' 안인지 표시 */
-  var softSrc = null;                         /* v3.9: 두 번째 넘김(0.90s) 부드러운 종이 소리용 버퍼 소스 */
+  var softSrc = null;                         /* v4.4: 두 번째 넘김(1.32s) 부드러운 종이 소리용 버퍼 소스 */
   /* v3.8: 페이지 로드 즉시 두 mp3 원본 ArrayBuffer 를 미리 받아 둔다 (AudioContext 없이도 다운로드 완료) */
   var tearRawAB = null, tearRawFetch = null, tearRawReady = false;
   var penRawAB = null, penRawFetch = null, penRawReady = false;
@@ -1891,7 +1892,7 @@
     fallback();
   }
   function playSoftTear(){
-    /* v4.0: 두 번째 자동 넘김(붉은 양의 해 → 1/1, 0.90s) — 이미 잠금 해제된 AudioContext 버퍼를 볼륨 0.22 로 부드럽게 1회.
+    /* v4.4: 두 번째 자동 넘김(붉은 양의 해 → 1/1, 1.32s) — 이미 잠금 해제된 AudioContext 버퍼를 볼륨 0.22 로 부드럽게 1회.
        버퍼가 없으면 이미 잠금 해제된 <audio> 엘리먼트 폴백, 그래도 안 되면 무음(오류 없음). 합성음은 쓰지 않는다. */
     stopSoft();
     window.__calAudio.softStartAt = performance.now();
@@ -1904,6 +1905,7 @@
         var dur = TURN2_MS / 1000;
         var src = ac.createBufferSource(); src.buffer = mp3Buf;
         try { src.playbackRate.value = mp3Buf.duration / dur; } catch (e1) {}
+        window.__calAudio.softRate = +(mp3Buf.duration / dur).toFixed(6);
         var g = ac.createGain();
         var now = ac.currentTime;
         g.gain.setValueAtTime(0.22, now);
@@ -1920,8 +1922,10 @@
     }
     if (!audioBroken && audioEl){
       try {
-        audioEl.muted = false; audioEl.volume = 0.22; applyTearRate();   /* v4.0: 0.45 → 0.22 */
-        window.__calAudio.softGain = audioEl.volume;
+        audioEl.muted = false; audioEl.volume = 0.22;   /* v4.0: 0.45 → 0.22 */
+        var softRate = ((isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : TEAR_NATIVE_S) / (TURN2_MS / 1000);
+        audioEl.playbackRate = softRate;
+        window.__calAudio.softGain = audioEl.volume; window.__calAudio.softRate = +softRate.toFixed(6);
         try { audioEl.currentTime = 0; } catch (e) {}
         var p = audioEl.play();
         window.__calAudio.softTear = 'el';
@@ -2901,7 +2905,8 @@
       yearGrid.classList.remove('is-filtering');
       [].forEach.call(yearGrid.querySelectorAll('.d.is-hl, .d.is-dim'), function(c){ c.classList.remove('is-hl', 'is-dim'); });
       filterState.count = 0; filterState.days = 0;
-      filterNoteEl.hidden = true; filterNoteEl.querySelector('span').textContent = '';
+      filterNoteEl.classList.remove('is-active'); filterNoteEl.hidden = false;
+      filterNoteEl.querySelector('span').textContent = '위 숫자를 누르면 해당 날짜가 강조돼요';
       return;
     }
     var f = FILTERS[key];
@@ -2916,6 +2921,7 @@
     var btn = filterBtns.filter(function(b){ return b.dataset.filter === key; })[0];
     var n = btn ? btn.dataset.n : String(days);
     filterState.count = +n; filterState.days = days;
+    filterNoteEl.classList.add('is-active');
     filterNoteEl.querySelector('span').textContent = '다시 눌러 해제';
     filterNoteEl.hidden = false;
   }
